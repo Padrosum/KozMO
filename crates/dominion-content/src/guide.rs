@@ -128,7 +128,7 @@ KLAVYE VE FARE KISAYOLLARI:\n\
 • Yakınlaştırma: Fare Tekerleği veya [-]/[+], Kamerayı Merkeze Sıfırla: [R] veya [Home]\n\
 • Seçili Evrene Odaklan: [F]  |  Son Olay Evrenine Git: [E]  |  Harita Katmanı: [M]  |  Tema: [T]  |  Ses: [V]\n\
 • Wiki Sekmesi: [H] veya [F1]  |  Sekme Değiştir: [Tab]  |  Ana Menü: [Esc]\n\
-• Zaman: [Space] Duraklat/Devam, [1]/[2]/[3] Hız (1x/2x/5x), [N] +1 Tur  |  Kaydet/Yükle: [F5]/[F9]",
+• Zaman: [Space] Duraklat/Devam, [1]/[2]/[3] Hız (1x/2x/5x), [N] +1 Tur  |  Kaydet/Yükle: [F5]/[F9], Otomatik kayıt: [Shift+F9]",
             pro_tip_tr: "WİKİ İPUCU: Üst bardaki '◎ Katman' ([M]) ile 4 harita analiz katmanı, '❖ Tema' ([T]) ile 4 kozmik renk teması ve '♪ Ses' ([V]) ile prosedürel ses sentezleyicisini yönetebilirsin!",
         },
     ]

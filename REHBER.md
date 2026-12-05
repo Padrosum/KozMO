@@ -104,7 +104,9 @@ Haritadaki her evren kategorisi, yalnızca renkle değil özgün geometrik şekl
 * **`[1]` / `[2]` / `[3]`**: Simülasyon hızını `1x` / `2x` / `5x` yapar.
 * **`[N]`**: Simülasyonu manuel olarak `+1 Tur` ilerletir.
 * **`[Tab]`**: Sağ denetçi sekmeleri arasında geçiş yapar.
-* **`[F5]` / `[F9]`**: Hızlı Kaydet / Hızlı Yükle (`saves/eternal_dominion.sav`).
+* **`[F5]` / `[F9]`**: Hızlı Kaydet / Hızlı Yükle (`eternal_dominion.sav`).
+* **`[Shift+F9]`**: Her 10 turda bir alınan otomatik kaydı yükle (`autosave.sav`).
+* Kayıt dizini: Linux `~/.local/share/kozmo/saves` (`$XDG_DATA_HOME` varsa onun altı), Windows `%APPDATA%\kozmo\saves`, macOS `~/Library/Application Support/kozmo/saves`. `KOZMO_SAVE_DIR` ortam değişkeni bunu geçersiz kılar. v0.2'nin çalışma dizinindeki `saves/` kayıtları, yeni dizinde kayıt yoksa hâlâ okunur.
 
 ---
 

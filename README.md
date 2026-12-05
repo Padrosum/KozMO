@@ -22,7 +22,7 @@ Sen yokken bile evrenler dönmeye devam eder. Uygarlıklar doğar, doktrinlerine
 - ⚔️ **Mezhep savaşları gerçekten kan döker.** İki tanrı aynı evrende %25 nüfuzu aşarsa uygarlıklar kültlere bölünür. Ruh havuzu ölülerle dolar, kazanan ilah +%8 nüfuz kazanır — kaybeden ise tarihe gömülür.
 - 🏛️ **Her evrenin senden önce bir geçmişi var.** Kadim Çağ arkeolojisi, sana yeni girdiğin bir evrenin neden harabeye döndüğünü anlatır.
 - 🎼 **Sıfır ses dosyası, tam kozmik atmosfer.** Tüm sesler çalışma zamanında sentezlenir: kehanet çanları, mucize akorları, ilahi darbe gök gürültüsü, zafer fanfarı. Kurulum derdi yok, tek ikili dosya yeter.
-- 💾 **Kaydın kutsaldır.** Sürümlendirilmiş kayıt şeması, otomatik şema göçü ve kısmi yazmaya karşı atomik dosya kaydı. `F5` ile kaydet, `F9` ile geri dön.
+- 💾 **Kaydın kutsaldır.** Sürümlendirilmiş kayıt şeması, otomatik şema göçü ve kısmi yazmaya karşı atomik dosya kaydı. `F5` ile kaydet, `F9` ile geri dön; her 10 turda bir otomatik kayıt alınır (`Shift+F9`).
 
 ---
 
@@ -87,6 +87,7 @@ Kazanamazsın. **Üç farklı yoldan kazanırsın:**
 | `V` | Sesi aç / kapat |
 | `F1` veya `H` | KozMO Wiki ve eğitici |
 | `F5` / `F9` | Hızlı kaydet / hızlı yükle |
+| `Shift+F9` | Otomatik kaydı yükle (her 10 turda bir yazılır) |
 | `Esc` | Menü / geri |
 
 ---
