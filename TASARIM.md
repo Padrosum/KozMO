@@ -380,6 +380,12 @@ Her yeni çizim, ikon, efekt ve arayüz bileşeni bu belgedeki stil kurallarıyl
 
 - `dominion-sim`, Bevy'den bağımsız kalır; görsel katman simülasyon kurallarını sahiplenmez.
 - Sabit adımlı tur sırası korunur: evren/uygarlık evrimi → ekonomi → kozmik olaylar → rakip kararları → diplomasi → zafer/yenilgi değerlendirmesi.
-- Tur sonu diplomasi ve zafer/yenilgi kuralları `crates/dominion-sim/src/simulation/endgame.rs` içindedir. Pakt ve mühür haraç gelirinin hesabı `simulation/economy.rs` içindedir; kalan simülasyon fazları ana `simulation.rs` dosyasındadır.
+- `simulation.rs` yalnız tipleri, kurucuyu ve `step_tick` faz sözleşmesini taşır. Sorumluluklar `crates/dominion-sim/src/simulation/` altındadır:
+  - `setup.rs` başlangıç kozmosu (tanrılar, evrenler, geçitler, başlangıç konumları)
+  - `queries.rs` durum sorguları ve zafer ilerlemesi
+  - `actions.rs` eylem dağıtıcısı ve doğrulama; `actions/{universe,conflict,gateways,diplomacy,ascension}.rs` eylem aileleri
+  - `powers.rs` güç açılış patlamaları; `tutorial.rs` eğitici görev zinciri
+  - Faz 1 `evolution.rs`, Faz 2 `economy.rs`, Faz 3 `cosmic_events.rs`, Faz 4 `rivals.rs`, Faz 5–6 `endgame.rs`
+- `tests/golden_replay_tests.rs` üç senaryolu oturumun sonucunu parmak iziyle kilitler. Parmak izi değişirse oyun kuralı ya da kayıt çıktısı değişmiş demektir; bu yalnız bilinçli ve belgelenmiş kural değişikliğinde kabul edilir.
 - Uzak, gözlenmeyen evrenlerin seyrek güncellenmesi aynı seed için deterministiktir; ancak atlanan adımlar, rastgele olaylar ve sınırlandırılmış/doğrusal olmayan güncellemeler nedeniyle optimizasyon kapalı çalışmayla birebir eşdeğer olduğu garanti edilmez.
 - Bu sorumluluklar ayrıştırılırken güncelleme sırası, kayıt uyumluluğu ve aynı seed ile yeniden oynatma davranışı test edilmelidir.

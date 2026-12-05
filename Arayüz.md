@@ -96,4 +96,4 @@ Onayınız doğrultusunda mevcut arayüz ve harita üzerinde şu görsel zenginl
 
 ## 7. Simülasyonla arayüz arasındaki sınır
 
-Arayüz görsel seçim, gösterim ve girdi katmanıdır; kurallar Bevy'den bağımsız `dominion-sim` içinde uygulanır. Simülasyonun sabit tur sırası; evrim, ekonomi, olaylar, rakip kararları, diplomasi ve sonuç değerlendirmesini izler. Sonuç değerlendirmesi `simulation/endgame.rs` modülüne ayrılmıştır. Arayüzde gösterilen kaynak akışları, eylem sonuçları ve zafer durumu simülasyon durumundan alınmalı; arayüz tarafında ikinci bir kural hesabı oluşturulmamalıdır.
+Arayüz görsel seçim, gösterim ve girdi katmanıdır; kurallar Bevy'den bağımsız `dominion-sim` içinde uygulanır. Simülasyonun sabit tur sırası; evrim, ekonomi, olaylar, rakip kararları, diplomasi ve sonuç değerlendirmesini izler. Her faz `simulation/` altında kendi modülündedir (bkz. `TASARIM.md` Bölüm 14). Arayüzde gösterilen kaynak akışları, eylem sonuçları ve zafer durumu simülasyon durumundan alınmalı; arayüz tarafında ikinci bir kural hesabı oluşturulmamalıdır.

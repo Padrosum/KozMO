@@ -86,11 +86,11 @@ Harici ses dosyalarına bağımlı olmadan doğrudan Bevy'nin ses altyapısı (`
 
 ---
 
-## Faz 2.5 — Simülasyon sorumluluklarını modüllere ayırma (devam ediyor)
+## Faz 2.5 — Simülasyon sorumluluklarını modüllere ayırma (Faz 3.2'de tamamlandı)
 
 - Tur fazlarının sırası sözleşme olarak belgelenmiştir: evren/uygarlık evrimi → ekonomi → kozmik olaylar → rakip kararları → diplomasi → sonuç değerlendirmesi.
 - Diplomasi süresi güncellemesi ve zafer/yenilgi değerlendirmesi `crates/dominion-sim/src/simulation/endgame.rs` alt modülüne taşınmıştır.
-- Pakt ve mühür haraç gelirinin saf hesabı `crates/dominion-sim/src/simulation/economy.rs` alt modülüne ayrılmıştır. Ekonomi fazının geri kalanı ve diğer fazlar henüz `simulation.rs` içindedir.
+- Pakt ve mühür haraç gelirinin saf hesabı `crates/dominion-sim/src/simulation/economy.rs` alt modülüne ayrılmıştır. Faz 3.2 ile kalan fazlar ve eylemler de ayrıldı (bkz. `TASARIM.md` Bölüm 14).
 - Bu düzenleme oyun kuralı veya kayıt biçimi değiştirmez. Modüllere ayırırken deterministik tekrar oynatma ve kayıt/yükleme testleri korunur.
 
 ## Faz 2.6 — Harita görsel cilası
