@@ -850,8 +850,9 @@ impl Plugin for SimulationBridgePlugin {
 /// Development aid for screenshots and quick checks:
 /// `KOZMO_SKIP_MENU=1` starts on the map, `KOZMO_TAB=universe|powers|deities|victory|guide`
 /// opens an inspector tab, `KOZMO_TICKS=N` fast-forwards N turns before the first frame and
-/// `KOZMO_UI_SCALE=0.85` shrinks the HUD for small or tiled windows.
-fn apply_dev_launch_options(mut commands: Commands, mut runtime: ResMut<GameRuntimeState>) {
+/// `KOZMO_OVERLAY=N` / `KOZMO_THEME=N` cycle the map layer and theme N times.
+/// Display overrides (`KOZMO_WINDOW`, `KOZMO_UI_SCALE`) live in `display.rs`.
+fn apply_dev_launch_options(mut runtime: ResMut<GameRuntimeState>) {
     let var = |key: &str| std::env::var(key).ok().filter(|v| !v.is_empty());
     if var("KOZMO_SKIP_MENU").is_some() {
         runtime.show_main_menu = false;
@@ -865,8 +866,17 @@ fn apply_dev_launch_options(mut commands: Commands, mut runtime: ResMut<GameRunt
             _ => InspectorTab::Universe,
         };
     }
-    if let Some(scale) = var("KOZMO_UI_SCALE").and_then(|v| v.parse::<f32>().ok()) {
-        commands.insert_resource(UiScale(scale.clamp(0.5, 2.0)));
+    for _ in 0..var("KOZMO_OVERLAY")
+        .and_then(|v| v.parse::<u8>().ok())
+        .unwrap_or(0)
+    {
+        runtime.cycle_map_overlay_mode();
+    }
+    for _ in 0..var("KOZMO_THEME")
+        .and_then(|v| v.parse::<u8>().ok())
+        .unwrap_or(0)
+    {
+        runtime.cycle_ui_theme();
     }
     if let Some(ticks) = var("KOZMO_TICKS").and_then(|v| v.parse::<u32>().ok()) {
         for _ in 0..ticks.min(2_000) {

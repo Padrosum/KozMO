@@ -14,9 +14,9 @@ use dominion_content::deity_lore;
 use dominion_sim::{DeityArchetype, SignatureMiracle};
 use std::collections::BTreeMap;
 
-pub const SIGIL_SIZE: usize = 160;
-pub const ICON_SIZE: usize = 96;
-pub const NEBULA_SIZE: usize = 640;
+pub const SIGIL_SIZE: usize = 256;
+pub const ICON_SIZE: usize = 128;
+pub const NEBULA_SIZE: usize = 1024;
 /// World-space size the nebula sprite is stretched to (matches the old PNG).
 pub const NEBULA_WORLD_SIZE: f32 = 2400.0;
 

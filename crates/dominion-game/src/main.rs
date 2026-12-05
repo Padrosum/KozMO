@@ -1,5 +1,6 @@
 mod art;
 mod audio;
+mod display;
 mod map;
 mod plugins;
 mod save;
@@ -43,6 +44,7 @@ fn resolve_assets_path() -> String {
 
 fn main() {
     let mut app = App::new();
+    let display_settings = display::DisplaySettings::load();
 
     app.add_plugins(
         DefaultPlugins
@@ -51,7 +53,8 @@ fn main() {
                     // WM_CLASS / Wayland app_id → .desktop dosyası ve görev çubuğu ikonu eşleşmesi
                     name: Some("kozmo".to_string()),
                     title: "KozMO — Kozmik Sandbox Strateji (v0.2)".to_string(),
-                    resolution: WindowResolution::new(1440, 860),
+                    resolution: WindowResolution::new(1600, 900),
+                    mode: display_settings.mode.window_mode(),
                     ..default()
                 }),
                 ..default()
@@ -70,7 +73,9 @@ fn main() {
         let _ = fonts.insert(AssetId::<Font>::default(), turkish_font);
     }
 
+    app.insert_resource(display_settings);
     app.add_plugins((
+        display::DisplayPlugin,
         SimulationBridgePlugin,
         ProceduralArtPlugin,
         CosmicAudioPlugin,

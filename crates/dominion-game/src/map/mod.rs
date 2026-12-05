@@ -1,6 +1,8 @@
 use crate::art::{ArtLibrary, NEBULA_WORLD_SIZE};
 use crate::audio::CosmicSfxKind;
+use crate::display::{DESIGN_HEIGHT, DESIGN_WIDTH};
 use crate::plugins::{GameRuntimeState, InspectorTab, MapOverlayMode, MapVfxKind};
+use bevy::camera::ScalingMode;
 use bevy::{
     input::mouse::{AccumulatedMouseMotion, AccumulatedMouseScroll},
     math::Isometry2d,
@@ -13,6 +15,15 @@ pub struct CosmicMapPlugin;
 
 #[derive(Component)]
 pub struct CosmicMapCamera;
+
+/// Map text is rasterized at this many times its world size and scaled back down,
+/// so labels stay crisp when the camera magnifies them on 2K/4K screens.
+pub const MAP_TEXT_SUPERSAMPLE: f32 = 0.5;
+
+/// True while the mouse is over a HUD panel, so the wheel scrolls the panel
+/// instead of zooming the map. Maintained by the UI plugin.
+#[derive(Resource, Default)]
+pub struct PointerOverUi(pub bool);
 
 #[derive(Component)]
 pub struct UniverseMapLabel(pub u32);
@@ -31,6 +42,7 @@ impl Plugin for CosmicMapPlugin {
     fn build(&self, app: &mut App) {
         // Semavi Kehribar & Obsidyen Tapınak arka planı (#07050F)
         app.insert_resource(ClearColor(Color::srgb_u8(0x07, 0x05, 0x0F)))
+            .init_resource::<PointerOverUi>()
             .add_systems(Startup, (setup_cosmic_map_camera, spawn_capital_sigils))
             .add_systems(
                 Update,
@@ -52,9 +64,18 @@ fn setup_cosmic_map_camera(
     runtime: Res<GameRuntimeState>,
     art: Res<ArtLibrary>,
 ) {
+    // The camera shows at least the 1600×1080 design canvas, exactly like the HUD's
+    // UiScale (display::resolution_scale), so 1080p, 2K and 4K frame the same map.
     commands.spawn((
         Camera2d,
         CosmicMapCamera,
+        Projection::Orthographic(OrthographicProjection {
+            scaling_mode: ScalingMode::AutoMin {
+                min_width: DESIGN_WIDTH,
+                min_height: DESIGN_HEIGHT,
+            },
+            ..OrthographicProjection::default_2d()
+        }),
         Transform::from_xyz(0.0, 0.0, 0.0),
     ));
 
@@ -74,11 +95,12 @@ fn setup_cosmic_map_camera(
             UniverseMapLabel(u.id),
             Text2d::new(""),
             TextFont {
-                font_size: FontSize::Px(10.5),
+                font_size: FontSize::Px(13.0 / MAP_TEXT_SUPERSAMPLE),
                 ..default()
             },
             TextColor(Color::srgb_u8(0xF8, 0xF3, 0xE6)),
-            Transform::from_xyz(u.position[0], u.position[1] - 21.0, 5.0),
+            Transform::from_xyz(u.position[0], u.position[1] - 21.0, 5.0)
+                .with_scale(Vec3::splat(MAP_TEXT_SUPERSAMPLE)),
         ));
     }
 
@@ -86,11 +108,11 @@ fn setup_cosmic_map_camera(
         GatewayHoverLabel,
         Text2d::new(""),
         TextFont {
-            font_size: FontSize::Px(11.0),
+            font_size: FontSize::Px(13.5 / MAP_TEXT_SUPERSAMPLE),
             ..default()
         },
         TextColor(Color::srgb_u8(0xFF, 0xB8, 0x4D)),
-        Transform::from_xyz(0.0, 0.0, 9.0),
+        Transform::from_xyz(0.0, 0.0, 9.0).with_scale(Vec3::splat(MAP_TEXT_SUPERSAMPLE)),
         Visibility::Hidden,
     ));
 }
@@ -163,6 +185,7 @@ fn sync_universe_map_labels(
         } else {
             1.0
         };
+        let target_scale = target_scale * MAP_TEXT_SUPERSAMPLE;
         let cur_scale = transform.scale.x;
         let next_scale = cur_scale + (target_scale - cur_scale) * (dt * 12.0).min(1.0);
         transform.scale = Vec3::splat(next_scale);
@@ -263,6 +286,7 @@ fn sync_universe_map_labels(
     }
 }
 
+#[allow(clippy::too_many_arguments)] // Bevy system parameters
 fn control_cosmic_camera(
     time: Res<Time>,
     keys: Res<ButtonInput<KeyCode>>,
@@ -271,6 +295,8 @@ fn control_cosmic_camera(
     mouse_scroll: Res<AccumulatedMouseScroll>,
     mut runtime: ResMut<GameRuntimeState>,
     mut camera_q: Single<(&mut Transform, &mut Projection), With<CosmicMapCamera>>,
+    window: Single<&Window, With<bevy::window::PrimaryWindow>>,
+    pointer_over_ui: Res<PointerOverUi>,
 ) {
     if runtime.show_main_menu {
         return;
@@ -310,6 +336,7 @@ fn control_cosmic_camera(
     }
 
     let mut zoom_scale = 1.0f32;
+    let mut world_per_pixel = 1.0f32;
     if let Projection::Orthographic(ortho) = &mut **projection {
         if keys.pressed(KeyCode::Equal) || keys.pressed(KeyCode::NumpadAdd) {
             runtime.camera_zoom_target = None;
@@ -319,7 +346,7 @@ fn control_cosmic_camera(
             runtime.camera_zoom_target = None;
             ortho.scale = (ortho.scale * (1.0 + 1.2 * dt)).clamp(0.45, 2.6);
         }
-        if mouse_scroll.delta.y.abs() > 0.001 {
+        if mouse_scroll.delta.y.abs() > 0.001 && !pointer_over_ui.0 {
             let factor = (1.0 - mouse_scroll.delta.y * 0.11).clamp(0.75, 1.3);
             let base = runtime.camera_zoom_target.unwrap_or(ortho.scale);
             runtime.camera_zoom_target = Some((base * factor).clamp(0.45, 2.6));
@@ -338,6 +365,7 @@ fn control_cosmic_camera(
             }
         }
         zoom_scale = ortho.scale;
+        world_per_pixel = ortho.area.height() / window.height().max(1.0);
     }
 
     let pan_speed = 420.0 * zoom_scale * dt;
@@ -355,8 +383,8 @@ fn control_cosmic_camera(
     }
 
     if mouse_buttons.pressed(MouseButton::Right) || mouse_buttons.pressed(MouseButton::Middle) {
-        transform.translation.x -= mouse_motion.delta.x * zoom_scale;
-        transform.translation.y += mouse_motion.delta.y * zoom_scale;
+        transform.translation.x -= mouse_motion.delta.x * world_per_pixel;
+        transform.translation.y += mouse_motion.delta.y * world_per_pixel;
     }
 
     transform.translation.x = transform.translation.x.clamp(-750.0, 750.0);
@@ -1444,11 +1472,12 @@ fn animate_floating_map_toasts(
             },
             Text2d::new(pending.text),
             TextFont {
-                font_size: FontSize::Px(11.5),
+                font_size: FontSize::Px(13.5 / MAP_TEXT_SUPERSAMPLE),
                 ..default()
             },
             TextColor(pending.color),
-            Transform::from_xyz(pending.world_pos.x, pending.world_pos.y, 12.0),
+            Transform::from_xyz(pending.world_pos.x, pending.world_pos.y, 12.0)
+                .with_scale(Vec3::splat(MAP_TEXT_SUPERSAMPLE)),
         ));
     }
 
