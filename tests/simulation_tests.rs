@@ -98,11 +98,11 @@ fn test_divine_actions_and_victory_paths() {
     }
 
     // Establish Full Allegiance (★ >= 65% influence) in 10 universes
-    for u_idx in 0..10 {
-        sim.universes[u_idx].discovered_by_player = true;
-        sim.universes[u_idx].deity_influence.clear();
-        sim.universes[u_idx].add_influence(PLAYER_DEITY_ID, 80.0);
-        assert!(sim.universes[u_idx].has_full_allegiance(PLAYER_DEITY_ID));
+    for universe in sim.universes.iter_mut().take(10) {
+        universe.discovered_by_player = true;
+        universe.deity_influence.clear();
+        universe.add_influence(PLAYER_DEITY_ID, 80.0);
+        assert!(universe.has_full_allegiance(PLAYER_DEITY_ID));
     }
 
     // Test DisruptRivalAscension counter-play
