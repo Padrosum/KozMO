@@ -460,6 +460,7 @@ pub(super) fn on_ui_button_activate(
             } else {
                 sel_rival - 1
             };
+            runtime.pantheon_deity_id = runtime.selected_rival_deity_id;
         }
         UiAction::NextRivalDeity => {
             let max_rival = (runtime.sim.deities.len().saturating_sub(1)).max(1) as u32;
@@ -468,21 +469,36 @@ pub(super) fn on_ui_button_activate(
             } else {
                 sel_rival + 1
             };
-        }
-        UiAction::SelectRivalDeity(r_id) => {
-            let max_rival = (runtime.sim.deities.len().saturating_sub(1)).max(1) as u32;
-            runtime.selected_rival_deity_id = r_id.clamp(1, max_rival);
-            if let Some(r_deity) = runtime
-                .sim
-                .deities
-                .get(runtime.selected_rival_deity_id as usize)
-            {
-                runtime.status_message =
-                    format!("Rakip ilah seçildi: {} ({})", r_deity.name, r_deity.title);
-            }
+            runtime.pantheon_deity_id = runtime.selected_rival_deity_id;
         }
         UiAction::FocusRivalUniverse => {
             runtime.focus_rival_deity_universe();
+        }
+        UiAction::SelectPantheonDeity(d_id) => {
+            let max_id = runtime.sim.deities.len().saturating_sub(1) as u32;
+            runtime.pantheon_deity_id = d_id.min(max_id);
+            if runtime.pantheon_deity_id != PLAYER_DEITY_ID {
+                runtime.selected_rival_deity_id = runtime.pantheon_deity_id;
+            }
+        }
+        UiAction::InvokeSignature => {
+            runtime.inspected_gateway = None;
+            let res = runtime.sim.execute_action(
+                PLAYER_DEITY_ID,
+                DivineAction::InvokeSignatureMiracle {
+                    universe_id: Some(sel_u),
+                    target_deity_id: None,
+                },
+            );
+            if res.is_ok() {
+                runtime.ui_resource_flash_timer = 0.65;
+                runtime.ui_banner_flash_timer = 0.9;
+                runtime.spawn_universe_vfx(sel_u, MapVfxKind::ProphecyRings, 1.6);
+                runtime.spawn_universe_vfx(sel_u, MapVfxKind::HexagonOrder, 1.3);
+                let name = runtime.sim.player_deity().signature().name_tr();
+                runtime.spawn_universe_toast(sel_u, format!("✧ {name}"), COL_ACCENT_GOLD);
+            }
+            runtime.status_message = res.unwrap_or_else(|e| e);
         }
         UiAction::SendDivineGift => {
             let res = runtime.sim.execute_action(
@@ -652,6 +668,7 @@ pub(super) fn on_ui_button_activate(
         | UiAction::StabilizeReality
         | UiAction::ReshapeUniverseDomain
         | UiAction::UnlockNextInTree(_)
+        | UiAction::InvokeSignature
         | UiAction::AdvanceAscension => Some(CosmicSfxKind::MiracleChord),
         UiAction::SmiteRival
         | UiAction::InciteRebellion
@@ -694,7 +711,7 @@ pub(super) fn is_action_currently_selected(action: &UiAction, runtime: &GameRunt
         UiAction::SelectTab(tab) => runtime.active_tab == *tab,
         UiAction::SetOwnershipFilter(of) => runtime.ownership_filter == *of,
         UiAction::SelectGuideChapter(idx) => runtime.guide_chapter_index == *idx,
-        UiAction::SelectRivalDeity(r_id) => runtime.selected_rival_deity_id == *r_id,
+        UiAction::SelectPantheonDeity(d_id) => runtime.pantheon_deity_id == *d_id,
         UiAction::StartScenario(idx) => runtime.active_scenario_index == *idx,
         UiAction::ToggleMainMenuSettings => runtime.main_menu_settings_open,
         UiAction::ToggleAudio => runtime.audio_enabled,
@@ -712,6 +729,16 @@ pub(super) fn is_action_currently_selected(action: &UiAction, runtime: &GameRunt
 pub(super) fn is_ui_action_sovereign_locked(action: &UiAction, runtime: &GameRuntimeState) -> bool {
     if matches!(action, UiAction::ResolveDilemmaChoice(_)) {
         return runtime.sim.active_dilemma.is_none();
+    }
+    if matches!(action, UiAction::InvokeSignature) {
+        let player = runtime.sim.player_deity();
+        let ready = player.signature_cooldown_remaining(runtime.sim.tick) == 0;
+        let target_ok = runtime
+            .sim
+            .universes
+            .get(runtime.selected_universe_id as usize)
+            .is_some_and(|u| u.discovered_by_player && !u.is_destroyed);
+        return !(ready && target_ok);
     }
     let is_sovereign_btn = matches!(
         action,
@@ -769,6 +796,10 @@ pub(super) fn ui_action_to_divine_action(
         }),
         UiAction::InciteRebellion => Some(DivineAction::InciteRebellion { universe_id: sel_u }),
         UiAction::ScoutRegion => Some(DivineAction::ScoutRegion { universe_id: sel_u }),
+        UiAction::InvokeSignature => Some(DivineAction::InvokeSignatureMiracle {
+            universe_id: Some(sel_u),
+            target_deity_id: None,
+        }),
         UiAction::OpenConnectedGateways => Some(DivineAction::OpenGateway {
             from_universe_id: sel_u,
             to_universe_id: 0,

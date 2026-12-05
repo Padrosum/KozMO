@@ -223,6 +223,8 @@ pub struct GameRuntimeState {
     /// Clicked/inspected inter-universe gateway connection `(from_id, to_id)`.
     pub inspected_gateway: Option<(u32, u32)>,
     pub selected_rival_deity_id: u32,
+    /// Deity shown on the pantheon card (0 = the player).
+    pub pantheon_deity_id: u32,
     pub active_tab: InspectorTab,
     pub speed: SimSpeed,
     pub tick_accumulator: f32,
@@ -274,6 +276,7 @@ impl Default for GameRuntimeState {
             hovered_gateway: None,
             inspected_gateway: None,
             selected_rival_deity_id: 1,
+            pantheon_deity_id: 0,
             active_tab: InspectorTab::Universe,
             speed: SimSpeed::Normal1x,
             tick_accumulator: 0.0,
@@ -403,6 +406,7 @@ impl GameRuntimeState {
         self.hovered_gateway = None;
         self.inspected_gateway = None;
         self.selected_rival_deity_id = 1;
+        self.pantheon_deity_id = 0;
         self.tick_accumulator = 0.0;
         self.anim_time = 0.0;
         self.pool_page = 0;
@@ -837,9 +841,37 @@ impl Plugin for SimulationBridgePlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<GameRuntimeState>()
             .insert_resource(Time::<Fixed>::from_hz(30.0))
-            .add_systems(PreStartup, load_ui_fonts)
+            .add_systems(PreStartup, (load_ui_fonts, apply_dev_launch_options))
             .add_systems(FixedUpdate, advance_simulation_fixed)
             .add_systems(Update, (advance_animation_clock, handle_simulation_hotkeys));
+    }
+}
+
+/// Development aid for screenshots and quick checks:
+/// `KOZMO_SKIP_MENU=1` starts on the map, `KOZMO_TAB=universe|powers|deities|victory|guide`
+/// opens an inspector tab, `KOZMO_TICKS=N` fast-forwards N turns before the first frame and
+/// `KOZMO_UI_SCALE=0.85` shrinks the HUD for small or tiled windows.
+fn apply_dev_launch_options(mut commands: Commands, mut runtime: ResMut<GameRuntimeState>) {
+    let var = |key: &str| std::env::var(key).ok().filter(|v| !v.is_empty());
+    if var("KOZMO_SKIP_MENU").is_some() {
+        runtime.show_main_menu = false;
+    }
+    if let Some(tab) = var("KOZMO_TAB") {
+        runtime.active_tab = match tab.as_str() {
+            "powers" => InspectorTab::Powers,
+            "deities" => InspectorTab::Deities,
+            "victory" => InspectorTab::VictoryAndLedger,
+            "guide" => InspectorTab::GuideAndTutorial,
+            _ => InspectorTab::Universe,
+        };
+    }
+    if let Some(scale) = var("KOZMO_UI_SCALE").and_then(|v| v.parse::<f32>().ok()) {
+        commands.insert_resource(UiScale(scale.clamp(0.5, 2.0)));
+    }
+    if let Some(ticks) = var("KOZMO_TICKS").and_then(|v| v.parse::<u32>().ok()) {
+        for _ in 0..ticks.min(2_000) {
+            runtime.sim.step_tick();
+        }
     }
 }
 

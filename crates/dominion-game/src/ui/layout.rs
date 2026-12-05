@@ -2,7 +2,28 @@
 
 use super::*;
 
-pub(super) fn setup_cosmic_ui(mut commands: Commands) {
+pub(super) fn setup_cosmic_ui(
+    mut commands: Commands,
+    art: Res<ArtLibrary>,
+    runtime: Res<GameRuntimeState>,
+) {
+    let player = runtime.sim.player_deity();
+    let player_sigil = art.sigil(player.archetype);
+    let player_signature = player.signature();
+    let signature_icon = art.signature_icon(player_signature);
+    let pantheon: Vec<(u32, String, Handle<Image>)> = runtime
+        .sim
+        .deities
+        .iter()
+        .map(|d| {
+            let label = if d.id == PLAYER_DEITY_ID {
+                "Sen".to_string()
+            } else {
+                d.name.chars().take(9).collect()
+            };
+            (d.id, label, art.sigil(d.archetype))
+        })
+        .collect();
     commands
         .spawn((
             Node {
@@ -10,6 +31,8 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                 height: percent(100),
                 flex_direction: FlexDirection::Column,
                 justify_content: JustifyContent::SpaceBetween,
+                padding: UiRect::all(px(8)),
+                row_gap: px(8),
                 ..default()
             },
             Pickable::IGNORE,
@@ -20,15 +43,16 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                 GameplayHudLayer,
                 Node {
                     width: percent(100),
-                    height: px(56),
+                    height: px(58),
                     padding: UiRect::axes(px(10), px(5)),
                     align_items: AlignItems::Center,
                     justify_content: JustifyContent::SpaceBetween,
-                    border: UiRect::bottom(px(2)),
+                    border: UiRect::all(px(1)),
+                    border_radius: BorderRadius::all(px(14)),
                     ..default()
                 },
                 BackgroundColor(COL_BG_DEEP),
-                BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.45)),
+                BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.28)),
             ))
             .with_children(|top| {
                 // Visual Resource Pills Row
@@ -39,6 +63,15 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                     ..default()
                 })
                 .with_children(|cards| {
+                    cards.spawn((
+                        TopBarPlayerSigil,
+                        ImageNode::new(player_sigil.clone()),
+                        Node {
+                            width: px(40),
+                            height: px(40),
+                            ..default()
+                        },
+                    ));
                     spawn_top_resource_card(
                         cards,
                         TopResourceCardKind::DeityIdentityAndTurn,
@@ -136,11 +169,12 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                         padding: UiRect::all(px(8)),
                         flex_direction: FlexDirection::Column,
                         row_gap: px(4),
-                        border: UiRect::right(px(1)),
+                        border: UiRect::all(px(1)),
+                        border_radius: BorderRadius::all(px(14)),
                         ..default()
                     },
-                    BackgroundColor(COL_BG_DEEP.with_alpha(0.94)),
-                    BorderColor::all(COL_BG_PANEL),
+                    BackgroundColor(COL_BG_DEEP),
+                    BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.22)),
                 ))
                 .with_children(|left| {
                     left.spawn((
@@ -293,11 +327,12 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                         padding: UiRect::all(px(8)),
                         flex_direction: FlexDirection::Column,
                         row_gap: px(5),
-                        border: UiRect::left(px(1)),
+                        border: UiRect::all(px(1)),
+                        border_radius: BorderRadius::all(px(14)),
                         ..default()
                     },
-                    BackgroundColor(COL_BG_DEEP.with_alpha(0.95)),
-                    BorderColor::all(COL_BG_PANEL),
+                    BackgroundColor(COL_BG_DEEP),
+                    BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.22)),
                 ))
                 .with_children(|right| {
                     // 5-Tab Single Row Selector (NoWrap + safe widths so tabs never wrap or shift)
@@ -401,6 +436,9 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                             }
                         });
 
+                    // Faz 4.3: pantheon card (visible on the Deities tab)
+                    spawn_pantheon_card(right);
+
                     // Inspector Main Details Box (flex_basis: 0 + min_height: 0 so text changes NEVER push buttons below!)
                     right
                         .spawn((
@@ -468,6 +506,12 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                                         176.0,
                                     );
                                 });
+
+                            spawn_signature_button(
+                                u_col,
+                                signature_icon.clone(),
+                                player_signature.name_tr(),
+                            );
 
                             // Section 1: Infiltration & Contestation (Available in ALL discovered universes)
                             u_col.spawn((
@@ -666,23 +710,8 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                                     ..default()
                                 })
                                 .with_children(|r_grid| {
-                                    let rival_labels = [
-                                        (1u32, "#1 Vaelkor"),
-                                        (2u32, "#2 Morgeth"),
-                                        (3u32, "#3 Sylvara"),
-                                        (4u32, "#4 Aurelion"),
-                                        (5u32, "#5 Solinvic"),
-                                        (6u32, "#6 Nyxarion"),
-                                        (7u32, "#7 Mechanon"),
-                                        (8u32, "#8 Vespera"),
-                                    ];
-                                    for (r_id, lbl) in rival_labels {
-                                        spawn_action_btn(
-                                            r_grid,
-                                            lbl,
-                                            UiAction::SelectRivalDeity(r_id),
-                                            86.0,
-                                        );
+                                    for (d_id, label, sigil) in &pantheon {
+                                        spawn_deity_chip(r_grid, *d_id, label, sigil.clone());
                                     }
                                 });
 
@@ -867,13 +896,14 @@ pub(super) fn setup_cosmic_ui(mut commands: Commands) {
                 GameplayHudLayer,
                 Node {
                     width: percent(100),
-                    height: px(90),
-                    padding: UiRect::axes(px(14), px(6)),
-                    border: UiRect::top(px(2)),
+                    height: px(86),
+                    padding: UiRect::axes(px(14), px(8)),
+                    border: UiRect::all(px(1)),
+                    border_radius: BorderRadius::all(px(14)),
                     ..default()
                 },
                 BackgroundColor(COL_BG_DEEP),
-                BorderColor::all(COL_BG_PANEL),
+                BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.22)),
             ))
             .with_children(|bottom| {
                 bottom.spawn((
@@ -1210,10 +1240,10 @@ pub(super) fn spawn_top_resource_card(
         .spawn((
             Node {
                 min_width: px(min_width_px),
-                height: px(28),
-                padding: UiRect::axes(px(8), px(4)),
+                height: px(32),
+                padding: UiRect::axes(px(12), px(4)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(5)),
+                border_radius: BorderRadius::all(px(16)),
                 align_items: AlignItems::Center,
                 justify_content: JustifyContent::Center,
                 ..default()
@@ -1291,10 +1321,10 @@ pub(super) fn spawn_action_btn(
             action,
             Node {
                 width: px(width_px),
-                height: px(22),
+                height: px(24),
                 padding: UiRect::axes(px(4), px(2)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(4)),
+                border_radius: BorderRadius::all(px(7)),
                 justify_content: JustifyContent::Center,
                 align_items: AlignItems::Center,
                 ..default()

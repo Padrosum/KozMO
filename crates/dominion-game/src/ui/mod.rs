@@ -1,4 +1,5 @@
 use crate::{
+    art::ArtLibrary,
     audio::CosmicSfxKind,
     plugins::{
         GameRuntimeState, InspectorTab, MapVfxKind, OwnershipFilter, SimSpeed, UiFonts,
@@ -30,6 +31,7 @@ mod hud;
 mod inspector;
 mod layout;
 mod overlays;
+mod pantheon;
 mod theme;
 mod tooltips;
 
@@ -39,6 +41,7 @@ use hud::*;
 use inspector::*;
 use layout::*;
 use overlays::*;
+use pantheon::*;
 use theme::*;
 use tooltips::*;
 
@@ -64,6 +67,7 @@ impl Plugin for CosmicUiPlugin {
                     refresh_main_menu_overlay,
                     refresh_gameplay_hud_visibility,
                     animate_main_menu_entry,
+                    refresh_pantheon_card,
                 ),
             );
     }

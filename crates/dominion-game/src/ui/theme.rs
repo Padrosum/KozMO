@@ -2,21 +2,22 @@
 
 use super::*;
 
-// Palette constants — Celestial Amber, Emerald Jade, Royal Amethyst & Obsidian Sanctum
-pub(super) const COL_BG_VOID: Color = Color::srgb_u8(0x07, 0x05, 0x0F);
-pub(super) const COL_BG_DEEP: Color = Color::srgb_u8(0x11, 0x0D, 0x1E);
-pub(super) const COL_BG_PANEL: Color = Color::srgb_u8(0x1B, 0x14, 0x2E);
-pub(super) const COL_BTN_NORMAL: Color = Color::srgb_u8(0x23, 0x1B, 0x3A);
-pub(super) const COL_BTN_ACTIVE: Color = Color::srgb_u8(0x37, 0x26, 0x59);
-pub(super) const COL_BTN_HOVER: Color = Color::srgb_u8(0x3F, 0x2B, 0x66);
-pub(super) const COL_BTN_PRESSED: Color = Color::srgb_u8(0x64, 0x38, 0xA8);
-pub(super) const COL_BTN_LOCKED: Color = Color::srgb_u8(0x14, 0x0E, 0x21);
-pub(super) const COL_TEXT_PRIMARY: Color = Color::srgb_u8(0xF8, 0xF3, 0xE6);
-pub(super) const COL_TEXT_SECONDARY: Color = Color::srgb_u8(0xB9, 0xAD, 0xD2);
-pub(super) const COL_ACCENT_PURPLE: Color = Color::srgb_u8(0xC4, 0x6B, 0xFF);
-pub(super) const COL_ACCENT_GOLD: Color = Color::srgb_u8(0xFF, 0xB8, 0x4D);
-pub(super) const COL_ACCENT_TURQUOISE: Color = Color::srgb_u8(0x2E, 0xE5, 0xB5);
-pub(super) const COL_ACCENT_CRIMSON: Color = Color::srgb_u8(0xFF, 0x4F, 0x79);
+// Faz 4.3 "Obsidyen Cam" palette: translucent glass panels over the living map,
+// cool violet primary accent with gold, jade and crimson signals.
+pub(super) const COL_BG_VOID: Color = Color::srgb_u8(0x05, 0x06, 0x0B);
+pub(super) const COL_BG_DEEP: Color = Color::srgba_u8(0x0A, 0x0B, 0x16, 0xE0);
+pub(super) const COL_BG_PANEL: Color = Color::srgba_u8(0x14, 0x16, 0x2A, 0xDC);
+pub(super) const COL_BTN_NORMAL: Color = Color::srgb_u8(0x1A, 0x1C, 0x33);
+pub(super) const COL_BTN_ACTIVE: Color = Color::srgb_u8(0x2D, 0x26, 0x5C);
+pub(super) const COL_BTN_HOVER: Color = Color::srgb_u8(0x26, 0x29, 0x4A);
+pub(super) const COL_BTN_PRESSED: Color = Color::srgb_u8(0x5B, 0x3F, 0xD1);
+pub(super) const COL_BTN_LOCKED: Color = Color::srgb_u8(0x10, 0x11, 0x1D);
+pub(super) const COL_TEXT_PRIMARY: Color = Color::srgb_u8(0xEE, 0xF0, 0xFA);
+pub(super) const COL_TEXT_SECONDARY: Color = Color::srgb_u8(0x9E, 0xA5, 0xC4);
+pub(super) const COL_ACCENT_PURPLE: Color = Color::srgb_u8(0xA7, 0x8B, 0xFA);
+pub(super) const COL_ACCENT_GOLD: Color = Color::srgb_u8(0xF6, 0xC3, 0x5B);
+pub(super) const COL_ACCENT_TURQUOISE: Color = Color::srgb_u8(0x34, 0xE0, 0xC0);
+pub(super) const COL_ACCENT_CRIMSON: Color = Color::srgb_u8(0xFB, 0x5A, 0x7D);
 
 pub(super) fn apply_custom_font_to_added_texts(
     fonts: Res<UiFonts>,

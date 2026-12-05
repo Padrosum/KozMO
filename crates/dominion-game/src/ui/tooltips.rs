@@ -117,7 +117,15 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
     } else {
         String::new()
     };
-    let status_badge = if locked {
+    let signature_wait = player.signature_cooldown_remaining(runtime.sim.tick);
+    let signature_badge;
+    let status_badge = if matches!(action, UiAction::InvokeSignature) && signature_wait > 0 {
+        signature_badge =
+            format!("\n[Durum: ◷ TOPLANIYOR — {signature_wait} tur sonra yeniden kullanılabilir]");
+        signature_badge.as_str()
+    } else if matches!(action, UiAction::InvokeSignature) && locked {
+        "\n[Durum: ⊗ HEDEF YOK — Önce keşfedilmiş bir evren seç]"
+    } else if locked {
         "\n[Durum: ⊗ HÂKİMİYET KİLİTLİ — Seçili evrende önce Baskın İlah (◆ BİZİM / ★ TAM) olmalısın]"
     } else if !affordable {
         "\n[Durum: ▲ KAYNAK YETERSİZ — Bu emri vermek için biraz daha Ruh / Nüfuz / Öz biriktirmelisin]"
@@ -286,15 +294,28 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
         UiAction::PrevRivalDeity | UiAction::NextRivalDeity => {
             "★ RAKİP İLAH DEĞİŞTİR\nTanrılar Meclisi'ndeki 8 rakip ilah arasında sırayla geçiş yapar.".to_string()
         }
-        UiAction::SelectRivalDeity(r_id) => {
-            if let Some(d) = runtime.sim.deities.get(r_id as usize) {
+        UiAction::SelectPantheonDeity(d_id) => match runtime.sim.deities.get(d_id as usize) {
+            Some(d) => {
+                let lore = dominion_content::deity_lore(d.archetype);
                 format!(
-                    "★ RAKİP İLAH #{}: {} ({})\nBu rakip ilahı doğrudan seçer; arketip hedefini, evren sayısını ve diplomatik seçeneklerini gösterir.",
-                    r_id, d.name, d.title
+                    "★ PANTEON: {} — {}\n{}\nİmza Mucizesi: {} — {}",
+                    d.name,
+                    lore.epithet_tr,
+                    lore.domain_tr,
+                    lore.signature.name_tr(),
+                    lore.signature.effect_tr()
                 )
-            } else {
-                format!("★ RAKİP İLAH #{r_id}\nBu rakip ilahı seçer.")
             }
+            None => "★ PANTEON\nBu tanrının kartını gösterir.".to_string(),
+        },
+        UiAction::InvokeSignature => {
+            let miracle = player.signature();
+            format!(
+                "✧ İMZA MUCİZESİ: {} (Bekleme: {} tur)\n[Sana özgü yetenek — seçili keşfedilmiş evrende]\n{}",
+                miracle.name_tr().to_uppercase(),
+                miracle.cooldown_ticks(),
+                miracle.effect_tr()
+            )
         }
         UiAction::FocusRivalUniverse => {
             "★ RAKİBİN EVRENİNİ HARİTADA BUL\nSeçili rakip ilahın hâkim olduğu evrenlerden birini bulur ve harita kamerasını doğrudan o evrene odaklar.".to_string()

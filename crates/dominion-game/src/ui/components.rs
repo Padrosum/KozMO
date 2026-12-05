@@ -86,6 +86,33 @@ pub(super) struct ButtonHoverTooltipOverlay;
 #[derive(Component)]
 pub(super) struct ButtonHoverTooltipText;
 
+/// Faz 4.3 pantheon card parts (right inspector, Deities tab).
+#[derive(Component)]
+pub(super) struct PantheonCard;
+
+#[derive(Component)]
+pub(super) struct PantheonSigilImage;
+
+#[derive(Component)]
+pub(super) struct PantheonSignatureIcon;
+
+#[derive(Component)]
+pub(super) struct PantheonHeaderText;
+
+#[derive(Component)]
+pub(super) struct PantheonLoreText;
+
+#[derive(Component)]
+pub(super) struct PantheonSignatureText;
+
+/// Small sigil inside a deity selection chip.
+#[derive(Component)]
+pub(super) struct DeityChip(pub(super) u32);
+
+/// Player's sigil in the top bar.
+#[derive(Component)]
+pub(super) struct TopBarPlayerSigil;
+
 #[derive(Component, Clone, Copy, Debug)]
 pub(super) enum UiAction {
     // Main Menu & Application Controls
@@ -140,7 +167,10 @@ pub(super) enum UiAction {
     // Deities & Diplomacy Tab
     PrevRivalDeity,
     NextRivalDeity,
-    SelectRivalDeity(u32),
+    /// Pantheon card focus (0 = the player, 1.. = rivals).
+    SelectPantheonDeity(u32),
+    /// Player's own signature miracle on the selected universe.
+    InvokeSignature,
     FocusRivalUniverse,
     SendDivineGift,
     OfferPact,
