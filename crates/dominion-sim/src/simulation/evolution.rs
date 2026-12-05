@@ -260,21 +260,20 @@ impl SimulationState {
                 }
 
                 // Check if two civilizations follow rival patron deities
-                let mut rival_pair: Option<(usize, u32, usize, u32)> = None;
-                let civ_len = self.universes[u_idx].civilizations.len();
-                'outer: for i_a in 0..civ_len {
-                    if let Some(da) = self.universes[u_idx].civilizations[i_a].patron_deity {
-                        for i_b in (i_a + 1)..civ_len {
-                            if let Some(db) = self.universes[u_idx].civilizations[i_b].patron_deity
-                            {
-                                if da != db {
-                                    rival_pair = Some((i_a, da, i_b, db));
-                                    break 'outer;
-                                }
-                            }
-                        }
-                    }
-                }
+                // First pair in index order (lowest i_a, then lowest i_b).
+                let civs = &self.universes[u_idx].civilizations;
+                let rival_pair = civs.iter().enumerate().find_map(|(i_a, civ_a)| {
+                    let da = civ_a.patron_deity?;
+                    civs.iter()
+                        .enumerate()
+                        .skip(i_a + 1)
+                        .find_map(|(i_b, civ_b)| {
+                            civ_b
+                                .patron_deity
+                                .filter(|&db| db != da)
+                                .map(|db| (i_a, da, i_b, db))
+                        })
+                });
 
                 if let Some((i_a, da, i_b, db)) = rival_pair {
                     if (tick + u_id as u64).is_multiple_of(12) {
