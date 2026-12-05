@@ -1,6 +1,6 @@
 # KozMO — Faz 2.2 ve 2.3 Geliştirme Yol Haritası ve Tasarım Taslağı (`Geliştirme_Yol_Haritası.md`)
 
-> **Durum:** `Faz 2.1–2.4 tamamlandı; simülasyon modülerleştirmesi sürüyor`
+> **Durum:** `Faz 2.1–2.6 ve Faz 3.1–3.5 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
 > **Kapsam:** **Adım 2.1 (Tüm Markdown Belgelerinin ve Lisans Kayıtlarının KozMO v0.2 ile Senkronizasyonu)**, **Faz 2.2 (Derinleştirilmiş Uygarlık Doktrinleri, Rakip Kültler ve Mezhep Savaşları)**, **Faz 2.3 (Başlangıç Arkeolojisi, Harita Görünüm Katmanları `M` ve Başkent Mühür Geometrisi)** ve **Faz 2.4 (Prosedürel Kozmik Ses / Sentezleyici Geri Bildirimi `V` / `♪ Ses`)** simülasyon çekirdeğine ve arayüze eksiksiz uygulanmış ve birim testleriyle doğrulanmıştır.
 
 ---
@@ -100,6 +100,47 @@ Harici ses dosyalarına bağımlı olmadan doğrudan Bevy'nin ses altyapısı (`
 - Keşfedilmiş evrenlere düşük yoğunluklu tür/hâkimiyet aurası; uygarlık uydularına ince yörünge izleri eklendi. Seçili düğüm artık pusula işaretli çift halkayla vurgulanır.
 - Açık geçitlerdeki akış parçacıkları kısa bir dizi halinde çizilir ve simülasyon duraklatıldığında hareket etmez.
 - Bu görsel güncelleme simülasyon kurallarını, kayıt şemasını veya keşif bilgisinin gizliliğini değiştirmez.
+
+---
+
+## Faz 3 — Mühendislik sağlamlaştırması ve denge verisi (5 Aralık 2026)
+
+| Adım | İş | Durum |
+| :--- | :--- | :--- |
+| 3.1 | `tests/golden_replay_tests.rs`: üç senaryolu 150 turluk oturumun parmak izi, kayıt ortasında yeniden oynatma ve kaynak/istikrar değişmezleri | ✅ |
+| 3.2 | `simulation.rs` faz ve sorumluluk modüllerine; `execute_action` eylem ailelerine bölündü (parmak izleri değişmedi) | ✅ |
+| 3.3 | `ui/mod.rs` tema, bileşen, yerleşim, eylem, HUD, denetçi, katman ve ipucu modüllerine bölündü | ✅ |
+| 3.4 | Platform kayıt dizini (`KOZMO_SAVE_DIR` ile geçersiz kılınabilir), 10 turda bir otomatik kayıt (`Shift+F9`), v0.2 `./saves` okuma desteği; kayıt biçimi aynı | ✅ |
+| 3.5 | `cargo run --release -p dominion-sim --example balance` başsız denge aracı | ✅ |
+| 3.6 | Denge ayarı — her öneri ayrı onayla | ⏳ Onay bekliyor |
+
+### 3.5 Denge raporu (100 seed, en çok 600 tur, senaryo modu)
+
+```text
+KozMO balance: 100 seeds x 600 max turns, scenario mode, 3 actions/turn for bot
+difficulty   policy     dom% trans% creat% defeat% ongoing% med.turn   act/t    dom   full  rival  us/turn     runs
+story        passive     0.0    0.0    0.0   100.0      0.0       83    0.00    0.0    0.0   16.4     22.4      100
+story        bot        22.0   70.0    3.0     5.0      0.0       65    2.07   31.9   29.9    9.6     22.3      100
+balanced     passive     0.0    0.0    0.0   100.0      0.0       85    0.00    0.0    0.0   16.3     22.5      100
+balanced     bot        46.0   53.0    1.0     0.0      0.0       43    2.73   39.9   34.6    7.0     21.2      100
+grandmaster  passive     0.0    0.0    0.0   100.0      0.0       83    0.00    0.0    0.0   16.3     22.6      100
+grandmaster  bot        16.0   75.0    2.0     7.0      0.0       64    2.07   32.9   30.7    8.8     22.8      100
+
+dom/full = player's dominated / full-allegiance universes at the end; rival = strongest rival's dominated universes; us/turn = step_tick cost only.
+```
+
+`passive` oyuncu hiç eylem yapmaz; `bot` öncelik listesiyle tur başına en çok 3 eylem yapan basit, açgözlü bir sezgisel oyuncudur. 1x hızda bir tur 1 saniyedir.
+
+**Bulgular**
+1. **Zorluk kazanma oranını değiştirmiyor.** Zorluk yalnızca başlangıç kaynaklarını etkiliyor (oyuncu 420/300/220 Ruh, rakipler ×0,85/1,0/1,35). Tek seferlik bu fark birkaç turda eriyor: basit bot üç seviyede de %93–100 kazanıyor. Story ile Balanced arasındaki tur farkı botun öncelik sırasından kaynaklanıyor; fazla başlangıç kaynağı botu erken güç açmaya ve Aşkınlık yoluna itiyor.
+2. **Oyun çok kısa.** Basit bot medyan 43–65 turda kazanıyor; bu 1x hızda yaklaşık bir dakika oyun saati demek. Hiçbir şey yapmayan oyuncu ise yaklaşık 85. turda yenilgiye düşüyor.
+3. **Yaratım yolu neredeyse hiç kazanılmıyor (%1–3).** Bot bu yolu bilinçli kovalamadığı için bu henüz bir denge kanıtı değil; önce Yaratım odaklı bir bot politikasıyla ölçülmeli.
+4. **Simülasyon maliyeti düşük:** `step_tick` başına ~22 µs (60 evren, 9 tanrı).
+
+**3.6 için öneriler (her biri oyun kuralını değiştirir; onay ve yeni golden parmak izi gerektirir)**
+- **A — Kalıcı zorluk:** Zorluk, başlangıç bağışı yerine rakiplerin tur başı gelirine ve karar sıklığına kalıcı çarpan olarak uygulansın.
+- **B — Zafer eşiklerini/tempoyu yükseltmek:** Botun medyan zafer turu hedef aralığa (ör. Normal'de 150–250 tur) çekilsin.
+- **C — Yaratım yolunu ölçmek:** Denge aracına Yaratım odaklı bir politika eklenip yolun ulaşılabilirliği doğrulansın (kural değiştirmez).
 
 ---
 

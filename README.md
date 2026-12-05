@@ -190,9 +190,10 @@ Tasarımın tamamı için: [`TASARIM.md`](TASARIM.md) · [`REHBER.md`](REHBER.md
 ## Kalite ve Test
 
 ```bash
-cargo test --workspace                       # simülasyon, ekonomi, ses ve kayıt testleri
+cargo test --workspace                       # simülasyon, golden tekrar, ekonomi, ses ve kayıt testleri
 cargo fmt --all -- --check                   # biçimlendirme
 cargo clippy --workspace --all-targets -- -D warnings   # lint
+cargo run --release -p dominion-sim --example balance -- --seeds 100   # başsız denge raporu
 ```
 
 Her `push` ve `pull_request` işleminde **CI** (`cargo fmt`, `cargo clippy`, `cargo test --workspace`) çalışır; ardından üç platform için optimize edilmiş paketler üretilir. `v*` etiketi gönderdiğinde (`git tag v0.2.0 && git push origin v0.2.0`) bu paketler otomatik olarak GitHub Releases'e düşer.
