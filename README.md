@@ -20,6 +20,8 @@ Sen yokken bile evrenler dönmeye devam eder. Uygarlıklar doğar, doktrinlerine
 - 👑 **8 rakip tanrı, 8 ayrı hırs.** Her biri kendi arketipi, başkent evreni, mühür sembolü ve yapay zekâ karar döngüsüyle hareket eder. Diplomasi masasında dost olabilirler; sen zayıfladığın anda ilk mühürü onlar basar.
 - 🧠 **Uygarlıklar kendi iradesine sahip.** Beş doktrin (`Bilge`, `Tapınakçı`, `Kuşkucu`, `Hanedan`, `Mistik`) sadece sayı değiştirmez; bir uygarlığın sana tapıp tapmayacağını, bilimsel kalkanını, isyan eşiğini ve mezhep savaşlarındaki tarafını belirler.
 - ⚔️ **Mezhep savaşları gerçekten kan döker.** İki tanrı aynı evrende %25 nüfuzu aşarsa uygarlıklar kültlere bölünür. Ruh havuzu ölülerle dolar, kazanan ilah +%8 nüfuz kazanır — kaybeden ise tarihe gömülür.
+- 🔱 **Dokuz tanrı, dokuz efsane, dokuz imza mucizesi.** Her tanrının köken efsanesi, kutsal sözü, kodla çizilmiş geometrik mührü ve yalnız ona ait, bekleme süreli bir İmza Mucizesi var: Vaelkor'un Demir Taç Seferi rakibinin nüfuzunu kırar, Vespera'nın Fısıltı Ağı senin nüfuzunu çalar.
+- 🎨 **Tek bir görsel dosyası olmadan.** Mühürler, mucize ikonları ve nebula oyun açılırken kendi yazılımsal çizicimizle koddan üretilir.
 - 🏛️ **Her evrenin senden önce bir geçmişi var.** Kadim Çağ arkeolojisi, sana yeni girdiğin bir evrenin neden harabeye döndüğünü anlatır.
 - 🎼 **Sıfır ses dosyası, tam kozmik atmosfer.** Tüm sesler çalışma zamanında sentezlenir: kehanet çanları, mucize akorları, ilahi darbe gök gürültüsü, zafer fanfarı. Kurulum derdi yok, tek ikili dosya yeter.
 - 💾 **Kaydın kutsaldır.** Sürümlendirilmiş kayıt şeması, otomatik şema göçü ve kısmi yazmaya karşı atomik dosya kaydı. `F5` ile kaydet, `F9` ile geri dön; her 10 turda bir otomatik kayıt alınır (`Shift+F9`).

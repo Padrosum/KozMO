@@ -1,6 +1,6 @@
 # KozMO — Faz 2.2 ve 2.3 Geliştirme Yol Haritası ve Tasarım Taslağı (`Geliştirme_Yol_Haritası.md`)
 
-> **Durum:** `Faz 2.1–2.6 ve Faz 3.1–3.5 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
+> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.5 ve Faz 4.1–4.3 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
 > **Kapsam:** **Adım 2.1 (Tüm Markdown Belgelerinin ve Lisans Kayıtlarının KozMO v0.2 ile Senkronizasyonu)**, **Faz 2.2 (Derinleştirilmiş Uygarlık Doktrinleri, Rakip Kültler ve Mezhep Savaşları)**, **Faz 2.3 (Başlangıç Arkeolojisi, Harita Görünüm Katmanları `M` ve Başkent Mühür Geometrisi)** ve **Faz 2.4 (Prosedürel Kozmik Ses / Sentezleyici Geri Bildirimi `V` / `♪ Ses`)** simülasyon çekirdeğine ve arayüze eksiksiz uygulanmış ve birim testleriyle doğrulanmıştır.
 
 ---
@@ -141,6 +141,37 @@ dom/full = player's dominated / full-allegiance universes at the end; rival = st
 - **A — Kalıcı zorluk:** Zorluk, başlangıç bağışı yerine rakiplerin tur başı gelirine ve karar sıklığına kalıcı çarpan olarak uygulansın.
 - **B — Zafer eşiklerini/tempoyu yükseltmek:** Botun medyan zafer turu hedef aralığa (ör. Normal'de 150–250 tur) çekilsin.
 - **C — Yaratım yolunu ölçmek:** Denge aracına Yaratım odaklı bir politika eklenip yolun ulaşılabilirliği doğrulansın (kural değiştirmez).
+
+---
+
+## Faz 4 — Panteon ve görsel kimlik (5 Aralık 2026)
+
+| Adım | İş | Durum |
+| :--- | :--- | :--- |
+| 4.1 | `dominion-content::pantheon` dokuz tanrının efsanesi (unvan, alan, mizaç, köken, kutsal söz) ve mühür geometrisi; `dominion-sim::signature` arketipe özgü İmza Mucizeleri (bedel, hedef türü, bekleme). Rakip yapay zekâ mucizesini arketipine uygun hedefe uygular. | ✅ |
+| 4.2 | `dominion-game::art`: SDF tabanlı yazılımsal çizici; mühürler, mucize ikonları ve domain-warp fBm nebula açılışta koddan üretilir. Başkent mühürleri haritada sprite olarak süzülür. | ✅ |
+| 4.3 | "Obsidyen Cam" arayüzü: yarı saydam yüzen paneller, yuvarlak köşeler, hap kaynak kartları; Panteon kartı, mühürlü tanrı çipleri, üst çubukta oyuncu mührü, `✧ İmza Mucizesi` düğmesi. | ✅ |
+
+**Bilinçli kural değişikliği:** İmza mucizeleri yeni bir eylem ve rakip davranışıdır; golden parmak izleri yeniden kaydedildi ve senaryolu oturum oyuncunun mucizesini de kullanıyor. `Deity::signature_ready_tick` `#[serde(default)]` ile eklendi; v2 kayıtları yüklenmeye devam eder (`tests/pantheon_tests.rs`).
+
+**Denge (100 seed, bot artık imza mucizesini de kullanıyor):**
+
+```text
+KozMO balance: 100 seeds x 600 max turns, scenario mode, 3 actions/turn for bot
+difficulty   policy     dom% trans% creat% defeat% ongoing% med.turn   act/t    dom   full  rival  us/turn     runs
+story        passive     0.0    0.0    0.0   100.0      0.0       81    0.00    0.0    0.0   16.7     22.3      100
+story        bot        21.0   71.0    0.0     8.0      0.0       63    2.08   32.1   29.6    9.6     22.6      100
+balanced     passive     0.0    0.0    0.0   100.0      0.0       80    0.00    0.0    0.0   16.2     22.5      100
+balanced     bot        56.0   42.0    2.0     0.0      0.0       42    2.73   40.0   34.3    6.8     21.1      100
+grandmaster  passive     0.0    0.0    0.0   100.0      0.0       81    0.00    0.0    0.0   16.6     22.7      100
+grandmaster  bot        20.0   65.0    4.0    11.0      0.0       64    2.09   31.7   29.5    9.2     22.8      100
+
+dom/full = player's dominated / full-allegiance universes at the end; rival = strongest rival's dominated universes; us/turn = step_tick cost only.
+```
+
+Rakiplerin Zor seviyede oyuncuyu yenme oranı %7'den %11'e çıktı; Faz 3 bulguları (zorluk etkisiz, oyun kısa) sürüyor ve 3.6 önerileri hâlâ onay bekliyor.
+
+**Geliştirici seçenekleri:** `KOZMO_SKIP_MENU=1`, `KOZMO_TAB=deities`, `KOZMO_TICKS=N`, `KOZMO_UI_SCALE=0.85`; `KOZMO_ART_PREVIEW=dizin cargo test -p dominion-game art_preview` üretilen görsellerin PNG önizlemesini yazar.
 
 ---
 

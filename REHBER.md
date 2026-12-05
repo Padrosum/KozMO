@@ -138,3 +138,21 @@ Her ölümlü uygarlık, bulunduğu evrenin türünden bağımsız olarak 5 dokt
   * **Rakip Vur / İsyan Çıkar / Mühürle**: Kızıl ve elektrik moru üçgen şok dalgası.
   * **Kozmik Keşif / Geçit Aç-Kapat**: Evrenler arası bağlantı çizgisi boyunca komşu evrene doğru akan elmas mühür darbesi.
 * **Yükselen Dünya Bildirimleri**: Her başarılı ilahi emir ve tamamlanan eğitici görev sonrasında ilgili evrenin üzerinde yukarı doğru süzülerek kaybolan anlık geri bildirim metinleri (`+Kehanet & İnanç`, `+Ruh Hasadı`, `★ Eğitici Görev Tamamlandı!`) görünür.
+
+## 9. Panteon ve İmza Mucizeleri (`Faz 4`)
+
+Dokuz tanrının her birinin bir **köken efsanesi**, alanı, mizacı, kutsal sözü ve kodla çizilmiş geometrik bir **mührü** vardır. Bunları **Tanrılar** sekmesindeki Panteon kartında okuyabilirsin; kartın altındaki mühürlü çiplerle tanrılar arasında geçiş yaparsın. Haritada her tanrının mührü, başkentinin (en güçlü hâkim olduğu evren) üstünde süzülür.
+
+Her tanrının arketipine özgü tek bir **İmza Mucizesi** vardır. Mucize bedelini kaynaklarından öder ve kullanıldıktan sonra belirli bir süre **toplanır** (bekleme). Kendi mucizeni **Evren** sekmesindeki `✧ İmza Mucizesi` düğmesiyle seçili keşfedilmiş evrende kullanırsın. Rakipler kendi mucizelerini arketiplerine uygun hedeflere kendiliğinden uygular; sana ya da keşfettiğin bir evrene dokunan mucizeler olay günlüğüne düşer.
+
+| Tanrı | İmza Mucizesi | Hedef | Etki | Bedel | Bekleme (tur) |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| Sen (Yükselen İlah) | Uyanış Yankısı | Keşfedilmiş evren | +14 Nüfuz, +8 İstikrar; açık geçitle bağlı komşulara +6 Nüfuz | 20 Nüfuz, 10 Öz | 10 |
+| Vaelkor (Kozmik Fatih) | Demir Taç Seferi | Herhangi bir evren | En güçlü rakibin nüfuzunu 20 kırar, +12 Nüfuz | 30 Ruh, 15 Nüfuz | 12 |
+| Morgeth (Ruh Hasatçısı) | Kara Orak | Herhangi bir evren | Ruh Havuzunun %40'ı hasat, -8 İstikrar | 15 Nüfuz | 10 |
+| Sylvara (Yaşam Koruyucusu) | Yeşil Sığınak | Hâkim olunan evren | +20 İstikrar, -15 Tehlike, uygarlıklara +10 İstikrar | 25 Ruh, 10 Nüfuz | 10 |
+| Aurelion (Gerçeklik Mimarı) | Altın Pergel | Hâkim olunan evren | Öz Zenginliği +0,15, +10 İstikrar, +20 Öz | 30 Nüfuz | 14 |
+| Solinvictus (Kehanet Hâkimi) | Güneş Fermanı | Herhangi bir evren | Tüm uygarlıkları kendi kültüne çevirir, +12 Nüfuz | 30 Ruh, 20 Nüfuz | 14 |
+| Nyxarion (Çöküş Elçisi) | Hiçlik Yarığı | Herhangi bir evren | -18 İstikrar, +12 Tehlike; +25 Öz ve 30 Ruha kadar | 15 Nüfuz | 12 |
+| Mechanon (Mekanik Düzen) | Saat Mekanizması | Hedefsiz | Hâkim olunan her evrene +3 İstikrar, +25 Nüfuz | 20 Öz | 14 |
+| Vespera (Gölge Diplomat) | Fısıltı Ağı | Rakip tanrı | Hedeften 30 Nüfuza kadar çalar; ilişki -10 | 20 Ruh | 14 |
