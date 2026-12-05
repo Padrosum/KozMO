@@ -1,9 +1,11 @@
+mod art;
 mod audio;
 mod map;
 mod plugins;
 mod save;
 mod ui;
 
+use art::ProceduralArtPlugin;
 use audio::CosmicAudioPlugin;
 use bevy::{asset::AssetId, prelude::*, window::WindowResolution};
 use map::CosmicMapPlugin;
@@ -70,6 +72,7 @@ fn main() {
 
     app.add_plugins((
         SimulationBridgePlugin,
+        ProceduralArtPlugin,
         CosmicAudioPlugin,
         SavePlugin,
         CosmicMapPlugin,

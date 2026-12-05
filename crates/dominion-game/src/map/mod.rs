@@ -1,3 +1,4 @@
+use crate::art::{ArtLibrary, NEBULA_WORLD_SIZE};
 use crate::audio::CosmicSfxKind;
 use crate::plugins::{GameRuntimeState, InspectorTab, MapOverlayMode, MapVfxKind};
 use bevy::{
@@ -30,7 +31,7 @@ impl Plugin for CosmicMapPlugin {
     fn build(&self, app: &mut App) {
         // Semavi Kehribar & Obsidyen Tapınak arka planı (#07050F)
         app.insert_resource(ClearColor(Color::srgb_u8(0x07, 0x05, 0x0F)))
-            .add_systems(Startup, setup_cosmic_map_camera)
+            .add_systems(Startup, (setup_cosmic_map_camera, spawn_capital_sigils))
             .add_systems(
                 Update,
                 (
@@ -40,6 +41,7 @@ impl Plugin for CosmicMapPlugin {
                     update_and_draw_map_vfx,
                     animate_floating_map_toasts,
                     sync_universe_map_labels,
+                    sync_capital_sigils,
                 ),
             );
     }
@@ -48,7 +50,7 @@ impl Plugin for CosmicMapPlugin {
 fn setup_cosmic_map_camera(
     mut commands: Commands,
     runtime: Res<GameRuntimeState>,
-    asset_server: Res<AssetServer>,
+    art: Res<ArtLibrary>,
 ) {
     commands.spawn((
         Camera2d,
@@ -56,10 +58,14 @@ fn setup_cosmic_map_camera(
         Transform::from_xyz(0.0, 0.0, 0.0),
     ));
 
-    // A transparent, pre-rendered nebula layer gives the map real background color
+    // A translucent, procedurally generated nebula layer (art::nebula) gives the map real background color
     // while leaving the theme-dependent clear color visible through the empty areas.
     commands.spawn((
-        Sprite::from_image(asset_server.load("art/backgrounds/cosmic_nebula.png")),
+        {
+            let mut nebula = Sprite::from_image(art.nebula.clone());
+            nebula.custom_size = Some(Vec2::splat(NEBULA_WORLD_SIZE));
+            nebula
+        },
         Transform::from_xyz(0.0, 0.0, -100.0),
     ));
 
@@ -778,27 +784,6 @@ fn draw_cosmic_map_gizmos(mut gizmos: Gizmos, runtime: Res<GameRuntimeState>) {
     // 3. Draw Universe Nodes (60 Universes with TASARIM.md geometric shape language)
     let pulse = (t * 2.4).sin() * 0.5 + 0.5;
 
-    // Precompute each active deity's primary Stronghold Capital universe (Faz 2.3.3)
-    let mut deity_capitals: Vec<(u32, u32)> = Vec::new();
-    for d in &runtime.sim.deities {
-        if d.is_sealed {
-            continue;
-        }
-        if let Some(cap_u) = runtime
-            .sim
-            .universes
-            .iter()
-            .filter(|u| !u.is_destroyed && u.discovered_by_player && u.is_dominated_by(d.id))
-            .max_by(|a, b| {
-                a.influence_of(d.id)
-                    .partial_cmp(&b.influence_of(d.id))
-                    .unwrap_or(std::cmp::Ordering::Equal)
-            })
-        {
-            deity_capitals.push((cap_u.id, d.id));
-        }
-    }
-
     for u in &runtime.sim.universes {
         if u.is_destroyed {
             continue;
@@ -921,18 +906,7 @@ fn draw_cosmic_map_gizmos(mut gizmos: Gizmos, runtime: Res<GameRuntimeState>) {
             }
         }
 
-        // Faz 2.3.3: Tanrısal Mühür Geometrisi (Deity Capital Stronghold Seal)
-        if let Some(&(_, cap_deity_id)) = deity_capitals.iter().find(|&&(uid, _)| uid == u.id) {
-            let seal_col = deity_color(cap_deity_id).with_alpha(alpha_mult);
-            draw_deity_capital_seal(
-                &mut gizmos,
-                pos + Vec2::new(0.0, 27.5),
-                cap_deity_id,
-                t,
-                seal_col,
-                col_gold.with_alpha(alpha_mult),
-            );
-        }
+        // Faz 4.2: capital seals are procedural sigil sprites (see sync_capital_sigils).
 
         // TAM AİDİYET BELİRTECİ (Full Player Allegiance Indicator: Double Covenant Ring + Golden Crown)
         if u.has_full_allegiance(PLAYER_DEITY_ID) {
@@ -1222,18 +1196,72 @@ fn draw_allegiance_crown(gizmos: &mut Gizmos, center: Vec2, col_gold: Color, col
     gizmos.circle_2d(Isometry2d::from_translation(peak_m), 1.5, col_purple);
 }
 
-/// Faz 2.3.3: Draws a distinct geometric Deity Stronghold Seal above each deity's primary capital universe.
-fn draw_deity_capital_seal(
-    gizmos: &mut Gizmos,
-    center: Vec2,
-    deity_id: u32,
-    t: f32,
-    seal_col: Color,
-    accent_col: Color,
+/// Each unsealed deity's capital: its most influential dominated universe the player can see.
+fn deity_capitals(sim: &dominion_sim::SimulationState) -> Vec<(u32, u32)> {
+    sim.deities
+        .iter()
+        .filter(|d| !d.is_sealed)
+        .filter_map(|d| {
+            sim.universes
+                .iter()
+                .filter(|u| !u.is_destroyed && u.discovered_by_player && u.is_dominated_by(d.id))
+                .max_by(|a, b| a.influence_of(d.id).total_cmp(&b.influence_of(d.id)))
+                .map(|u| (u.id, d.id))
+        })
+        .collect()
+}
+
+/// Faz 4.2: one procedural sigil sprite per deity, floating above its capital.
+#[derive(Component)]
+pub struct CapitalSigilSprite(pub u32);
+
+const CAPITAL_SIGIL_WORLD_SIZE: f32 = 30.0;
+
+fn spawn_capital_sigils(
+    mut commands: Commands,
+    runtime: Res<GameRuntimeState>,
+    art: Res<ArtLibrary>,
 ) {
-    let sides = 3 + ((deity_id as usize) % 5);
-    draw_regular_polygon(gizmos, center, 5.8, sides, t * 0.35, seal_col);
-    draw_diamond(gizmos, center, 2.8, accent_col);
+    for deity in &runtime.sim.deities {
+        let mut sprite = Sprite::from_image(art.sigil(deity.archetype));
+        sprite.custom_size = Some(Vec2::splat(CAPITAL_SIGIL_WORLD_SIZE));
+        commands.spawn((
+            CapitalSigilSprite(deity.id),
+            sprite,
+            Transform::from_xyz(0.0, 0.0, 4.0),
+            Visibility::Hidden,
+        ));
+    }
+}
+
+fn sync_capital_sigils(
+    runtime: Res<GameRuntimeState>,
+    mut q: Query<(
+        &CapitalSigilSprite,
+        &mut Transform,
+        &mut Visibility,
+        &mut Sprite,
+    )>,
+) {
+    let capitals = deity_capitals(&runtime.sim);
+    let t = runtime.anim_time;
+    for (sigil, mut transform, mut visibility, mut sprite) in &mut q {
+        let Some(&(universe_id, _)) = capitals.iter().find(|&&(_, d)| d == sigil.0) else {
+            *visibility = Visibility::Hidden;
+            continue;
+        };
+        let Some(u) = runtime.sim.universes.get(universe_id as usize) else {
+            continue;
+        };
+        *visibility = Visibility::Visible;
+        let bob = (t * 1.6 + sigil.0 as f32).sin() * 1.5;
+        transform.translation = Vec3::new(u.position[0], u.position[1] + 29.0 + bob, 4.0);
+        transform.rotation = Quat::from_rotation_z((t * 0.25 + sigil.0 as f32).sin() * 0.12);
+        let breathe = 1.0 + (t * 2.1 + sigil.0 as f32).sin() * 0.04;
+        transform.scale = Vec3::splat(breathe);
+        let selected = runtime.selected_rival_deity_id == sigil.0;
+        sprite.color = Color::WHITE.with_alpha(if selected { 1.0 } else { 0.88 });
+    }
 }
 
 fn update_and_draw_map_vfx(
