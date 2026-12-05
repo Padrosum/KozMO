@@ -156,3 +156,20 @@ Her tanrının arketipine özgü tek bir **İmza Mucizesi** vardır. Mucize bede
 | Nyxarion (Çöküş Elçisi) | Hiçlik Yarığı | Herhangi bir evren | -18 İstikrar, +12 Tehlike; +25 Öz ve 30 Ruha kadar | 15 Nüfuz | 12 |
 | Mechanon (Mekanik Düzen) | Saat Mekanizması | Hedefsiz | Hâkim olunan her evrene +3 İstikrar, +25 Nüfuz | 20 Öz | 14 |
 | Vespera (Gölge Diplomat) | Fısıltı Ağı | Rakip tanrı | Hedeften 30 Nüfuza kadar çalar; ilişki -10 | 20 Ruh | 14 |
+
+## 10. Görüntü, Çözünürlük ve Okuma (`Faz 5`)
+
+Arayüz "Usturlap" tasarım diliyle çizilir: mürekkep laciverti yüzen paneller, pirinç ince çizgiler, kazınmış bölüm başlıkları. Tüm ölçüler 1080p tasarım tuvalinde tanımlıdır ve oyun bunu pencerenin gerçek boyutuna göre büyütür; harita kamerası da aynı kuralı izler.
+
+| Ekran | Arayüz ölçeği |
+| :--- | :---: |
+| 1920×1080 (1080p) | ×1,00 |
+| 2560×1440 (2K) | ×1,33 |
+| 3840×2160 (4K) | ×2,00 |
+
+* **Ekran modu (`F11` veya Ayarlar → Ekran Modu):** Pencere, Kenarsız Tam Ekran (varsayılan, monitörün yerel çözünürlüğü) ve Özel Tam Ekran.
+* **Yazı boyutu (Ayarlar → Yazı Boyutu):** Otomatik ölçeğin üstüne %90, %100, %115, %130 veya %150.
+* **Harita ışıması:** Evren ve geçitlerin çevresine yumuşak ışık (bloom); zayıf ekran kartlarında kapatılabilir.
+* Bu ayarlar kayıt klasöründeki `settings.json` dosyasında saklanır.
+* Sağ paneldeki okuma alanı (evren ayrıntısı, Panteon efsanesi, Wiki) fare tekerleğiyle kayar; fare panellerin üzerindeyken tekerlek haritayı yakınlaştırmaz. Düğme açıklamaları imlecin yanında yarım saniyede açılır.
+

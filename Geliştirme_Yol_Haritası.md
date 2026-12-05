@@ -1,6 +1,6 @@
 # KozMO — Faz 2.2 ve 2.3 Geliştirme Yol Haritası ve Tasarım Taslağı (`Geliştirme_Yol_Haritası.md`)
 
-> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.5 ve Faz 4.1–4.3 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
+> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.5, Faz 4.1–4.3 ve Faz 5.1–5.4 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
 > **Kapsam:** **Adım 2.1 (Tüm Markdown Belgelerinin ve Lisans Kayıtlarının KozMO v0.2 ile Senkronizasyonu)**, **Faz 2.2 (Derinleştirilmiş Uygarlık Doktrinleri, Rakip Kültler ve Mezhep Savaşları)**, **Faz 2.3 (Başlangıç Arkeolojisi, Harita Görünüm Katmanları `M` ve Başkent Mühür Geometrisi)** ve **Faz 2.4 (Prosedürel Kozmik Ses / Sentezleyici Geri Bildirimi `V` / `♪ Ses`)** simülasyon çekirdeğine ve arayüze eksiksiz uygulanmış ve birim testleriyle doğrulanmıştır.
 
 ---
@@ -172,6 +172,21 @@ dom/full = player's dominated / full-allegiance universes at the end; rival = st
 Rakiplerin Zor seviyede oyuncuyu yenme oranı %7'den %11'e çıktı; Faz 3 bulguları (zorluk etkisiz, oyun kısa) sürüyor ve 3.6 önerileri hâlâ onay bekliyor.
 
 **Geliştirici seçenekleri:** `KOZMO_SKIP_MENU=1`, `KOZMO_TAB=deities`, `KOZMO_TICKS=N`, `KOZMO_UI_SCALE=0.85`; `KOZMO_ART_PREVIEW=dizin cargo test -p dominion-game art_preview` üretilen görsellerin PNG önizlemesini yazar.
+
+---
+
+## Faz 5 — "Usturlap" arayüzü ve yerel çözünürlük (5 Aralık 2026)
+
+Alihan'ın isteği: arayüzü tamamen yenile ve farklı bir tasarım diline geç; Wiki ve açıklama yazıları okunmayacak kadar küçük; genel kalite artışı; yerel 1080p, 2K ve 4K desteği.
+
+| Adım | İş | Durum |
+| :--- | :--- | :--- |
+| 5.1 | `display.rs`: 1080p tasarım tuvali (`resolution_scale` = min(yükseklik/1080, genişlik/1600)); `UiScale` ve harita kamerası (`ScalingMode::AutoMin`) aynı kuralla ölçeklenir. Kenarsız tam ekran varsayılan; Pencere / Kenarsız / Özel tam ekran (`F11`), yazı boyutu %90–150, harita ışıması (HDR + Bloom); `settings.json` ile kalıcı. | ✅ |
+| 5.2 | "Usturlap" tasarım dili: yeni palet, tip ölçeği (gövde 14,5 px; eskisi 9–11 px), gradyanlı ve gölgeli yüzen paneller, harf aralıklı kazınmış bölüm başlıkları, kaynak kutucukları, segmentli hız ve sekme denetimleri, esnek düğme ızgarası (`BtnW`). Ana menü, olay günlüğü, Panteon kartı ve sonuç penceresi yeniden çizildi. | ✅ |
+| 5.3 | Okuma kalitesi: kaydırılabilir okuma alanı (Panteon kartı dahil), panel üstünde tekerlek harita zoom'unu engeller, imleci izleyen 0,55 sn ipucu kutusu, eski `=== BAŞLIK ===` satırları ◆ başlığa dönüşür, sayfa başına 10 evren, ikilem düğmeleri yalnız ikilem varken görünür. | ✅ |
+| 5.4 | Kalite: harita yazıları 2× süper örneklemeyle keskin, gizmo çizgileri çözünürlükle kalınlaşır, mühür/ikon/nebula dokuları 256/128/1024 px. | ✅ |
+
+Oyun kuralı ve kayıt biçimi değişmedi. Geliştirici seçenekleri: `KOZMO_WINDOW=windowed|borderless|fullscreen`, `KOZMO_UI_SCALE`, `KOZMO_OVERLAY=N`, `KOZMO_THEME=N`.
 
 ---
 

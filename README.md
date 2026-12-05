@@ -21,6 +21,7 @@ Sen yokken bile evrenler dönmeye devam eder. Uygarlıklar doğar, doktrinlerine
 - 🧠 **Uygarlıklar kendi iradesine sahip.** Beş doktrin (`Bilge`, `Tapınakçı`, `Kuşkucu`, `Hanedan`, `Mistik`) sadece sayı değiştirmez; bir uygarlığın sana tapıp tapmayacağını, bilimsel kalkanını, isyan eşiğini ve mezhep savaşlarındaki tarafını belirler.
 - ⚔️ **Mezhep savaşları gerçekten kan döker.** İki tanrı aynı evrende %25 nüfuzu aşarsa uygarlıklar kültlere bölünür. Ruh havuzu ölülerle dolar, kazanan ilah +%8 nüfuz kazanır — kaybeden ise tarihe gömülür.
 - 🔱 **Dokuz tanrı, dokuz efsane, dokuz imza mucizesi.** Her tanrının köken efsanesi, kutsal sözü, kodla çizilmiş geometrik mührü ve yalnız ona ait, bekleme süreli bir İmza Mucizesi var: Vaelkor'un Demir Taç Seferi rakibinin nüfuzunu kırar, Vespera'nın Fısıltı Ağı senin nüfuzunu çalar.
+- 🖥️ **1080p, 2K ve 4K'da yerel netlik.** Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; "Usturlap" arayüzü ve harita 1080p tasarım tuvalinden ekrana göre ölçeklenir. Yazı boyutu, ekran modu ve harita ışıması ayarlardan değiştirilebilir ve hatırlanır.
 - 🎨 **Tek bir görsel dosyası olmadan.** Mühürler, mucize ikonları ve nebula oyun açılırken kendi yazılımsal çizicimizle koddan üretilir.
 - 🏛️ **Her evrenin senden önce bir geçmişi var.** Kadim Çağ arkeolojisi, sana yeni girdiğin bir evrenin neden harabeye döndüğünü anlatır.
 - 🎼 **Sıfır ses dosyası, tam kozmik atmosfer.** Tüm sesler çalışma zamanında sentezlenir: kehanet çanları, mucize akorları, ilahi darbe gök gürültüsü, zafer fanfarı. Kurulum derdi yok, tek ikili dosya yeter.
@@ -90,6 +91,7 @@ Kazanamazsın. **Üç farklı yoldan kazanırsın:**
 | `F1` veya `H` | KozMO Wiki ve eğitici |
 | `F5` / `F9` | Hızlı kaydet / hızlı yükle |
 | `Shift+F9` | Otomatik kaydı yükle (her 10 turda bir yazılır) |
+| `F11` | Pencere ↔ kenarsız tam ekran (yerel çözünürlük) |
 | `Esc` | Menü / geri |
 
 ---
