@@ -6,6 +6,7 @@ mod ascension;
 mod conflict;
 mod diplomacy;
 mod gateways;
+mod signature;
 mod universe;
 
 /// Actor data computed once per action and shared by every action handler.
@@ -142,6 +143,10 @@ impl SimulationState {
             DivineAction::ChannelAmbientEnergy { universe_id } => {
                 self.act_channel_ambient_energy(&actor, universe_id)
             }
+            DivineAction::InvokeSignatureMiracle {
+                universe_id,
+                target_deity_id,
+            } => self.act_invoke_signature_miracle(&actor, universe_id, target_deity_id),
         };
 
         if let Ok(mut msg) = action_result {

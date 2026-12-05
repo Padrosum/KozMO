@@ -1,6 +1,7 @@
 //! Phase 4: rival deity AI decisions.
 
 use super::*;
+use crate::signature::SignatureMiracle;
 
 impl SimulationState {
     pub(super) fn phase_4_run_rival_ai_decisions(&mut self) {
@@ -20,6 +21,9 @@ impl SimulationState {
             if !(self.tick + deity_id as u64).is_multiple_of(2) {
                 continue;
             }
+
+            // 0. Signature miracle whenever it is ready and a sensible target exists.
+            self.try_rival_signature_miracle(d_idx);
 
             // 1. Try unlocking an affordable power aligned with archetype
             let preferred_tree = match self.deities[d_idx].archetype {
@@ -167,5 +171,74 @@ impl SimulationState {
 
             let _ = self.execute_action(deity_id, action);
         }
+    }
+
+    /// Rival use of the deity's signature miracle with archetype-aware targeting.
+    /// Fails silently (no resources spent) when unaffordable, on cooldown or targetless.
+    fn try_rival_signature_miracle(&mut self, d_idx: usize) {
+        let deity = &self.deities[d_idx];
+        let deity_id = deity.id;
+        let miracle = deity.signature();
+        if deity.signature_cooldown_remaining(self.tick) > 0
+            || !deity.resources.can_afford(&miracle.cost())
+        {
+            return;
+        }
+        let live = self.universes.iter().filter(|u| !u.is_destroyed);
+        let pick = |best: Option<&Universe>| best.map(|u| u.id);
+        let (universe_id, target_deity_id) = match miracle {
+            // Contest universes where the caster has a foothold but is not dominant yet.
+            SignatureMiracle::IronCrownCampaign | SignatureMiracle::EdictOfTheSun => (
+                pick(
+                    live.filter(|u| u.influence_of(deity_id) > 0.0 && !u.is_dominated_by(deity_id))
+                        .max_by(|a, b| {
+                            a.influence_of(deity_id)
+                                .total_cmp(&b.influence_of(deity_id))
+                        }),
+                ),
+                None,
+            ),
+            // Drain the richest reservoir within reach.
+            SignatureMiracle::BlackScythe | SignatureMiracle::VoidRift => (
+                pick(
+                    live.filter(|u| u.influence_of(deity_id) > 0.0 && u.soul_reservoir >= 20)
+                        .max_by_key(|u| u.soul_reservoir),
+                ),
+                None,
+            ),
+            // Shore up the shakiest owned universe.
+            SignatureMiracle::VerdantSanctuary | SignatureMiracle::GoldenCompass => (
+                pick(
+                    live.filter(|u| u.is_dominated_by(deity_id))
+                        .min_by(|a, b| a.stability.total_cmp(&b.stability)),
+                ),
+                None,
+            ),
+            SignatureMiracle::Clockwork => (None, None),
+            // Whisper against whoever holds the most influence.
+            SignatureMiracle::WebOfWhispers => (
+                None,
+                self.deities
+                    .iter()
+                    .filter(|d| d.id != deity_id && !d.is_sealed && d.resources.influence > 0)
+                    .max_by_key(|d| d.resources.influence)
+                    .map(|d| d.id),
+            ),
+            SignatureMiracle::EchoOfAwakening => (
+                pick(live.into_iter().find(|u| u.is_dominated_by(deity_id))),
+                None,
+            ),
+        };
+        let needs_target = !matches!(miracle, SignatureMiracle::Clockwork);
+        if needs_target && universe_id.is_none() && target_deity_id.is_none() {
+            return;
+        }
+        let _ = self.execute_action(
+            deity_id,
+            DivineAction::InvokeSignatureMiracle {
+                universe_id,
+                target_deity_id,
+            },
+        );
     }
 }

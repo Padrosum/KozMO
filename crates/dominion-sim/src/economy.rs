@@ -95,6 +95,7 @@ pub enum ResourceSource {
     DivineHarvest,
     AnomalyDiscovery,
     DiplomacyTribute,
+    SignatureMiracle,
 }
 
 impl ResourceSource {
@@ -107,6 +108,7 @@ impl ResourceSource {
             Self::DivineHarvest => "Tanrısal Hasat",
             Self::AnomalyDiscovery => "Kozmik Anomali",
             Self::DiplomacyTribute => "Diplomatik Haraç",
+            Self::SignatureMiracle => "İmza Mucizesi",
         }
     }
 }
@@ -119,6 +121,7 @@ pub enum ResourceExpenditure {
     UniverseCreation,
     DiplomacyPact,
     AscensionRitual,
+    SignatureMiracle,
 }
 
 impl ResourceExpenditure {
@@ -130,6 +133,7 @@ impl ResourceExpenditure {
             Self::UniverseCreation => "Evren Şekillendirme",
             Self::DiplomacyPact => "Diplomasi Anlaşması",
             Self::AscensionRitual => "Aşkınlık Ritüeli",
+            Self::SignatureMiracle => "İmza Mucizesi",
         }
     }
 }

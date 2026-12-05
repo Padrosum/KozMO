@@ -299,9 +299,22 @@ pub struct Deity {
     pub shaped_universes_count: u32,
     /// Progress toward Cosmic Transcendence (0.0 to 100.0).
     pub ascension_progress: f32,
+    /// First tick at which the deity's signature miracle may be invoked again.
+    #[serde(default)]
+    pub signature_ready_tick: u64,
 }
 
 impl Deity {
+    /// The unique signature miracle granted by this deity's archetype.
+    pub fn signature(&self) -> crate::signature::SignatureMiracle {
+        crate::signature::SignatureMiracle::for_archetype(self.archetype)
+    }
+
+    /// Turns left before the signature miracle can be invoked again at `tick`.
+    pub fn signature_cooldown_remaining(&self, tick: u64) -> u64 {
+        self.signature_ready_tick.saturating_sub(tick)
+    }
+
     pub fn has_power(&self, power: PowerId) -> bool {
         self.unlocked_powers.contains(&power)
     }

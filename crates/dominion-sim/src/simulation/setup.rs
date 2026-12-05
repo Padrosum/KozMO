@@ -43,6 +43,7 @@ impl SimulationState {
             sealed_by: None,
             shaped_universes_count: 0,
             ascension_progress: 0.0,
+            signature_ready_tick: 0,
         });
 
         let rival_specs = [
@@ -99,6 +100,7 @@ impl SimulationState {
                 sealed_by: None,
                 shaped_universes_count: 0,
                 ascension_progress: 0.0,
+                signature_ready_tick: 0,
             });
         }
 

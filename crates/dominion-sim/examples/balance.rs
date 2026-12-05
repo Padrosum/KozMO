@@ -120,6 +120,12 @@ fn bot_candidates(state: &SimulationState) -> Vec<DivineAction> {
     for u in frontier.iter().take(2) {
         out.push(DivineAction::SpreadProphecy { universe_id: u.id });
     }
+    if let Some(u) = frontier.first() {
+        out.push(DivineAction::InvokeSignatureMiracle {
+            universe_id: Some(u.id),
+            target_deity_id: None,
+        });
+    }
 
     // Exploit: harvest the richest owned reservoir, repair unstable holdings.
     let mut owned: Vec<_> = live().filter(|u| u.is_dominated_by(me)).collect();

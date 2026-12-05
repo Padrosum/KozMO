@@ -269,6 +269,11 @@ pub enum DivineAction {
     ReshapeUniverseDomain { universe_id: u32 },
     /// Kozmik Rezonans Başlat: Evrenin ortam enerjisini kanalize ederek ruh üretir ve açık geçitlerden komşulara nüfuz yayar.
     ChannelAmbientEnergy { universe_id: u32 },
+    /// İmza Mucizesi: Tanrının arketipine özgü, bekleme süreli eşsiz yeteneği.
+    InvokeSignatureMiracle {
+        universe_id: Option<u32>,
+        target_deity_id: Option<u32>,
+    },
 }
 
 impl DivineAction {
@@ -353,6 +358,7 @@ impl DivineAction {
                 20 / anchor_discount,
             ),
             Self::ChannelAmbientEnergy { .. } => Resources::new(0, 30, 10),
+            Self::InvokeSignatureMiracle { .. } => deity.signature().cost(),
             Self::FocusUniverse { .. } | Self::ResolveDilemma { .. } => Resources::ZERO,
         }
     }

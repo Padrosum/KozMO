@@ -55,7 +55,7 @@ fn scripted_player_action(state: &SimulationState, step: u64) -> DivineAction {
         .map_or(frontier, |g| g.target_universe_id);
     let power = PowerId::ALL[(step as usize / 3) % PowerId::ALL.len()];
 
-    match step % 24 {
+    match step % 25 {
         0 => DivineAction::SpreadProphecy {
             universe_id: frontier,
         },
@@ -109,6 +109,10 @@ fn scripted_player_action(state: &SimulationState, step: u64) -> DivineAction {
         },
         21 => DivineAction::ReshapeUniverseDomain { universe_id: own },
         22 => DivineAction::ChannelAmbientEnergy { universe_id: own },
+        23 => DivineAction::InvokeSignatureMiracle {
+            universe_id: Some(own),
+            target_deity_id: None,
+        },
         _ => DivineAction::CloseGateway {
             from_universe_id: own,
             to_universe_id: gateway_target,
@@ -162,11 +166,12 @@ fn golden_configs() -> Vec<(&'static str, SimulationConfig)> {
 
 const GOLDEN_TICKS: u64 = 150;
 
-/// Fingerprints recorded before the Faz 3 refactors. See module docs before editing.
+/// Fingerprints re-recorded for Faz 4.1 (signature miracles: an intentional rule change).
+/// See module docs before editing.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0xb0afd9d379e0f39f),
-    ("story-sandbox", 0xc43007035ea26004),
-    ("grandmaster", 0x449c233338f89cf2),
+    ("default", 0xcd3f3f6dcb7c1dcf),
+    ("story-sandbox", 0x76fa4bb50c898bff),
+    ("grandmaster", 0xc1bc214b4e5ea0b5),
 ];
 
 #[test]

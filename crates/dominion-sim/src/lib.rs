@@ -4,6 +4,7 @@ pub mod economy;
 pub mod events;
 pub mod rng;
 pub mod save;
+pub mod signature;
 pub mod simulation;
 pub mod universe;
 
@@ -19,6 +20,7 @@ pub use save::{
     deserialize_save, load_from_path, migrate_v1_to_v2, save_to_path_atomic, serialize_save,
     LegacySaveEnvelopeV1, SaveEnvelope, SaveError, CURRENT_SAVE_SCHEMA_VERSION, SAVE_MAGIC,
 };
+pub use signature::{SignatureMiracle, SignatureTarget};
 pub use simulation::{
     CosmicDilemma, DifficultyLevel, DivineAction, GameMode, GameOutcome, SimulationConfig,
     SimulationState, TutorialStep, VictoryPath, CREATION_REQUIRED_SHAPED_UNIVERSES,
