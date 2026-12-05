@@ -11,22 +11,21 @@ pub(super) fn spawn_pantheon_card(parent: &mut ChildSpawnerCommands) {
             PantheonCard,
             Node {
                 width: percent(100),
-                padding: UiRect::all(px(10)),
+                padding: UiRect::all(px(14)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(10)),
+                border_radius: BorderRadius::all(px(CARD_RADIUS)),
                 flex_direction: FlexDirection::Column,
-                row_gap: px(7),
+                row_gap: px(10),
                 flex_shrink: 0.0,
                 display: Display::None,
                 ..default()
             },
-            BackgroundColor(COL_BG_PANEL),
-            BorderColor::all(COL_ACCENT_GOLD.with_alpha(0.35)),
+            card(COL_ACCENT_GOLD),
         ))
         .with_children(|card| {
             card.spawn(Node {
                 flex_direction: FlexDirection::Row,
-                column_gap: px(10),
+                column_gap: px(14),
                 align_items: AlignItems::Center,
                 ..default()
             })
@@ -35,67 +34,50 @@ pub(super) fn spawn_pantheon_card(parent: &mut ChildSpawnerCommands) {
                     PantheonSigilImage,
                     ImageNode::default(),
                     Node {
-                        width: px(76),
-                        height: px(76),
+                        width: px(92),
+                        height: px(92),
                         flex_shrink: 0.0,
                         ..default()
                     },
                 ));
                 head.spawn((
                     PantheonHeaderText,
-                    Text::new(""),
-                    TextFont {
-                        font_size: FontSize::Px(13.5),
-                        ..default()
-                    },
-                    TextColor(COL_TEXT_PRIMARY),
+                    label("", TS_HEADING, COL_TEXT_PRIMARY),
+                    LineHeight::RelativeToFont(1.3),
                     Node {
                         flex_grow: 1.0,
                         ..default()
                     },
                 ));
             });
-            card.spawn((
-                PantheonLoreText,
-                Text::new(""),
-                TextFont {
-                    font_size: FontSize::Px(10.0),
-                    ..default()
-                },
-                TextColor(COL_TEXT_SECONDARY),
-            ));
+            card.spawn((PantheonLoreText, body_text("", COL_TEXT_SECONDARY)));
             card.spawn((
                 Node {
                     flex_direction: FlexDirection::Row,
-                    column_gap: px(9),
+                    column_gap: px(12),
                     align_items: AlignItems::Center,
-                    padding: UiRect::all(px(7)),
+                    padding: UiRect::all(px(10)),
                     border: UiRect::all(px(1)),
-                    border_radius: BorderRadius::all(px(8)),
+                    border_radius: BorderRadius::all(px(10)),
                     ..default()
                 },
-                BackgroundColor(COL_BG_DEEP),
-                BorderColor::all(COL_ACCENT_PURPLE.with_alpha(0.3)),
+                super::card(COL_ACCENT_PURPLE),
             ))
             .with_children(|sig| {
                 sig.spawn((
                     PantheonSignatureIcon,
                     ImageNode::default(),
                     Node {
-                        width: px(44),
-                        height: px(44),
+                        width: px(54),
+                        height: px(54),
                         flex_shrink: 0.0,
                         ..default()
                     },
                 ));
                 sig.spawn((
                     PantheonSignatureText,
-                    Text::new(""),
-                    TextFont {
-                        font_size: FontSize::Px(10.0),
-                        ..default()
-                    },
-                    TextColor(COL_TEXT_PRIMARY),
+                    label("", TS_LABEL, COL_TEXT_PRIMARY),
+                    LineHeight::RelativeToFont(1.35),
                     Node {
                         flex_grow: 1.0,
                         ..default()
@@ -118,12 +100,13 @@ pub(super) fn spawn_deity_chip(
             Hovered::default(),
             UiAction::SelectPantheonDeity(deity_id),
             Node {
-                width: px(84),
-                height: px(26),
-                padding: UiRect::axes(px(4), px(2)),
+                flex_basis: percent(30),
+                flex_grow: 1.0,
+                height: px(34),
+                padding: UiRect::axes(px(5), px(2)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(13)),
-                column_gap: px(4),
+                border_radius: BorderRadius::all(px(17)),
+                column_gap: px(6),
                 align_items: AlignItems::Center,
                 ..default()
             },
@@ -135,20 +118,13 @@ pub(super) fn spawn_deity_chip(
                 DeityChip(deity_id),
                 ImageNode::new(sigil),
                 Node {
-                    width: px(20),
-                    height: px(20),
+                    width: px(26),
+                    height: px(26),
                     flex_shrink: 0.0,
                     ..default()
                 },
             ));
-            chip.spawn((
-                Text::new(label),
-                TextFont {
-                    font_size: FontSize::Px(9.6),
-                    ..default()
-                },
-                TextColor(COL_TEXT_PRIMARY),
-            ));
+            chip.spawn(super::label(label, TS_SMALL, COL_TEXT_PRIMARY));
         });
 }
 
@@ -185,6 +161,19 @@ type ChipImageQuery<'w, 's> = Query<
     (Without<PantheonSigilImage>, Without<PantheonSignatureIcon>),
 >;
 
+type DilemmaRowQuery<'w, 's> = Query<
+    'w,
+    's,
+    &'static mut Node,
+    (
+        With<DilemmaButtonRow>,
+        Without<PantheonCard>,
+        Without<ProgressBarsCard>,
+    ),
+>;
+
+/// Shows the pantheon card, progress card and dilemma row for the active tab.
+#[allow(clippy::too_many_arguments)] // Bevy system parameters
 pub(super) fn refresh_pantheon_card(
     runtime: Res<GameRuntimeState>,
     art: Res<ArtLibrary>,
@@ -192,7 +181,34 @@ pub(super) fn refresh_pantheon_card(
     mut q_images: CardImageQuery,
     mut q_texts: CardTextQuery,
     mut q_chips: ChipImageQuery,
+    mut q_bars: Query<&mut Node, (With<ProgressBarsCard>, Without<PantheonCard>)>,
+    mut q_dilemma: DilemmaRowQuery,
 ) {
+    // Dilemma choices only take room while a dilemma waits for an answer.
+    let dilemma_display = if runtime.sim.active_dilemma.is_some() {
+        Display::Flex
+    } else {
+        Display::None
+    };
+    for mut node in &mut q_dilemma {
+        if node.display != dilemma_display {
+            node.display = dilemma_display;
+        }
+    }
+    let show_bars = matches!(
+        runtime.active_tab,
+        InspectorTab::Universe | InspectorTab::VictoryAndLedger
+    );
+    for mut node in &mut q_bars {
+        let want = if show_bars {
+            Display::Flex
+        } else {
+            Display::None
+        };
+        if node.display != want {
+            node.display = want;
+        }
+    }
     let visible = runtime.active_tab == InspectorTab::Deities;
     for mut node in &mut q_card {
         let want = if visible {
@@ -303,11 +319,11 @@ pub(super) fn spawn_signature_button(
             UiAction::InvokeSignature,
             Node {
                 width: percent(100),
-                height: px(30),
-                padding: UiRect::axes(px(6), px(2)),
+                height: px(44),
+                padding: UiRect::axes(px(10), px(4)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(8)),
-                column_gap: px(8),
+                border_radius: BorderRadius::all(px(11)),
+                column_gap: px(10),
                 align_items: AlignItems::Center,
                 justify_content: JustifyContent::Center,
                 ..default()
@@ -319,18 +335,18 @@ pub(super) fn spawn_signature_button(
             btn.spawn((
                 ImageNode::new(icon),
                 Node {
-                    width: px(24),
-                    height: px(24),
+                    width: px(34),
+                    height: px(34),
                     ..default()
                 },
             ));
             btn.spawn((
-                Text::new(format!("✧ İmza Mucizesi: {miracle_name}")),
-                TextFont {
-                    font_size: FontSize::Px(10.6),
-                    ..default()
-                },
-                TextColor(COL_ACCENT_GOLD),
+                HeadingText,
+                label(
+                    format!("✧ İmza Mucizesi · {miracle_name}"),
+                    TS_LABEL,
+                    COL_ACCENT_GOLD,
+                ),
             ));
         });
 }

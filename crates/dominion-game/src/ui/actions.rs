@@ -8,6 +8,7 @@ pub(super) fn on_ui_button_activate(
     mut runtime: ResMut<GameRuntimeState>,
     mut q_tab_containers: Query<(&TabContainer, &mut Node)>,
     mut app_exit: MessageWriter<AppExit>,
+    mut display: ResMut<DisplaySettings>,
 ) {
     let Ok(&action) = q_actions.get(activate.entity) else {
         return;
@@ -63,6 +64,22 @@ pub(super) fn on_ui_button_activate(
         }
         UiAction::ExitGame => {
             app_exit.write(AppExit::Success);
+        }
+        UiAction::CycleDisplayMode => {
+            display.mode = display.mode.next();
+            runtime.status_message = format!("Görüntü modu: {}", display.mode.label_tr());
+        }
+        UiAction::CycleTextScale => {
+            display.text_scale = display.next_text_scale();
+            runtime.status_message =
+                format!("Arayüz yazı boyutu: %{:.0}", display.text_scale * 100.0);
+        }
+        UiAction::ToggleBloom => {
+            display.bloom = !display.bloom;
+            runtime.status_message = format!(
+                "Harita ışıması: {}",
+                if display.bloom { "AÇIK" } else { "KAPALI" }
+            );
         }
         UiAction::SetSpeed(spd) => {
             runtime.speed = spd;

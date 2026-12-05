@@ -15,6 +15,7 @@ pub(super) type HoverButtonQuery<'a> = (
     Option<&'a LeftQuickSlotButton>,
 );
 
+#[allow(clippy::too_many_arguments)] // Bevy system parameters
 pub(super) fn refresh_button_hover_tooltip(
     time: Res<Time>,
     runtime: Res<GameRuntimeState>,
@@ -23,6 +24,8 @@ pub(super) fn refresh_button_hover_tooltip(
     q_buttons: Query<HoverButtonQuery, With<Button>>,
     mut q_overlay: Single<&mut Node, With<ButtonHoverTooltipOverlay>>,
     mut q_text: Single<&mut Text, With<ButtonHoverTooltipText>>,
+    window: Single<&Window, With<bevy::window::PrimaryWindow>>,
+    ui_scale: Res<UiScale>,
 ) {
     if runtime.show_main_menu {
         tracker.hovered_entity = None;
@@ -58,7 +61,7 @@ pub(super) fn refresh_button_hover_tooltip(
     }
 
     // Show detailed explanation card when cursor stays on an interactive button for ~2 seconds
-    if tracker.elapsed_secs < 1.85 {
+    if tracker.elapsed_secs < 0.55 {
         if q_overlay.display != Display::None {
             q_overlay.display = Display::None;
         }
@@ -98,6 +101,32 @@ pub(super) fn refresh_button_hover_tooltip(
         "★ ETKİLEŞİMLİ BUTON\nSol tıklayarak bu komutu çalıştırabilirsin.".to_string()
     };
 
+    // Follow the cursor, flipping to the other side near the window edges.
+    if let Some(cursor) = window.cursor_position() {
+        let scale = ui_scale.0.max(0.01);
+        let (cx, cy) = (cursor.x / scale, cursor.y / scale);
+        let (w, h) = (window.width() / scale, window.height() / scale);
+        const TIP_W: f32 = 460.0;
+        let left = if cx + 22.0 + TIP_W < w {
+            cx + 22.0
+        } else {
+            (cx - 22.0 - TIP_W).max(8.0)
+        };
+        let (top, bottom) = if cy < h * 0.55 {
+            (px(cy + 22.0), Val::Auto)
+        } else {
+            (Val::Auto, px(h - cy + 16.0))
+        };
+        if q_overlay.left != px(left) {
+            q_overlay.left = px(left);
+        }
+        if q_overlay.top != top {
+            q_overlay.top = top;
+        }
+        if q_overlay.bottom != bottom {
+            q_overlay.bottom = bottom;
+        }
+    }
     if q_overlay.display != Display::Flex {
         q_overlay.display = Display::Flex;
     }
@@ -166,6 +195,15 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
         }
         UiAction::ToggleBackgroundOptimization => {
             "★ UZAK EVREN ARKA PLAN OPTİMİZASYONU\nOdak dışındaki uzak evrenlerin simülasyonunu deterministik toplu adımlarla çalıştırarak 60 evrende yüksek FPS ve düşük işlemci kullanımı sağlar.".to_string()
+        }
+        UiAction::CycleDisplayMode => {
+            "★ GÖRÜNTÜ MODU (F11)\nPencere → Kenarsız Tam Ekran → Özel Tam Ekran arasında geçer. Tam ekran modları monitörün yerel çözünürlüğünü (1080p, 2K, 4K) kullanır; arayüz ve harita bu çözünürlüğe göre kendiliğinden ölçeklenir.".to_string()
+        }
+        UiAction::CycleTextScale => {
+            "★ YAZI VE ARAYÜZ BOYUTU\nOtomatik çözünürlük ölçeğinin üstüne %90–%150 arası kişisel büyütme ekler. Ayar kalıcıdır.".to_string()
+        }
+        UiAction::ToggleBloom => {
+            "★ HARİTA IŞIMASI (BLOOM)\nEvrenlerin, geçitlerin ve mühürlerin çevresine yumuşak bir ışık hâlesi ekler. Zayıf ekran kartlarında kapatabilirsin.".to_string()
         }
         UiAction::ExitGame => {
             "★ OYUNDAN ÇIKIŞ\nKozMO simülasyonunu güvenli biçimde kapatır ve masaüstüne döner.".to_string()

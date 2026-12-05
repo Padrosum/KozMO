@@ -149,6 +149,7 @@ pub(super) type MainMenuScenarioTextFilter = (
     Without<MainMenuSettingsText>,
 );
 
+#[allow(clippy::too_many_arguments)] // Bevy system parameters
 pub(super) fn refresh_main_menu_overlay(
     runtime: Res<GameRuntimeState>,
     mut q_overlay: Single<&mut Node, (With<MainMenuOverlay>, Without<MainMenuSettingsContainer>)>,
@@ -159,6 +160,9 @@ pub(super) fn refresh_main_menu_overlay(
     mut q_name_text: Single<&mut Text, MainMenuDeityNameFilter>,
     mut q_settings_text: Single<&mut Text, MainMenuSettingsTextFilter>,
     mut q_scenario_text: Single<&mut Text, MainMenuScenarioTextFilter>,
+    display: Res<DisplaySettings>,
+    resolution: Res<ResolutionScale>,
+    window: Single<&Window, With<bevy::window::PrimaryWindow>>,
 ) {
     let target_overlay_disp = if runtime.show_main_menu {
         Display::Flex
@@ -200,19 +204,25 @@ pub(super) fn refresh_main_menu_overlay(
     set_text_if_changed(
         &mut q_settings_text,
         format!(
-            "=== ⚙ OYUN VE GÖRÜNÜM AYARLARI ===\n\
-            • Seçili Başlangıç Senaryosu: {} ({})\n\
-            • Aktif Arayüz & Harita Teması: {}\n\
-            • Prosedürel Kozmik Ses Sentezleyicisi (♪): {}\n\
-            • Yüksek Kontrastlı Tehlike Sembolleri (▲): {}\n\
-            • Uzak Evren Arka Plan Optimizasyonu: {}",
+            "Ekran: {} · {}×{} piksel\n\
+            Arayüz ölçeği: ×{:.2} (çözünürlük ×{:.2} · yazı %{:.0}) · Işıma: {}\n\
+            Senaryo: {} ({})\n\
+            Tema: {} · Ses (V): {}\n\
+            Tehlike sembolleri (▲): {} · Uzak evren optimizasyonu: {}",
+            display.mode.label_tr(),
+            window.physical_width(),
+            window.physical_height(),
+            resolution.0 * display.text_scale,
+            resolution.0,
+            display.text_scale * 100.0,
+            if display.bloom { "AÇIK" } else { "KAPALI" },
             cur_scen.title_tr,
             cur_scen.subtitle_tr,
             runtime.theme_name_tr(),
             if runtime.audio_enabled {
-                "AÇIK (Kısayol: V)"
+                "AÇIK"
             } else {
-                "KAPALI (Kısayol: V)"
+                "KAPALI"
             },
             if runtime.high_contrast_symbols {
                 "AÇIK"

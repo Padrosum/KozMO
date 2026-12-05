@@ -1,6 +1,8 @@
 use crate::{
     art::ArtLibrary,
     audio::CosmicSfxKind,
+    display::{DisplaySettings, ResolutionScale},
+    map::PointerOverUi,
     plugins::{
         GameRuntimeState, InspectorTab, MapVfxKind, OwnershipFilter, SimSpeed, UiFonts,
         UniverseSortMode,
@@ -11,6 +13,7 @@ use bevy::{
     app::AppExit,
     picking::hover::Hovered,
     prelude::*,
+    text::{LetterSpacing, LineHeight},
     ui::Pressed,
     ui_widgets::{Activate, Button},
 };
@@ -45,7 +48,7 @@ use pantheon::*;
 use theme::*;
 use tooltips::*;
 
-pub const POOL_SLOTS_PER_PAGE: usize = 8;
+pub const POOL_SLOTS_PER_PAGE: usize = 10;
 
 pub struct CosmicUiPlugin;
 
@@ -68,6 +71,7 @@ impl Plugin for CosmicUiPlugin {
                     refresh_gameplay_hud_visibility,
                     animate_main_menu_entry,
                     refresh_pantheon_card,
+                    handle_ui_pointer_and_scroll,
                 ),
             );
     }

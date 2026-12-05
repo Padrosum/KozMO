@@ -11,6 +11,7 @@ pub(super) struct TutorialBannerContainer;
 #[derive(Component, Clone, Copy, PartialEq, Eq)]
 pub(super) enum TopResourceCardKind {
     DeityIdentityAndTurn,
+    TurnAndSpeed,
     Souls,
     Influence,
     Essence,
@@ -113,6 +114,18 @@ pub(super) struct DeityChip(pub(super) u32);
 #[derive(Component)]
 pub(super) struct TopBarPlayerSigil;
 
+/// Forces the bold face on a text regardless of its size (section titles).
+#[derive(Component)]
+pub(super) struct HeadingText;
+
+/// Victory progress card; shown on the Universe and Victory tabs only.
+#[derive(Component)]
+pub(super) struct ProgressBarsCard;
+
+/// Scrollable reading area (inspector / wiki body) that follows the mouse wheel.
+#[derive(Component)]
+pub(super) struct ScrollableBody;
+
 #[derive(Component, Clone, Copy, Debug)]
 pub(super) enum UiAction {
     // Main Menu & Application Controls
@@ -188,4 +201,8 @@ pub(super) enum UiAction {
     PrevGuideChapter,
     NextGuideChapter,
     SelectGuideChapter(usize),
+    // Display settings (main menu)
+    CycleDisplayMode,
+    CycleTextScale,
+    ToggleBloom,
 }

@@ -219,6 +219,7 @@ pub(super) fn refresh_top_bar_cards(
             TopResourceCardKind::Essence if inc.cosmic_essence > 0 => {
                 lerp_color(COL_TEXT_PRIMARY, COL_ACCENT_TURQUOISE, 0.40)
             }
+            TopResourceCardKind::TurnAndSpeed => COL_TEXT_SECONDARY,
             _ => COL_TEXT_PRIMARY,
         };
         let target_col = lerp_color(base_col, COL_ACCENT_GOLD, flash_t * 0.85);
@@ -226,35 +227,24 @@ pub(super) fn refresh_top_bar_cards(
             color.0 = target_col;
         }
         let next_str = match kind {
-            TopResourceCardKind::DeityIdentityAndTurn => {
+            TopResourceCardKind::DeityIdentityAndTurn => player.name.clone(),
+            TopResourceCardKind::TurnAndSpeed => {
                 format!(
-                    "♛ {} · Tur {} · {}",
-                    player.name,
+                    "TUR {} · {}",
                     runtime.sim.tick,
-                    runtime.speed.label_tr()
+                    runtime.speed.label_tr().to_uppercase()
                 )
             }
-            TopResourceCardKind::Souls => {
-                let arrow = if inc.souls > 0 { "▲" } else { "" };
-                format!("◆ Ruh: {} ({}{:+}/tur)", res.souls, arrow, inc.souls)
-            }
+            TopResourceCardKind::Souls => format!("{}  {:+}", res.souls, inc.souls),
             TopResourceCardKind::Influence => {
-                let arrow = if inc.influence > 0 { "▲" } else { "" };
-                format!(
-                    "♛ Nüfuz: {} ({}{:+}/tur)",
-                    res.influence, arrow, inc.influence
-                )
+                format!("{}  {:+}", res.influence, inc.influence)
             }
             TopResourceCardKind::Essence => {
-                let arrow = if inc.cosmic_essence > 0 { "▲" } else { "" };
-                format!(
-                    "✦ Öz: {} ({}{:+}/tur)",
-                    res.cosmic_essence, arrow, inc.cosmic_essence
-                )
+                format!("{}  {:+}", res.cosmic_essence, inc.cosmic_essence)
             }
             TopResourceCardKind::DominionAndVictory => {
                 format!(
-                    "★ Tam: {}/{} · Baskın: {}/{} · Ritüel: %{:.0}",
+                    "Tam {}/{} · Baskın {}/{} · %{:.0}",
                     full_count,
                     DOMINION_REQUIRED_FULL_ALLEGIANCE,
                     dom_count,
@@ -336,5 +326,73 @@ pub(super) fn refresh_left_panel_text(
             "- Boş Yuva -".to_string()
         };
         set_text_if_changed(&mut slot_text, next_slot);
+    }
+}
+
+/// Inspector content identity; a change scrolls the reading area back to the top.
+type InspectorView = (InspectorTab, u32, usize, Option<(u32, u32)>);
+
+/// Tracks whether the mouse is over a HUD node and scrolls the reading area.
+#[allow(clippy::too_many_arguments)] // Bevy system parameters
+pub(super) fn handle_ui_pointer_and_scroll(
+    hover_map: Res<bevy::picking::hover::HoverMap>,
+    mouse_scroll: Res<bevy::input::mouse::AccumulatedMouseScroll>,
+    runtime: Res<GameRuntimeState>,
+    mut pointer_over_ui: ResMut<PointerOverUi>,
+    q_nodes: Query<(), With<Node>>,
+    q_parents: Query<&ChildOf>,
+    mut q_scroll: Query<(Entity, &mut ScrollPosition, &ComputedNode), With<ScrollableBody>>,
+    mut last_view: Local<Option<InspectorView>>,
+) {
+    let hovered: Vec<Entity> = hover_map
+        .values()
+        .flat_map(|hits| hits.keys().copied())
+        .filter(|&e| q_nodes.contains(e))
+        .collect();
+    let over = !hovered.is_empty();
+    if pointer_over_ui.0 != over {
+        pointer_over_ui.0 = over;
+    }
+
+    // A new page of content starts at the top.
+    let view = (
+        runtime.active_tab,
+        runtime.selected_universe_id,
+        runtime.guide_chapter_index,
+        runtime.inspected_gateway,
+    );
+    let reset = *last_view != Some(view);
+    *last_view = Some(view);
+
+    let dy = match mouse_scroll.unit {
+        bevy::input::mouse::MouseScrollUnit::Line => mouse_scroll.delta.y * 42.0,
+        bevy::input::mouse::MouseScrollUnit::Pixel => mouse_scroll.delta.y,
+    };
+    for (entity, mut pos, computed) in &mut q_scroll {
+        if reset && pos.y != 0.0 {
+            pos.y = 0.0;
+            continue;
+        }
+        if dy.abs() < 0.01 {
+            continue;
+        }
+        let inside = hovered.iter().any(|&h| {
+            let mut cur = h;
+            for _ in 0..8 {
+                if cur == entity {
+                    return true;
+                }
+                match q_parents.get(cur) {
+                    Ok(parent) => cur = parent.parent(),
+                    Err(_) => return false,
+                }
+            }
+            false
+        });
+        if inside {
+            let max = ((computed.content_size.y - computed.size.y) * computed.inverse_scale_factor)
+                .max(0.0);
+            pos.y = (pos.y - dy).clamp(0.0, max);
+        }
     }
 }

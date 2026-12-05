@@ -108,11 +108,8 @@ pub(super) fn refresh_right_inspector_text(
         }
     }
 
-    let target_banner_h = if runtime.tutorial_collapsed {
-        px(40)
-    } else {
-        px(60)
-    };
+    // The banner hugs its text; collapsing shortens the text itself.
+    let target_banner_h = Val::Auto;
     if q_banner_box.height != target_banner_h {
         q_banner_box.height = target_banner_h;
     }
@@ -776,5 +773,32 @@ pub(super) fn refresh_right_inspector_text(
             )
         }
     };
-    set_text_if_changed(&mut q_body, next_body);
+    set_text_if_changed(&mut q_body, polish_headings(&next_body));
+}
+
+/// Turns legacy `=== TITLE ===` lines into the Usturlap section style (`◆ TITLE`).
+pub(super) fn polish_headings(text: &str) -> String {
+    text.lines()
+        .map(|line| {
+            let t = line.trim();
+            match t.strip_prefix("===").and_then(|r| r.strip_suffix("===")) {
+                Some(inner) if !inner.trim().is_empty() => format!("◆ {}", inner.trim()),
+                _ => line.to_string(),
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::polish_headings;
+
+    #[test]
+    fn legacy_headings_become_section_titles() {
+        assert_eq!(
+            polish_headings("=== HARİTA ===\nmetin\n====\n• === a"),
+            "◆ HARİTA\nmetin\n====\n• === a"
+        );
+    }
 }
