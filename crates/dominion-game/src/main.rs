@@ -67,6 +67,13 @@ fn main() {
                     ),
                     resolution: WindowResolution::new(1600, 900),
                     mode: display_settings.mode.window_mode(),
+                    // Headless screenshot runs (KOZMO_SCREENSHOT) must not wait for vsync:
+                    // an offscreen compositor may never deliver a frame callback.
+                    present_mode: if std::env::var_os("KOZMO_SCREENSHOT").is_some() {
+                        bevy::window::PresentMode::AutoNoVsync
+                    } else {
+                        bevy::window::PresentMode::default()
+                    },
                     ..default()
                 }),
                 ..default()

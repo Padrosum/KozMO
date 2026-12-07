@@ -43,6 +43,11 @@ pub(super) fn diplomacy_income(deities: &[Deity]) -> Vec<Resources> {
     income
 }
 
+fn scale_resources(r: Resources, mult: f32) -> Resources {
+    let s = |v: i64| (v as f32 * mult).round() as i64;
+    Resources::new(s(r.souls), s(r.influence), s(r.cosmic_essence))
+}
+
 impl SimulationState {
     pub(super) fn phase_2_resolve_economy_and_souls(&mut self) {
         let tick = self.tick;
@@ -90,6 +95,8 @@ impl SimulationState {
             }
         }
 
+        let rival_mult = self.config.difficulty.rival_income_mult();
+        let (held_counts, _) = self.all_deity_universe_counts();
         for d_idx in 0..deity_count {
             if self.deities[d_idx].is_sealed {
                 self.deities[d_idx].last_tick_income = Resources::ZERO;
@@ -97,6 +104,19 @@ impl SimulationState {
             }
             let d_id = self.deities[d_idx].id;
             let is_player = d_id == PLAYER_DEITY_ID;
+            // Difficulty acts for the whole game, not only on the opening grant;
+            // overextension dilutes the yield of a domain past its free size.
+            let held = held_counts.get(d_idx).copied().unwrap_or(0);
+            let mult = overextension_yield_mult(held) * if is_player { 1.0 } else { rival_mult };
+            if mult != 1.0 {
+                for income in [
+                    &mut death_income[d_idx],
+                    &mut devotion_income[d_idx],
+                    &mut passive_income[d_idx],
+                ] {
+                    *income = scale_resources(*income, mult);
+                }
+            }
 
             // Base divine spark so no active deity ever permanently stalls at 0
             passive_income[d_idx].souls += 6;

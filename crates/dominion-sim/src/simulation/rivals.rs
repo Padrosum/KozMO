@@ -7,6 +7,8 @@ impl SimulationState {
     pub(super) fn phase_4_run_rival_ai_decisions(&mut self) {
         // Each rival deity acts according to its archetype every 2 ticks
         let deity_count = self.deities.len();
+        let per_six = self.config.difficulty.rival_decisions_per_six_turns();
+        let focus_chance = self.config.difficulty.rival_focus_chance();
         let (_, full_counts) = self.all_deity_universe_counts();
         let (p_dom_ratio, p_trans_ratio, p_cre_ratio) =
             self.victory_progress_ratios(PLAYER_DEITY_ID);
@@ -18,7 +20,9 @@ impl SimulationState {
                 continue;
             }
             let deity_id = self.deities[d_idx].id;
-            if !(self.tick + deity_id as u64).is_multiple_of(2) {
+            // Spread `per_six` decisions evenly over each six-turn window,
+            // staggered by deity so rivals do not all move on the same turn.
+            if ((self.tick + deity_id as u64) * per_six) % 6 >= per_six {
                 continue;
             }
 
@@ -58,9 +62,16 @@ impl SimulationState {
             let ai_full_allegiance = full_counts.get(d_idx).copied().unwrap_or(0);
             if self.deities[d_idx].unlocked_powers.len() >= TRANSCENDENCE_MIN_POWERS_TO_START
                 && ai_full_allegiance >= TRANSCENDENCE_MIN_FULL_ALLEGIANCE_TO_START
-                && self.deities[d_idx]
-                    .resources
-                    .can_afford(&Resources::new(720, 260, 190))
+                && self.deities[d_idx].ascension_cooldown_remaining(self.tick) == 0
+                && self.deities[d_idx].resources.can_afford(&{
+                    // Keep a buffer so a ritual step never leaves a rival defenceless.
+                    let c = self.action_cost(deity_id, &DivineAction::AdvanceAscensionRitual);
+                    Resources::new(
+                        c.souls * 3 / 2,
+                        c.influence * 3 / 2,
+                        c.cosmic_essence * 3 / 2,
+                    )
+                })
             {
                 let _ = self.execute_action(deity_id, DivineAction::AdvanceAscensionRitual);
                 continue;
@@ -76,6 +87,9 @@ impl SimulationState {
                     .iter()
                     .find(|u| !u.is_destroyed && u.is_dominated_by(PLAYER_DEITY_ID))
                     .map(|u| u.id)
+                    .unwrap_or_else(|| self.rng.range_usize(0, u_len) as u32)
+            } else if self.rng.chance(focus_chance) {
+                self.rival_focus_target(deity_id)
                     .unwrap_or_else(|| self.rng.range_usize(0, u_len) as u32)
             } else {
                 self.rng.range_usize(0, u_len) as u32
@@ -171,6 +185,35 @@ impl SimulationState {
 
             let _ = self.execute_action(deity_id, action);
         }
+    }
+
+    /// A deliberate target: first an owned universe where a challenger is within
+    /// 12 influence (defend), otherwise the non-owned universe where this deity
+    /// already has the most influence (expand). Deterministic, no RNG draws.
+    fn rival_focus_target(&self, deity_id: u32) -> Option<u32> {
+        let live = || self.universes.iter().filter(|u| !u.is_destroyed);
+        let challenger = |u: &Universe| {
+            u.deity_influence
+                .iter()
+                .filter(|(&id, _)| id != deity_id)
+                .map(|(_, &v)| v)
+                .fold(0.0_f32, f32::max)
+        };
+        let defend = live()
+            .filter(|u| u.is_dominated_by(deity_id))
+            .map(|u| (u.id, u.influence_of(deity_id) - challenger(u)))
+            .filter(|&(_, margin)| margin < 12.0)
+            .min_by(|a, b| a.1.total_cmp(&b.1))
+            .map(|(id, _)| id);
+        defend.or_else(|| {
+            live()
+                .filter(|u| !u.is_dominated_by(deity_id) && u.influence_of(deity_id) > 0.0)
+                .max_by(|a, b| {
+                    a.influence_of(deity_id)
+                        .total_cmp(&b.influence_of(deity_id))
+                })
+                .map(|u| u.id)
+        })
     }
 
     /// Rival use of the deity's signature miracle with archetype-aware targeting.

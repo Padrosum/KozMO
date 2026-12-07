@@ -168,12 +168,13 @@ const GOLDEN_TICKS: u64 = 150;
 
 /// Fingerprints re-recorded for Faz 4.1 (signature miracles: an intentional rule change).
 /// See module docs before editing.
-/// Last regenerated for Faz 7: only save output changed (mineral deity colour hex
-/// strings and one message's punctuation); with those reverted the old values pass.
+/// Re-recorded for Faz 9 (balance): escalating power prices, ritual cooldown,
+/// expansion surcharge, overextension, persistent difficulty, focused rival
+/// targeting and the new turn report / at-risk fields in the save.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0x3c0e421d44437c2f),
-    ("story-sandbox", 0x12606807c63acc93),
-    ("grandmaster", 0x7a2261216b953c0f),
+    ("default", 0xd6756e66216b7e2f),
+    ("story-sandbox", 0xe0af96cd9995158e),
+    ("grandmaster", 0x0bd86b682601ae30),
 ];
 
 #[test]

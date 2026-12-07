@@ -19,17 +19,20 @@ mod economy_phase;
 #[path = "simulation/endgame.rs"]
 mod endgame;
 mod evolution;
+mod feedback;
 mod powers;
 mod queries;
 mod rivals;
 mod setup;
 mod tutorial;
 
+pub use feedback::{Threat, TurnReport, AT_RISK_MARGIN};
+
 pub const DEFAULT_UNIVERSE_COUNT: usize = 60;
 pub const DEFAULT_RIVAL_DEITY_COUNT: usize = 8;
 
 // Challenging multi-pillar Victory & Endgame thresholds
-pub const DOMINION_REQUIRED_DOMINATED: usize = 35;
+pub const DOMINION_REQUIRED_DOMINATED: usize = 38;
 pub const DOMINION_REQUIRED_FULL_ALLEGIANCE: usize = 18;
 pub const DOMINION_REQUIRED_SEALED_RIVALS: usize = 5;
 
@@ -38,8 +41,32 @@ pub const TRANSCENDENCE_REQUIRED_FULL_ALLEGIANCE: usize = 10;
 pub const TRANSCENDENCE_MIN_POWERS_TO_START: usize = 4;
 pub const TRANSCENDENCE_MIN_FULL_ALLEGIANCE_TO_START: usize = 3;
 pub const TRANSCENDENCE_STEP_GAIN: f32 = 10.0;
+/// Turns that must pass between two ascension ritual steps, so a ritual takes
+/// at least `9 * TRANSCENDENCE_STEP_COOLDOWN` turns and rivals have time to react.
+pub const TRANSCENDENCE_STEP_COOLDOWN: u64 = 12;
 
-pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 15;
+pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 17;
+
+/// Dominated universes a deity can hold at full yield; every universe beyond
+/// this dilutes the yield of all of them (see [`overextension_yield_mult`]).
+pub const OVEREXTENSION_FREE_UNIVERSES: usize = 10;
+/// Extra price, in percent, per dominated universe for actions aimed at a
+/// universe the actor does not dominate yet (prophecy, smite, rebellion...).
+pub const EXPANSION_COST_PERCENT_PER_UNIVERSE: i64 = 25;
+
+/// Yield multiplier for a deity that dominates `dominated` universes. The first
+/// [`OVEREXTENSION_FREE_UNIVERSES`] count fully; the `extra` ones beyond them
+/// count as `extra / (1 + extra / 4)` universes. Total income therefore always
+/// grows with territory, but never beyond about four universes past the free
+/// size.
+pub fn overextension_yield_mult(dominated: usize) -> f32 {
+    if dominated <= OVEREXTENSION_FREE_UNIVERSES {
+        return 1.0;
+    }
+    let extra = (dominated - OVEREXTENSION_FREE_UNIVERSES) as f32;
+    let effective = OVEREXTENSION_FREE_UNIVERSES as f32 + extra / (1.0 + extra / 4.0);
+    effective / dominated as f32
+}
 pub const CREATION_REQUIRED_STABILITY: f32 = 75.0;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -67,6 +94,33 @@ pub enum DifficultyLevel {
 }
 
 impl DifficultyLevel {
+    /// Persistent multiplier on every rival deity's per-turn income.
+    pub fn rival_income_mult(self) -> f32 {
+        match self {
+            Self::Story => 0.7,
+            Self::Balanced => 1.0,
+            Self::Grandmaster => 1.3,
+        }
+    }
+
+    /// How many of every six turns a rival takes a decision on.
+    pub fn rival_decisions_per_six_turns(self) -> u64 {
+        match self {
+            Self::Story => 2,
+            Self::Balanced => 3,
+            Self::Grandmaster => 4,
+        }
+    }
+
+    /// Chance that a rival picks a deliberate target (defend or expand) instead of a random universe.
+    pub fn rival_focus_chance(self) -> f32 {
+        match self {
+            Self::Story => 0.3,
+            Self::Balanced => 0.55,
+            Self::Grandmaster => 0.8,
+        }
+    }
+
     pub fn name_tr(self) -> &'static str {
         match self {
             Self::Story => "Gözlemci (Kolay)",
@@ -98,13 +152,13 @@ impl VictoryPath {
     pub fn description_tr(self) -> &'static str {
         match self {
             Self::Dominion => {
-                "En az 35 evrende baskın ol, 18 evrende ★ Tam Aidiyet (%65+) kur ve 5 rakip tanrıyı mühürle."
+                "En az 38 evrende baskın ol, 18 evrende ★ Tam Aidiyet (%65+) kur ve 5 rakip tanrıyı mühürle."
             }
             Self::Transcendence => {
                 "10 aşamalı Aşkınlık Ritüelini %100'e ulaştır, en az 10 ilahi güç aç ve 10 ★ Tam Aidiyet evrenine sahip ol."
             }
             Self::Creation => {
-                "Yaratım Ağacını tamamla (3/3) ve en az 15 evrende ★ Tam Aidiyet, %75+ İstikrar ve aktif uygarlıkla düzen kur."
+                "Yaratım Ağacını tamamla (3/3) ve en az 17 evrende ★ Tam Aidiyet, %75+ İstikrar ve aktif uygarlıkla düzen kur."
             }
         }
     }
@@ -168,7 +222,7 @@ impl TutorialStep {
                 "Bir rakip tanrıya karşı 'Rakip Vur', 'İsyan Çıkar' veya 'Tanrılar' sekmesinden 'Ateşkes Paktı Teklif Et' uygula."
             }
             Self::Completed => {
-                "Tüm temel sistemleri öğrendin! Şimdi zorlu Hâkimiyet (35 Evren), Aşkınlık (10 Aşama) veya Yaratım (15 Evren) zaferine ulaş."
+                "Tüm temel sistemleri öğrendin! Şimdi zorlu Hâkimiyet (38 Evren), Aşkınlık (10 Aşama) veya Yaratım (17 Evren) zaferine ulaş."
             }
         }
     }
@@ -277,6 +331,18 @@ pub enum DivineAction {
 }
 
 impl DivineAction {
+    /// The universe this action reaches into when it is aimed at territory the
+    /// actor does not hold yet; these actions pay the expansion surcharge.
+    pub fn expansion_target(&self) -> Option<u32> {
+        match *self {
+            Self::SpreadProphecy { universe_id }
+            | Self::SmiteRivalInfluence { universe_id, .. }
+            | Self::InciteRebellion { universe_id }
+            | Self::EnlightenCivilizations { universe_id } => Some(universe_id),
+            _ => None,
+        }
+    }
+
     /// Returns `Some(universe_id)` if this action requires the actor deity to be the dominant deity
     /// ("söz ve güç sahibi") in that universe.
     pub fn requires_dominion_in(&self) -> Option<u32> {
@@ -341,15 +407,15 @@ impl DivineAction {
             Self::ScoutRegion { .. } => {
                 Resources::new(20 / astral_discount, 20 / astral_discount, 0)
             }
-            Self::UnlockPower { power } => power.unlock_cost(),
+            Self::UnlockPower { power } => deity.power_cost(*power),
             Self::OfferDiplomaticPact { .. } => Resources::new(35, 45, 0),
             Self::SendDivineGift { .. } => Resources::new(70, 0, 5),
             Self::DemandTribute { .. } => Resources::new(20, 35, 0),
             Self::DeclareHolyWar { .. } => Resources::new(60, 40, 10),
-            Self::SealWeakenedDeity { .. } => Resources::new(320, 150, 80),
+            Self::SealWeakenedDeity { .. } => Resources::new(600, 280, 150),
             Self::DisruptRivalAscension { .. } => Resources::new(220, 110, 45),
             Self::AdvanceAscensionRitual => {
-                Resources::new(450 + stage * 45, 140 + stage * 15, 100 + stage * 12)
+                Resources::new(450 + stage * 45, 140 + stage * 15, 60 + stage * 8)
             }
             Self::EnlightenCivilizations { .. } => Resources::new(35, 20, 0),
             Self::ReshapeUniverseDomain { .. } => Resources::new(
@@ -417,6 +483,12 @@ pub struct SimulationState {
     /// Universe ID of the most recent random cosmic event (used for visual map beacon & quick jump).
     #[serde(default)]
     pub last_event_universe_id: Option<u32>,
+    /// What changed for the player during the last turn (for the turn summary).
+    #[serde(default)]
+    pub last_turn_report: TurnReport,
+    /// Player universes already announced as contested, so each risk is announced once.
+    #[serde(default)]
+    pub at_risk_universes: BTreeSet<u32>,
 }
 
 impl SimulationState {
@@ -457,6 +529,8 @@ impl SimulationState {
             active_dilemma: None,
             next_random_event_tick: 2,
             last_event_universe_id: None,
+            last_turn_report: TurnReport::default(),
+            at_risk_universes: BTreeSet::new(),
         };
 
         state.push_event(
@@ -485,6 +559,7 @@ impl SimulationState {
         }
 
         self.tick += 1;
+        let held_before = self.player_dominated_set();
 
         self.phase_1_evolve_universes_and_civilizations();
         self.phase_2_resolve_economy_and_souls();
@@ -492,5 +567,7 @@ impl SimulationState {
         self.phase_4_run_rival_ai_decisions();
         self.phase_5_update_diplomacy_and_seals();
         self.phase_6_evaluate_victory_and_defeat();
+        // Read-only bookkeeping for the player; draws no random numbers.
+        self.record_turn_feedback(&held_before);
     }
 }

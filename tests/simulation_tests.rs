@@ -3,6 +3,7 @@ use dominion_sim::{
     GatewayState, HistoryCategory, PowerId, ResourceRemovalReason, ResourceSource,
     SimulationConfig, SimulationState, TutorialStep, UniverseType, VictoryPath,
     DEFAULT_RIVAL_DEITY_COUNT, DEFAULT_UNIVERSE_COUNT, PLAYER_DEITY_ID,
+    TRANSCENDENCE_STEP_COOLDOWN,
 };
 
 #[test]
@@ -116,9 +117,18 @@ fn test_divine_actions_and_victory_paths() {
     assert_eq!(sim.deities[1].ascension_progress, 20.0);
 
     // Advance Ascension Ritual 9 times (90%) — game should still be Ongoing!
-    for _ in 0..9 {
+    // Each step needs TRANSCENDENCE_STEP_COOLDOWN turns after the previous one.
+    for step in 0..9 {
         let res = sim.execute_action(PLAYER_DEITY_ID, DivineAction::AdvanceAscensionRitual);
         assert!(res.is_ok(), "Ritual step failed: {res:?}");
+        if step == 0 {
+            assert!(
+                sim.execute_action(PLAYER_DEITY_ID, DivineAction::AdvanceAscensionRitual)
+                    .is_err(),
+                "a second ritual step in the same turn must wait for the cooldown"
+            );
+        }
+        sim.tick += TRANSCENDENCE_STEP_COOLDOWN;
     }
     assert!(matches!(sim.outcome, GameOutcome::Ongoing));
 

@@ -29,3 +29,7 @@ path = "../../tests/golden_replay_tests.rs"
 [[test]]
 name = "pantheon_tests"
 path = "../../tests/pantheon_tests.rs"
+
+[[test]]
+name = "balance_rules_tests"
+path = "../../tests/balance_rules_tests.rs"

@@ -47,9 +47,9 @@ Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11
 
 | Zafer | Şart |
 | :--- | :--- |
-| Hâkimiyet | 35 evrende baskın ol, 18 evrende tam aidiyet kur, 5 rakip tanrıyı mühürle. |
+| Hâkimiyet | 38 evrende baskın ol, 18 evrende tam aidiyet kur, 5 rakip tanrıyı mühürle. |
 | Aşkınlık | Aşkınlık ritüelini %100'e çıkar, 10 güç aç, 10 evrende tam aidiyet kur. |
-| Yaratım | Yaratım ağacını bitir; 15 evrende tam aidiyet, %75 üstü istikrar ve yaşayan uygarlıklar. |
+| Yaratım | Yaratım ağacını bitir; 17 evrende tam aidiyet, %75 üstü istikrar ve yaşayan uygarlıklar. |
 
 İki mod var: senaryolu **Kozmik Yükseliş** (Gözlemci, Kozmik Denge ve Ebedî Kaos zorlukları) ve bitiş koşulu olmayan **Sonsuz Havuz**.
 
@@ -143,7 +143,7 @@ tests/                    motordan bağımsız simülasyon, ekonomi ve kayıt te
 ```bash
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
-cargo run --release -p dominion-sim --example balance -- --seeds 100   # denge raporu
+cargo run --release -p dominion-sim --example balance -- --seeds 100 --policy all --actions 6 --reserve-after 2   # denge raporu
 ```
 
 Her push'ta CI biçim, lint ve testleri çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `v*` etiketi bu paketleri bir GitHub sürümü olarak yayınlar.

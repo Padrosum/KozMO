@@ -843,7 +843,14 @@ impl Plugin for SimulationBridgePlugin {
             .insert_resource(Time::<Fixed>::from_hz(30.0))
             .add_systems(PreStartup, (load_ui_fonts, apply_dev_launch_options))
             .add_systems(FixedUpdate, advance_simulation_fixed)
-            .add_systems(Update, (advance_animation_clock, handle_simulation_hotkeys));
+            .add_systems(
+                Update,
+                (
+                    advance_animation_clock,
+                    handle_simulation_hotkeys,
+                    capture_dev_screenshot,
+                ),
+            );
     }
 }
 
@@ -898,10 +905,41 @@ fn apply_dev_launch_options(mut runtime: ResMut<GameRuntimeState>) {
                 .insert(dominion_sim::PLAYER_DEITY_ID, 70.0);
         }
     }
+    if var("KOZMO_MUTE").is_some() {
+        runtime.audio_enabled = false;
+    }
     if let Some(ticks) = var("KOZMO_TICKS").and_then(|v| v.parse::<u32>().ok()) {
         for _ in 0..ticks.min(2_000) {
             runtime.sim.step_tick();
         }
+    }
+}
+
+/// Development aid: `KOZMO_SCREENSHOT=path.png` saves one frame (after
+/// `KOZMO_SCREENSHOT_FRAME`, default 150, frames) and then quits. Used to check
+/// the interface on a headless compositor without opening a visible window.
+fn capture_dev_screenshot(
+    mut commands: Commands,
+    mut frame: Local<u32>,
+    mut exit: MessageWriter<AppExit>,
+) {
+    let Some(path) = std::env::var("KOZMO_SCREENSHOT")
+        .ok()
+        .filter(|v| !v.is_empty())
+    else {
+        return;
+    };
+    let at = std::env::var("KOZMO_SCREENSHOT_FRAME")
+        .ok()
+        .and_then(|v| v.parse::<u32>().ok())
+        .unwrap_or(150);
+    *frame += 1;
+    if *frame == at {
+        commands
+            .spawn(bevy::render::view::screenshot::Screenshot::primary_window())
+            .observe(bevy::render::view::screenshot::save_to_disk(path));
+    } else if *frame == at + 45 {
+        exit.write(AppExit::Success);
     }
 }
 

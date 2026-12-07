@@ -48,6 +48,10 @@ pub(super) struct UniverseSovereigntyBannerText;
 #[derive(Component)]
 pub(super) struct BottomEventLogText;
 
+/// "Bu tur" column next to the event log: gains, losses, income, top threat.
+#[derive(Component)]
+pub(super) struct TurnSummaryText;
+
 #[derive(Component)]
 pub(super) struct TabContainer(pub(super) InspectorTab);
 

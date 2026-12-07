@@ -72,6 +72,13 @@ impl SimulationState {
             ));
         }
 
+        let wait = self.deities[d_idx].ascension_cooldown_remaining(self.tick);
+        if wait > 0 {
+            return Err(format!(
+                "Ritüelin bir sonraki aşaması için kozmosun yeniden hizalanması gerekiyor: {wait} tur bekle."
+            ));
+        }
+
         self.spend_for_action(
             deity_id,
             ResourceExpenditure::AscensionRitual,
@@ -81,6 +88,7 @@ impl SimulationState {
         );
         self.deities[d_idx].ascension_progress =
             (self.deities[d_idx].ascension_progress + TRANSCENDENCE_STEP_GAIN).min(100.0);
+        self.deities[d_idx].ascension_ready_tick = self.tick + TRANSCENDENCE_STEP_COOLDOWN;
         let progress = self.deities[d_idx].ascension_progress;
 
         // Rival deities react with alarm when someone nears Transcendence!

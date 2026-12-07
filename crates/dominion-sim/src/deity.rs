@@ -281,6 +281,9 @@ impl DiplomaticStance {
     }
 }
 
+/// Extra unlock price, in percent of the tier price, per power already unlocked.
+pub const POWER_COST_GROWTH_PERCENT: i64 = 20;
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Deity {
     pub id: u32,
@@ -302,6 +305,9 @@ pub struct Deity {
     /// First tick at which the deity's signature miracle may be invoked again.
     #[serde(default)]
     pub signature_ready_tick: u64,
+    /// First tick at which the next Transcendence ritual step may be performed.
+    #[serde(default)]
+    pub ascension_ready_tick: u64,
 }
 
 impl Deity {
@@ -319,6 +325,24 @@ impl Deity {
         self.unlocked_powers.contains(&power)
     }
 
+    /// Unlock price of `power` for this deity: the base tier price grows by
+    /// [`POWER_COST_GROWTH_PERCENT`] for every power already unlocked, so a full
+    /// fifteen-power pantheon is a long-term goal rather than an opening rush.
+    pub fn power_cost(&self, power: PowerId) -> Resources {
+        let base = power.unlock_cost();
+        let pct = 100 + POWER_COST_GROWTH_PERCENT * self.unlocked_powers.len() as i64;
+        Resources::new(
+            base.souls * pct / 100,
+            base.influence * pct / 100,
+            base.cosmic_essence * pct / 100,
+        )
+    }
+
+    /// Turns left before the next ascension ritual step at `tick`.
+    pub fn ascension_cooldown_remaining(&self, tick: u64) -> u64 {
+        self.ascension_ready_tick.saturating_sub(tick)
+    }
+
     pub fn can_unlock_power(&self, power: PowerId) -> bool {
         if self.has_power(power) {
             return false;
@@ -328,7 +352,7 @@ impl Deity {
                 return false;
             }
         }
-        self.resources.can_afford(&power.unlock_cost())
+        self.resources.can_afford(&self.power_cost(power))
     }
 
     pub fn stance_toward(&self, other_id: u32) -> DiplomaticStance {

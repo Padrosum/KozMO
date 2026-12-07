@@ -169,59 +169,60 @@ pub(super) fn refresh_right_inspector_text(
 
     let (dom_ratio, trans_ratio, cre_ratio) = runtime.sim.victory_progress_ratios(PLAYER_DEITY_ID);
 
-    let bar_specs: [(String, f32, Color); 3] =
-        if runtime.active_tab == InspectorTab::Universe && runtime.inspected_gateway.is_none() {
-            if u.discovered_by_player {
-                let my_inf = u.influence_of(PLAYER_DEITY_ID);
-                [
-                    (
-                        format!("Evren İstikrarı: %{:.0}", u.stability),
-                        (u.stability / 100.0).clamp(0.0, 1.0),
-                        if u.stability < 35.0 {
-                            COL_ACCENT_CRIMSON
-                        } else {
-                            COL_ACCENT_TURQUOISE
-                        },
-                    ),
-                    (
-                        format!("Tehlike Seviyesi: %{:.0}", u.danger_level),
-                        (u.danger_level / 100.0).clamp(0.0, 1.0),
-                        COL_ACCENT_CRIMSON,
-                    ),
-                    (
-                        format!("Aidiyetimiz: %{:.0} (Hedef: %65 Tam Aidiyet)", my_inf),
-                        (my_inf / 100.0).clamp(0.0, 1.0),
-                        if u.has_full_allegiance(PLAYER_DEITY_ID) {
-                            COL_ACCENT_GOLD
-                        } else {
-                            COL_ACCENT_PURPLE
-                        },
-                    ),
-                ]
-            } else {
-                [
-                    (
-                        "İstikrar: ? (Keşfedilmedi)".to_string(),
-                        0.0,
-                        COL_TEXT_SECONDARY,
-                    ),
-                    (
-                        "Tehlike: ? (Keşfedilmedi)".to_string(),
-                        0.0,
-                        COL_TEXT_SECONDARY,
-                    ),
-                    (
-                        "Aidiyet: ? (Keşfedilmedi)".to_string(),
-                        0.0,
-                        COL_TEXT_SECONDARY,
-                    ),
-                ]
-            }
+    let bar_specs: [(String, f32, Color); 3] = if runtime.active_tab == InspectorTab::Universe
+        && runtime.inspected_gateway.is_none()
+    {
+        if u.discovered_by_player {
+            let my_inf = u.influence_of(PLAYER_DEITY_ID);
+            [
+                (
+                    format!("Evren İstikrarı: %{:.0}", u.stability),
+                    (u.stability / 100.0).clamp(0.0, 1.0),
+                    if u.stability < 35.0 {
+                        COL_ACCENT_CRIMSON
+                    } else {
+                        COL_ACCENT_TURQUOISE
+                    },
+                ),
+                (
+                    format!("Tehlike Seviyesi: %{:.0}", u.danger_level),
+                    (u.danger_level / 100.0).clamp(0.0, 1.0),
+                    COL_ACCENT_CRIMSON,
+                ),
+                (
+                    format!("Aidiyetimiz: %{:.0} (Hedef: %65 Tam Aidiyet)", my_inf),
+                    (my_inf / 100.0).clamp(0.0, 1.0),
+                    if u.has_full_allegiance(PLAYER_DEITY_ID) {
+                        COL_ACCENT_GOLD
+                    } else {
+                        COL_ACCENT_PURPLE
+                    },
+                ),
+            ]
         } else {
             [
                 (
+                    "İstikrar: ? (Keşfedilmedi)".to_string(),
+                    0.0,
+                    COL_TEXT_SECONDARY,
+                ),
+                (
+                    "Tehlike: ? (Keşfedilmedi)".to_string(),
+                    0.0,
+                    COL_TEXT_SECONDARY,
+                ),
+                (
+                    "Aidiyet: ? (Keşfedilmedi)".to_string(),
+                    0.0,
+                    COL_TEXT_SECONDARY,
+                ),
+            ]
+        }
+    } else {
+        [
+                (
                     format!(
-                        "1. Hâkimiyet Zaferi: %{:.0} (35 Baskın · 18 Tam · 5 Mühür)",
+                        "1. Hâkimiyet Zaferi: %{:.0} ({DOMINION_REQUIRED_DOMINATED} Baskın · {DOMINION_REQUIRED_FULL_ALLEGIANCE} Tam · {DOMINION_REQUIRED_SEALED_RIVALS} Mühür)",
                         dom_ratio * 100.0
                     ),
                     dom_ratio,
@@ -229,7 +230,7 @@ pub(super) fn refresh_right_inspector_text(
                 ),
                 (
                     format!(
-                        "2. Aşkınlık Zaferi: %{:.0} (%100 Ritüel · 10 Güç · 10 Tam)",
+                        "2. Aşkınlık Zaferi: %{:.0} (%100 Ritüel · {TRANSCENDENCE_REQUIRED_POWERS} Güç · {TRANSCENDENCE_REQUIRED_FULL_ALLEGIANCE} Tam)",
                         trans_ratio * 100.0
                     ),
                     trans_ratio,
@@ -237,14 +238,14 @@ pub(super) fn refresh_right_inspector_text(
                 ),
                 (
                     format!(
-                        "3. Yaratım Zaferi: %{:.0} (15 Düzenli Evren · 3/3 Yaratım)",
+                        "3. Yaratım Zaferi: %{:.0} ({CREATION_REQUIRED_SHAPED_UNIVERSES} Düzenli Evren · 3/3 Yaratım)",
                         cre_ratio * 100.0
                     ),
                     cre_ratio,
                     COL_ACCENT_TURQUOISE,
                 ),
             ]
-        };
+    };
 
     for (lbl, mut text) in &mut q_bar_labels {
         if let Some((title, _, _)) = bar_specs.get(lbl.0) {
@@ -465,7 +466,7 @@ pub(super) fn refresh_right_inspector_text(
                 player.unlocked_powers.len()
             );
             out.push_str(
-                "Her güç açıldığında anında kozmik patlama etkisi yaratır ve kalıcı pasif/aktif bonus verir!\n\n",
+                "Her güç açıldığında anında kozmik patlama etkisi yaratır ve kalıcı pasif/aktif bonus verir. Her açılan güç sonrakilerin fiyatını %20 artırır.\n\n",
             );
 
             for tree in PowerTree::ALL {
@@ -480,14 +481,15 @@ pub(super) fn refresh_right_inspector_text(
                     } else {
                         "⊗ KİLİTLİ"
                     };
+                    let cost = player.power_cost(p_def.id);
                     out.push_str(&format!(
                         "  K{}: {} [{}] ({}R/{}N/{}Ö)\n",
                         p_def.tier,
                         p_def.name_tr,
                         status,
-                        p_def.cost.souls,
-                        p_def.cost.influence,
-                        p_def.cost.cosmic_essence,
+                        cost.souls,
+                        cost.influence,
+                        cost.cosmic_essence,
                     ));
                     if is_unlocked || is_next {
                         out.push_str(&format!("    ↳ {}\n", p_def.id.description_tr()));
@@ -585,7 +587,10 @@ pub(super) fn refresh_right_inspector_text(
                 .sim
                 .harmonious_shaped_universe_count(PLAYER_DEITY_ID);
             let creation_tree_ok = runtime.sim.has_full_creation_tree(PLAYER_DEITY_ID);
-            let next_ritual_cost = DivineAction::AdvanceAscensionRitual.base_cost(player);
+            let next_ritual_cost = runtime
+                .sim
+                .action_cost(PLAYER_DEITY_ID, &DivineAction::AdvanceAscensionRitual);
+            let ritual_wait = player.ascension_cooldown_remaining(runtime.sim.tick);
             let scenarios = built_in_scenarios();
             let cur_preset = &scenarios[runtime
                 .active_scenario_index
@@ -603,17 +608,42 @@ pub(super) fn refresh_right_inspector_text(
             };
             let inc = player.last_tick_income;
 
+            // Threats first: they are what the player must answer this turn.
+            let threats = runtime.sim.player_threats();
+            let mut threats_and_growth = String::from("=== TEHDİTLER ===\n");
+            if threats.is_empty() {
+                threats_and_growth.push_str("• Şu an acil bir tehdit yok.\n");
+            }
+            for t in threats.iter().take(6) {
+                threats_and_growth.push_str(&format!("• {}\n", describe_threat(t, &runtime)));
+            }
+            if threats.len() > 6 {
+                threats_and_growth
+                    .push_str(&format!("• ... ve {} tehdit daha\n", threats.len() - 6));
+            }
+            let held = dom_u;
+            threats_and_growth.push_str(&format!(
+                "\n=== BÜYÜMENİN BEDELİ ===\n\
+                 • Verim: %{:.0} ({held} evren; ilk {OVEREXTENSION_FREE_UNIVERSES} evren tam verim verir)\n\
+                 • Yayılma bedeli: +%{} (hâkim olmadığın evrenlere yönelik emirlerde)\n\
+                 • Sonraki güç fiyatı: +%{} (açılan her güç için %{POWER_COST_GROWTH_PERCENT})\n\n",
+                dominion_sim::overextension_yield_mult(held) * 100.0,
+                EXPANSION_COST_PERCENT_PER_UNIVERSE * held as i64,
+                POWER_COST_GROWTH_PERCENT * player.unlocked_powers.len() as i64,
+            ));
+
             let mut out = format!(
                 "=== zorlu zafer yolları ({}) ===\n\
                 1. HÂKİMİYET ZAFERİ {} %{:.0}:\n\
                    • Baskın Evren: {}/{}  |  ★ Tam Aidiyet: {}/{}\n\
                    • Mühürlenen Rakip Tanrı: {}/{}\n\
                 2. AŞKINLIK ZAFERİ {} %{:.0}:\n\
-                   • Ritüel: %{:.0}/100 (Sonraki Adım: {}R / {}N / {}Ö)\n\
+                   • Ritüel: %{:.0}/100 (Sonraki Adım: {}R / {}N / {}Ö{})\n\
                    • İlahi Güç: {}/{}  |  ★ Tam Aidiyet: {}/{}\n\
                 3. YARATIM ZAFERİ {} %{:.0}:\n\
                    • Kusursuz Düzenli Evren (★ Tam Aidiyet + %75 İstikrar): {}/{}\n\
                    • Yaratım Ağacı (3/3): {}\n\n\
+                {}\
                 === KOZMİK EKONOMİ VE KAYNAK DEFTERİ ===\n\
                 • Net Tur Akışı: {:+} Ruh/t | {:+} Nüfuz/t | {:+} Öz/t\n",
                 cur_preset.title_tr,
@@ -631,6 +661,11 @@ pub(super) fn refresh_right_inspector_text(
                 next_ritual_cost.souls,
                 next_ritual_cost.influence,
                 next_ritual_cost.cosmic_essence,
+                if ritual_wait > 0 {
+                    format!(", {ritual_wait} tur bekleme")
+                } else {
+                    format!(", aşamalar arası {TRANSCENDENCE_STEP_COOLDOWN} tur")
+                },
                 player.unlocked_powers.len(),
                 TRANSCENDENCE_REQUIRED_POWERS,
                 full_u,
@@ -644,6 +679,7 @@ pub(super) fn refresh_right_inspector_text(
                 } else {
                     "Eksik (3 Kademeyi Aç)"
                 },
+                threats_and_growth,
                 inc.souls,
                 inc.influence,
                 inc.cosmic_essence,

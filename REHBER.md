@@ -83,10 +83,10 @@ Haritadaki her evren kategorisi, yalnızca renkle değil özgün geometrik şekl
 ## 6. Zorlu Zafer Yolları, Son-Oyun Mücadelesi ve Klavye Kısayolları
 
 ### Zafer Koşulları (`Kozmik Yükseliş` Senaryo Modu)
-1. **Hâkimiyet Zaferi**: En az **35 evrende** baskın ilah olun, en az **18 evrende ★ Tam Aidiyet (`%65+` nüfuz)** kurun ve en az **5 rakip tanrıyı** mühürleyin.
+1. **Hâkimiyet Zaferi**: En az **38 evrende** baskın ilah olun, en az **18 evrende ★ Tam Aidiyet (`%65+` nüfuz)** kurun ve en az **5 rakip tanrıyı** mühürleyin.
 2. **Aşkınlık Zaferi**: En az **10 ilahi güç** açın, **10 ★ Tam Aidiyet** evrenine ulaşın ve `Zafer & Oyun` sekmesinden **10 aşamalı Aşkınlık Ritüelini `%100`'e** (`+%10` adım, artan maliyetle) ulaştırın.
    * **Rakip Ritüel Sabotajı (`⚡ Rakip Ritüelini Sabote Et`)**: Rakip bir tanrı Aşkınlık Ritüelinde ilerlerse `Tanrılar` sekmesinden onun ritüelini **`-%20` sabote** edebilirsiniz!
-3. **Yaratım Zaferi**: **Yaratım Ağacının 3 kademesini tamamlayın (`3/3`)** ve en az **15 evrende** `Yaşam Tohumla` veya `Gerçekliği Onar` ile **★ Tam Aidiyet (`%65+`)**, **`%75+` İstikrar** ve aktif uygarlıktan oluşan kusursuz düzen kurun.
+3. **Yaratım Zaferi**: **Yaratım Ağacının 3 kademesini tamamlayın (`3/3`)** ve en az **17 evrende** `Yaşam Tohumla` veya `Gerçekliği Onar` ile **★ Tam Aidiyet (`%65+`)**, **`%75+` İstikrar** ve aktif uygarlıktan oluşan kusursuz düzen kurun.
 4. **Son-Oyun ve Sonsuz Modda Devam**: Zafer veya yenilgiye ulaşıldığında açılan **Kozmik Sonuç Penceresinden** **`★ Sonsuz Havuz Modunda Devam Et (Sandbox)`** butonuna tıklayarak mevcut imparatorluğunuzu sınırsız sürdürebilirsiniz.
 
 ### Klavye ve Fare Kontrolleri
@@ -184,3 +184,12 @@ Arayüz "Taş Oyma" tasarım diliyle çizilir: düz bazalt paneller, kemik rengi
 ## 12. Tanrı Renkleri ve Gökyüzü (`Faz 7`)
 
 Her tanrının mineral boyasından alınmış kendi rengi vardır; toprakları, sınırları ve mühürleri bu renkle çizilir. Sen aşı boyası altınısın, Vaelkor zincifre, Morgeth kemik külü, Sylvara malahit, Aurelion lapis, Solinvictus firuze, Nyxarion ametist, Mechanon bakır pası, Vespera kök boya pembesi. Haritayı en uzağa çektiğinde de gökyüzü kesintisiz sürer; kenarda boşluk görünmez.
+
+## 13. Büyümenin Bedeli ve Tur Özeti (`Faz 9`)
+
+- **Dağılma:** İlk 10 evrenin tam verim verir. Daha fazlasında her evrenin verimi düşer; toplam gelirin yine artar ama yavaşlar. Zafer sekmesindeki "Büyümenin bedeli" bölümü güncel verimi gösterir.
+- **Yayılma bedeli:** Hâkim olmadığın bir evrene yönelik Kehanet Yay, Rakip Vur, İsyan Çıkar ve Uygarlıkları Aydınlat, hâkim olduğun her evren için %25 daha pahalıdır. Kendi evrenlerindeki emirler bu bedeli ödemez. Düğmenin ipucu net maliyeti gösterir.
+- **Güç fiyatı:** Açtığın her ilahi güç sonrakilerin fiyatını %20 artırır. Hangi ağaca yatırım yaptığın önem kazanır.
+- **Aşkınlık Ritüeli:** İki aşama arasında en az 12 tur geçer. Rakipler de bu kurala uyar: bir rakip ritüele başladığında bitirmesi en az 108 tur sürer, sabote etmek için zamanın var.
+- **Zorluk:** Seçtiğin zorluk bütün oyun boyunca rakiplerin gelirini (×0,7 / ×1,0 / ×1,3), ne sıklıkla hamle yaptıklarını ve hedeflerini ne kadar bilinçli seçtiklerini belirler.
+- **Bu tur:** Olay günlüğünün sağındaki sütun her turu özetler: kaç evrenin var, ne kazandın, neyi kime kaybettin, gelirin ve en acil tehdit. Kayıp ya da acil tehdit varsa kırmızıya döner. Tüm tehditler Zafer sekmesinde listelenir.

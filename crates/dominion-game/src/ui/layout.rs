@@ -898,7 +898,31 @@ fn spawn_event_log(root: &mut ChildSpawnerCommands) {
             BottomEventLogText,
             label("Kozmik Olay Günlüğü hazır.", TS_LABEL, COL_TEXT_PRIMARY),
             LineHeight::RelativeToFont(1.42),
+            Node {
+                flex_grow: 1.0,
+                flex_shrink: 1.0,
+                ..default()
+            },
         ));
+        bottom
+            .spawn(Node {
+                flex_direction: FlexDirection::Column,
+                row_gap: px(2),
+                width: px(400),
+                flex_shrink: 0.0,
+                padding: UiRect::left(px(14)),
+                border: UiRect::left(px(1)),
+                ..default()
+            })
+            .insert(BorderColor::all(COL_HAIRLINE))
+            .with_children(|col| {
+                col.spawn((HeadingText, label("Bu tur", TS_LABEL, COL_TEXT_PRIMARY)));
+                col.spawn((
+                    TurnSummaryText,
+                    label("", TS_SMALL, COL_TEXT_SECONDARY),
+                    LineHeight::RelativeToFont(1.38),
+                ));
+            });
     });
 }
 

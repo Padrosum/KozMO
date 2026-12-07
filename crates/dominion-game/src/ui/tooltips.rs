@@ -138,9 +138,19 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
     let affordable = can_afford_ui_action(&action, runtime);
     let player = runtime.sim.player_deity();
     let live_cost_badge = if let Some(div_act) = ui_action_to_divine_action(&action, runtime) {
-        let c = div_act.base_cost(player);
+        let c = runtime.sim.action_cost(PLAYER_DEITY_ID, &div_act);
+        let surcharge = if c != div_act.base_cost(player) {
+            format!(
+                "\n[Yayılma bedeli: hâkim olmadığın bir evrene uzanıyorsun; {} evrenin için +%{}]",
+                runtime.sim.dominated_universe_count(PLAYER_DEITY_ID),
+                EXPANSION_COST_PERCENT_PER_UNIVERSE
+                    * runtime.sim.dominated_universe_count(PLAYER_DEITY_ID) as i64
+            )
+        } else {
+            String::new()
+        };
         format!(
-            "\n[Net Maliyet (Açık Güç İndirimli): {} Ruh · {} Nüfuz · {} Kozmik Öz]",
+            "\n[Net Maliyet: {} Ruh · {} Nüfuz · {} Kozmik Öz]{surcharge}",
             c.souls, c.influence, c.cosmic_essence
         )
     } else {

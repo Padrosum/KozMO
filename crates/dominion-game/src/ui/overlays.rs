@@ -44,6 +44,133 @@ pub(super) fn refresh_bottom_event_log_text(
     set_text_if_changed(&mut q_log, lines);
 }
 
+/// Full text for one threat (victory tab).
+pub(super) fn describe_threat(threat: &Threat, runtime: &GameRuntimeState) -> String {
+    let sim = &runtime.sim;
+    match *threat {
+        Threat::RivalRitual {
+            deity_id,
+            progress,
+            min_turns_left,
+        } => format!(
+            "{} Aşkınlık Ritüeli %{progress:.0}, en erken {min_turns_left} turda biter. Tanrılar sekmesinden sabote et.",
+            sim.deities[deity_id as usize].name
+        ),
+        Threat::UniverseAtRisk {
+            universe_id,
+            rival_id,
+            mine,
+            rival,
+        } => format!(
+            "{} tehlikede: {} %{rival:.0}, sen %{mine:.0}. Kehanet Yay ile farkı aç.",
+            sim.universes[universe_id as usize].name, sim.deities[rival_id as usize].name
+        ),
+    }
+}
+
+/// One-line threat text for the narrow turn summary column.
+fn short_threat(threat: &Threat, runtime: &GameRuntimeState) -> String {
+    let sim = &runtime.sim;
+    match *threat {
+        Threat::RivalRitual {
+            deity_id,
+            progress,
+            min_turns_left,
+        } => format!(
+            "{} ritüeli %{progress:.0} · en erken {min_turns_left} tur",
+            sim.deities[deity_id as usize].name
+        ),
+        Threat::UniverseAtRisk {
+            universe_id,
+            rival_id,
+            mine,
+            rival,
+        } => format!(
+            "{} tehlikede · {} %{rival:.0} / sen %{mine:.0}",
+            sim.universes[universe_id as usize].name, sim.deities[rival_id as usize].name
+        ),
+    }
+}
+
+/// A threat that needs an answer soon: a contested universe, or a rival
+/// ritual at half way or more.
+fn is_urgent(threat: &Threat) -> bool {
+    match *threat {
+        Threat::RivalRitual { progress, .. } => progress >= 50.0,
+        Threat::UniverseAtRisk { .. } => true,
+    }
+}
+
+/// The "Bu tur" column: what the last turn changed and the most urgent threat.
+pub(super) fn refresh_turn_summary_text(
+    runtime: Res<GameRuntimeState>,
+    mut last_tick: Local<Option<u64>>,
+    mut q_text: Single<(&mut Text, &mut TextColor), With<TurnSummaryText>>,
+) {
+    let sim = &runtime.sim;
+    if *last_tick == Some(sim.tick) {
+        return;
+    }
+    *last_tick = Some(sim.tick);
+    let report = &sim.last_turn_report;
+    let name = |id: u32| sim.universes[id as usize].name.clone();
+
+    let mut lines = Vec::new();
+    if report.tick == 0 {
+        lines.push("Zaman akınca burada her turun özeti görünür.".to_string());
+    } else {
+        let mut change = format!("Tur {}: {} evren", report.tick, report.dominated);
+        if !report.gained.is_empty() {
+            let names: Vec<String> = report.gained.iter().map(|&id| name(id)).collect();
+            change.push_str(&format!(" · kazanıldı: {}", names.join(", ")));
+        }
+        lines.push(change);
+        for &(id, owner) in &report.lost {
+            lines.push(match owner {
+                Some(d) => format!(
+                    "Kaybedildi: {} → {}",
+                    name(id),
+                    sim.deities[d as usize].name
+                ),
+                None => format!("Elden çıktı: {}", name(id)),
+            });
+        }
+        let inc = report.income;
+        lines.push(format!(
+            "Gelir {:+} Ruh · {:+} Nüfuz · {:+} Öz",
+            inc.souls, inc.influence, inc.cosmic_essence
+        ));
+        let surcharge = EXPANSION_COST_PERCENT_PER_UNIVERSE * report.dominated as i64;
+        lines.push(format!(
+            "Verim %{:.0} · Yayılma bedeli +%{surcharge}",
+            report.yield_mult * 100.0
+        ));
+    }
+    let threats = sim.player_threats();
+    let urgent = threats.iter().any(is_urgent);
+    // Lead with the most pressing threat: urgent ones before slow rituals.
+    if let Some(first) = threats.iter().find(|t| is_urgent(t)).or(threats.first()) {
+        let more = threats.len() - 1;
+        let tail = if more > 0 {
+            format!(" (+{more}, Zafer sekmesi)")
+        } else {
+            String::new()
+        };
+        lines.push(format!("⚠ {}{tail}", short_threat(first, &runtime)));
+    }
+
+    let (ref mut text, ref mut color) = *q_text;
+    let color_now = if !report.lost.is_empty() || urgent {
+        COL_ACCENT_CRIMSON
+    } else {
+        COL_TEXT_SECONDARY
+    };
+    if color.0 != color_now {
+        color.0 = color_now;
+    }
+    set_text_if_changed(text, lines.join("\n"));
+}
+
 pub(super) fn refresh_endgame_modal(
     runtime: Res<GameRuntimeState>,
     mut q_modal: Single<(&mut Node, &mut BorderColor), With<EndgameModalOverlay>>,

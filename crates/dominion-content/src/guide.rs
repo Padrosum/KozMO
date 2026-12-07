@@ -19,7 +19,7 @@ pub fn built_in_guide_chapters() -> Vec<GuideChapter> {
 KozMO'da fiziksel bir bedenin yoktur; 60 bağımsız evrenden oluşan yaşayan bir çoklu evren havuzunu yöneten yükselen bir ilahsın.\n\n\
 AİDİYET VE YETKİ KADEMELERİ:\n\
 • ○ NÖTR / ⚔ RAKİP EVREN (Söz Sahibi Değilsin): Bu evrenlerde iç yönetim emirleri KİLİTLİDİR. Yalnızca Sızma & Mücadele emirlerini (Kehanet Yay, Rakip Vur, İsyan, Geçit Aç) kullanarak nüfuzunu artırabilirsin.\n\
-• ◆ BASKIN İLAH (%35+ ve En Yüksek Nüfuz): Evrenin söz sahibi olursun! Tüm Hâkimiyet ve Evren Etkileşim emirleri açılır ve her tur düzenli gelir alırsın.\n\
+• ◆ BASKIN İLAH (en az %15 ve en yüksek nüfuz): Evrenin söz sahibi olursun! Tüm Hâkimiyet ve Evren Etkileşim emirleri açılır ve her tur düzenli gelir alırsın.\n\
 • ★ TAM AİDİYET (%65+ Nüfuz ve Baskın): Evrenin üzerinde haritada Altın Taç ve Çift Mühür Halkası belirir. Tüm kaynak getirisi +%30 artar ve zafer hedeflerine sayılır.\n\
 • ◎ İLAHİ ODAK ([F] Tuşu): Seçili baskın evreni odak yörüngesine alarak gelirini +%25 artırır ve her tur istikrarını korursun.",
             pro_tip_tr: "WİKİ İPUCU: Herhangi bir butonun üzerinde fareyle 2 saniye beklersen o butonun ne işe yaradığını anlatan detaylı bilgi kutusu açılır!",
@@ -33,7 +33,13 @@ KozMO ekonomisi gerçekçi üretim, rezerv tükenmesi ve imparatorluk bakımına
 • ◆ RUH (Mor): Ölümlülerin doğal ölümlerinden, savaşlardan ve tapınak ibadetlerinden doğar. Her evrenin bir 'Ruh Havuzu' vardır; baskın olduğun evrenlerden her tur pasif akar veya 'Ruh Hasadı' ile çekilir.\n\
 • ♛ NÜFUZ (Altın): İnançlı uygarlıklardan, ★ Tam Aidiyet evrenlerinden ve açık geçit ticaretinden kazanılır. Kehanet yaymak, geçit açmak ve diplomasi yürütmek için harcanır.\n\
 • ✦ KOZMİK ÖZ (Turkuaz): Evrenlerin gerçeklik dokusundan ve anomalilerden damıtılan nadir cevherdir. Her 'Kozmik Öz Çıkar' emri evrenin Öz Zenginliğini biraz düşürür; 'Gerçekliği Onar' veya 'Dokuyu Dönüştür' ile yenilenir.\n\
-• BAKIM VE KAYIPLAR: Çok fazla evrene yayıldığında veya istikrarı %35'in altına düşen isyankâr evrenlerde tur başı Ruh/Nüfuz aşınması yaşanır.",
+• BAKIM VE KAYIPLAR: İstikrarı %35'in altına düşen isyankâr evrenlerde tur başı Ruh/Nüfuz aşınması yaşanır.\n\n\
+BÜYÜMENİN BEDELİ:\n\
+• DAĞILMA: İlk 10 evrenin tam verim verir. Daha fazlasında her evrenin verimi düşer; toplam gelirin yine artar ama giderek yavaşlar. Zafer sekmesi güncel verim oranını gösterir.\n\
+• YAYILMA BEDELİ: Hâkim olmadığın bir evrene yönelik Kehanet, Rakip Vur, İsyan ve Aydınlatma emirleri, hâkim olduğun her evren için %25 daha pahalıdır. Kendi evrenlerindeki emirler bu bedeli ödemez.\n\
+• GÜÇ FİYATI: Açtığın her ilahi güç, sonrakilerin fiyatını %20 artırır.\n\
+• RİTÜEL: Aşkınlık Ritüelinin iki aşaması arasında en az 12 tur geçmelidir. Rakiplerin ritüeli de aynı kurala uyar; bu süre sabotaj için zamandır.\n\
+• ZORLUK: Zorluk seviyesi bütün oyun boyunca rakiplerin gelirini, hamle sıklığını ve hedef seçme isabetini belirler.",
             pro_tip_tr: "WİKİ İPUCU: 'Zafer' sekmesindeki Kaynak Defteri'nden hangi kaynaktan ne kadar kazandığını ve hangi sebeple kayıp yaşadığını anlık takip edebilirsin.",
         },
         GuideChapter {
@@ -120,9 +126,9 @@ DİPLOMASİ VE SAVAŞ EMİRLERİ ('Tanrılar' Sekmesi):\n\
             subtitle_tr: "Hâkimiyet · Aşkınlık · Yaratım · Klavye ve Fare Kısayolları",
             body_tr: "\
 Senaryolu oyunda KozMO'yu üç büyük zafer yolundan biriyle kazanabilirsin:\n\n\
-1) HÂKİMİYET ZAFERİ: En az 35 Baskın Evren + 18 ★ Tam Aidiyet Evreni + 5 Mühürlenmiş Rakip Tanrı.\n\
+1) HÂKİMİYET ZAFERİ: En az 38 Baskın Evren + 18 ★ Tam Aidiyet Evreni + 5 Mühürlenmiş Rakip Tanrı.\n\
 2) AŞKINLIK ZAFERİ: En az 10 İlahi Güç + 10 ★ Tam Aidiyet Evreni + 10 aşamalı Aşkınlık Ritüelini %100'e ulaştırmak.\n\
-3) YARATIM ZAFERİ: Yaratım Ağacını (3/3) tamamlamak + 15 evrende ★ Tam Aidiyet, %75+ İstikrar ve şekillendirilmiş düzen kurmak.\n\n\
+3) YARATIM ZAFERİ: Yaratım Ağacını (3/3) tamamlamak + 17 evrende ★ Tam Aidiyet, %75+ İstikrar ve şekillendirilmiş düzen kurmak.\n\n\
 KLAVYE VE FARE KISAYOLLARI:\n\
 • Harita Gezinme: [W][A][S][D] / Ok Tuşları / Sağ veya Orta Fare Tuşuyla Sürükleme\n\
 • Yakınlaştırma: Fare Tekerleği veya [-]/[+], Kamerayı Merkeze Sıfırla: [R] veya [Home]\n\

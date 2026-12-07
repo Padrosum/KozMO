@@ -1,6 +1,6 @@
 # KozMO — Faz 2.2 ve 2.3 Geliştirme Yol Haritası ve Tasarım Taslağı (`Geliştirme_Yol_Haritası.md`)
 
-> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.5, Faz 4.1–4.3 ve Faz 5.1–5.4 tamamlandı; Faz 3.6 denge ayarı onay bekliyor`
+> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.6, Faz 4–9 tamamlandı` (Faz 3.6 denge ayarı Faz 9'da yapıldı)
 > **Kapsam:** **Adım 2.1 (Tüm Markdown Belgelerinin ve Lisans Kayıtlarının KozMO v0.2 ile Senkronizasyonu)**, **Faz 2.2 (Derinleştirilmiş Uygarlık Doktrinleri, Rakip Kültler ve Mezhep Savaşları)**, **Faz 2.3 (Başlangıç Arkeolojisi, Harita Görünüm Katmanları `M` ve Başkent Mühür Geometrisi)** ve **Faz 2.4 (Prosedürel Kozmik Ses / Sentezleyici Geri Bildirimi `V` / `♪ Ses`)** simülasyon çekirdeğine ve arayüze eksiksiz uygulanmış ve birim testleriyle doğrulanmıştır.
 
 ---
@@ -112,7 +112,7 @@ Harici ses dosyalarına bağımlı olmadan doğrudan Bevy'nin ses altyapısı (`
 | 3.3 | `ui/mod.rs` tema, bileşen, yerleşim, eylem, HUD, denetçi, katman ve ipucu modüllerine bölündü | ✅ |
 | 3.4 | Platform kayıt dizini (`KOZMO_SAVE_DIR` ile geçersiz kılınabilir), 10 turda bir otomatik kayıt (`Shift+F9`), v0.2 `./saves` okuma desteği; kayıt biçimi aynı | ✅ |
 | 3.5 | `cargo run --release -p dominion-sim --example balance` başsız denge aracı | ✅ |
-| 3.6 | Denge ayarı — her öneri ayrı onayla | ⏳ Onay bekliyor |
+| 3.6 | Denge ayarı | ✅ Faz 9'da yapıldı (A, B ve C birlikte) |
 
 ### 3.5 Denge raporu (100 seed, en çok 600 tur, senaryo modu)
 
@@ -221,3 +221,65 @@ Alihan'ın isteği: bizim evrenler için özel bir harita belirteci ve genel ola
 - Kayıt modu `KOZMO_DEMO=trailer|gameplay` (`ui/demo.rs`): görünür halka imleç gerçek düğmelere `Activate` gönderir, açıklama kartları gösterir, uyarlanabilir bir oyuncu evren kazanmaya ve savunmaya çalışır. Sonsuz Havuz senaryosunda başlar ki bir yenilgi kaydı kesmesin; işletim sistemi imleci gizlenir.
 - README videoları: 4 dakikalık oynanış kaydı (yalnız oyun sesi, gpu-screen-recorder) ve bu kayıttan kesilmiş 70 saniyelik fragman; ikisi de v0.3.0 sürüm sayfasında. README baştan yazıldı (indirme tablosu, oyun döngüsü, videolar, geliştirici seçenekleri).
 - Gözlem: oynanış kaydında rakipler oyuncunun evrenlerini hızla geri alıyor; Faz 3.6 denge önerileriyle birlikte değerlendirilecek.
+
+## Faz 9: Denge ve oyuncu geri bildirimi (7 Aralık 2026)
+
+Alihan'ın isteği: "Denge getir oyuna, tüm denge mekaniklerini araştır ve çöz. Geri bildirim ekle." Faz 3.6 önerileri A (kalıcı zorluk), B (tempo) ve C (Yaratım yolunu ölçmek) birlikte uygulandı.
+
+### Ölçüm yöntemi
+
+Denge aracı (`crates/dominion-sim/examples/balance.rs`) genişletildi:
+- Her zafer yoluna odaklı botlar: `--policy dom|trans|creat|paths|all`.
+- Botlar kaynakları biriktirir: tur başına ilk `--reserve-after` eylemden sonra yalnız bir sonraki hedefin (güç, ritüel) karşılayabileceği kadar harcar. Oyunda tur başına eylem sınırı yok; usta oyuncuyu `--actions 6 --reserve-after 2` temsil eder.
+- Yenilgi nedeni (rakip aşkınlığı / rakip hâkimiyeti / yok olma), ilk rakip ritüelinin turu ve `--trace SEED` ile tur tur ekonomi izi.
+
+### Bulunan sorunlar (eski kurallar)
+
+1. Zorluk yalnız başlangıç bağışıydı; Kolay, Normal'den zordu (bot Kolay'da 62., Normal'de 43. turda kazanıyordu).
+2. Tempo çok hızlı: 15 gücün hepsi 45–60 turda açılıyordu; Aşkınlık 44, Yaratım 51–61. turda bitiyordu.
+3. Büyüme sınırsızdı: her yeni evren bir sonrakini kolaylaştırıyordu (Normal'de 68 turda 40 evren, tur başı 1500 ruh).
+4. Hâkimiyet yolu takılıyordu (botların %30'u 600 turda bitiremiyordu), Yaratım'ın düşük oranı ise kurala değil eski botun önceliklerine bağlıydı.
+5. Pasif oyuncu her zorlukta aynı turda (~81) aynı nedenle kaybediyordu: bir rakip ritüeli 28 turda tamamlıyordu.
+
+### Yeni kurallar
+
+| Kural | Değer | Etki |
+| :--- | :--- | :--- |
+| Güç fiyatı artışı (`POWER_COST_GROWTH_PERCENT`) | Açılan her güç için %20 | 15 güç bir açılış koşusu değil, uzun vadeli hedef |
+| Ritüel beklemesi (`TRANSCENDENCE_STEP_COOLDOWN`) | Aşamalar arası 12 tur | Ritüel en az 108 tur sürer; sabotaja zaman kalır (oyuncu ve rakipler için aynı) |
+| Ritüel öz maliyeti | 60 + 8 × aşama (eskiden 100 + 12 × aşama) | Bekleme eklendiği için öz darboğazı gevşetildi |
+| Yayılma bedeli (`EXPANSION_COST_PERCENT_PER_UNIVERSE`) | Hâkim olunan her evren için +%25 | Yalnız hâkim olunmayan evrene uzanan Kehanet, Rakip Vur, İsyan, Aydınlatma |
+| Dağılma (`overextension_yield_mult`) | İlk 10 evren tam verim; fazlası `x / (1 + x/4)` evren sayılır | Toplam gelir her evrenle artar ama yavaşlar (ilk sürümde 11. evren geliri düşürüyordu; testle yakalandı ve düzeltildi) |
+| Mühürleme maliyeti | 600 Ruh, 280 Nüfuz, 150 Öz (eskiden 320/150/80) | Hâkimiyet'in 5 mühürü gerçek yatırım |
+| Zafer eşikleri | Hâkimiyet 38 evren (eskiden 35), Yaratım 17 evren (eskiden 15) | |
+| Kalıcı zorluk | Rakip geliri ×0,7 / ×1,0 / ×1,3; her 6 turda 2 / 3 / 4 karar; bilinçli hedef seçme olasılığı %30 / %55 / %80 | Kolay, Normal, Zor |
+| Rakip hedeflemesi | Bilinçli seçimde önce tehlikedeki kendi evrenini savunur, yoksa en çok nüfuzu olduğu yabancı evrene yönelir | Rastgele draw çekmez |
+
+### Sonuç (100 tohum, en çok 600 tur, usta bot: `--actions 6 --reserve-after 2`)
+
+| Zorluk | Pasif oyuncu yenilgi turu | Hâkimiyet botu | Aşkınlık botu | Yaratım botu | Genel bot |
+| :--- | ---: | :--- | :--- | :--- | :--- |
+| Kolay | 195 | %100, 112. tur | %100, 149. tur | %52, 96. tur (%48 bitmedi) | %100, 119. tur |
+| Normal | 175 | %100, 128. tur | %100, 159. tur | %61, 129. tur (%38 bitmedi) | %100, 136. tur |
+| Zor | 170 | %64 (%35 yenilgi) | %43 (%41 yenilgi) | %29 (%28 yenilgi) | %44 (%38 yenilgi) |
+
+Eski kurallarla Normal'de genel bot 43. turda kazanıyor, pasif oyuncu 80. turda kaybediyordu. Yaratım botunun bitiremediği oyunlar botun yeterince yayılmamasından kaynaklanıyor (oyunun sonunda ~17 evreni var); gerçek oyuncu için alt sınır olarak okunmalı.
+
+### Oyuncu geri bildirimi
+
+- **"Bu tur" sütunu** (olay günlüğünün sağı): turun evren sayısı, kazanılan evrenler, kaybedilen evrenler ve kime geçtikleri, tur geliri, dağılma verimi, yayılma bedeli ve en acil tehdit. Kayıp ya da acil tehdit (tehlikedeki evren, %50'yi geçmiş rakip ritüeli) varsa kırmızı.
+- **Zafer sekmesi:** "Tehditler" (rakip ritüelleri ve en erken bitiş turu, tehlikedeki evrenler) ve "Büyümenin bedeli" (verim, yayılma bedeli, sonraki güç fiyatı) bölümleri; ritüel satırında bekleme süresi.
+- **Olaylar:** evren kaybında "Evren Kaybedildi" (yeni sahibiyle), bir evren tehlikeye girdiğinde bir kez "Evren Tehlikede".
+- **Maliyetler:** düğme ipuçları ve kaynak kontrolü yayılma bedelini, Güçler sekmesi artan güç fiyatını gösterir.
+- Simülasyonda `SimulationState::player_threats()` ve `last_turn_report`; rastgele sayı çekmezler (denge ölçümü geri bildirim eklenmeden önceki sonuçlarla birebir aynı çıktı).
+
+### Doğrulama
+
+- `tests/balance_rules_tests.rs` (6 yeni test): güç fiyatı artışı, ritüel beklemesi, yayılma bedeli, dağılmanın toplam geliri hiç düşürmemesi, zorluğun sıralı ve kalıcı olması, tur raporunun 150 turluk pasif oyunda her kazanç ve kaybı doğru yazması.
+- Altın parmak izleri bilinçli kural değişikliği nedeniyle yeniden kaydedildi; toplam 49 test, clippy temiz.
+- Arayüz, kullanıcının ekranında açılmadan görünmez bir Weston oturumunda (`--backend=headless`) `KOZMO_SCREENSHOT` ve `KOZMO_MUTE` geliştirici seçenekleriyle görüntülenip denetlendi.
+
+### Açık kalanlar
+
+- Ruh geç oyunda birikip değersizleşiyor (yüz binler), nüfuz kıt kalıyor. Bir ruh→nüfuz dönüşümü bunu çözer ama yayılma frenini delmemesi için kendi ayarını ister.
+- Zor seviyede kayıpların neredeyse tamamı rakip aşkınlığından geliyor; rakip hâkimiyetiyle yenilgi pratikte yok.

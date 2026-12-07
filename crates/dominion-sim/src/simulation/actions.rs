@@ -45,7 +45,7 @@ impl SimulationState {
             return Err("Mühürlenmiş bir tanrı eylemde bulunamaz.".to_string());
         }
 
-        let cost = action.base_cost(&self.deities[d_idx]);
+        let cost = self.action_cost(deity_id, &action);
         if !self.deities[d_idx].resources.can_afford(&cost) {
             return Err(format!(
                 "Yetersiz kaynak! Gereken: {} Ruh, {} Nüfuz, {} Öz",
@@ -160,6 +160,31 @@ impl SimulationState {
         } else {
             action_result
         }
+    }
+
+    /// What `deity_id` pays for `action` right now: the base price plus, for
+    /// actions reaching into a universe the deity does not dominate, the
+    /// expansion surcharge that grows with the size of its domain.
+    pub fn action_cost(&self, deity_id: u32, action: &DivineAction) -> Resources {
+        let Some(deity) = self.deities.get(deity_id as usize) else {
+            return Resources::ZERO;
+        };
+        let base = action.base_cost(deity);
+        let reaching_out = action.expansion_target().is_some_and(|u_id| {
+            self.universes
+                .get(u_id as usize)
+                .is_some_and(|u| !u.is_dominated_by(deity_id))
+        });
+        if !reaching_out {
+            return base;
+        }
+        let pct = 100
+            + EXPANSION_COST_PERCENT_PER_UNIVERSE * self.dominated_universe_count(deity_id) as i64;
+        Resources::new(
+            base.souls * pct / 100,
+            base.influence * pct / 100,
+            base.cosmic_essence * pct / 100,
+        )
     }
 
     pub(super) fn validate_universe(

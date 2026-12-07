@@ -851,7 +851,9 @@ pub(super) fn ui_action_to_divine_action(
 pub(super) fn can_afford_ui_action(action: &UiAction, runtime: &GameRuntimeState) -> bool {
     let player = runtime.sim.player_deity();
     if let Some(act) = ui_action_to_divine_action(action, runtime) {
-        player.resources.can_afford(&act.base_cost(player))
+        player
+            .resources
+            .can_afford(&runtime.sim.action_cost(PLAYER_DEITY_ID, &act))
     } else {
         true
     }
