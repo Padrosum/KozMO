@@ -30,6 +30,7 @@ use dominion_sim::{
 
 mod actions;
 mod components;
+mod demo;
 mod hud;
 mod inspector;
 mod layout;
@@ -54,7 +55,8 @@ pub struct CosmicUiPlugin;
 
 impl Plugin for CosmicUiPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, setup_cosmic_ui)
+        app.add_plugins(demo::DemoPlugin)
+            .add_systems(Startup, setup_cosmic_ui)
             .add_observer(on_ui_button_activate)
             .add_systems(
                 Update,

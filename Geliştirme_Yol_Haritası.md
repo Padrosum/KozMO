@@ -214,3 +214,10 @@ Alihan'ın isteği: bizim evrenler için özel bir harita belirteci ve genel ola
 - Gökyüzü: bulutsu kenarı yuvarlak ve yumuşak sönüyor; arkasında 14 000 birimlik uzak gök katmanı ve uzak yıldızlar; en uzak yakınlaştırma 2.2.
 - Altın kayıt parmak izleri yenilendi: yalnız kayıt çıktısı (renk kodları, bir mesajın noktalaması) değişti; bu iki dosya geri alınınca eski değerler geçiyor, yani oyun kuralları aynı.
 - Geliştirici: `KOZMO_ZOOM=F` (açılıştan kısa süre sonra kamerayı o yakınlaştırmaya getirir).
+
+## Faz 8: v0.3.0 sürümü, videolar ve README (7 Aralık 2026)
+
+- v0.3.0 Linux, Windows ve macOS paketleri CI ile yayınlandı; sürüm notları `docs/surum-notlari/v0.3.0.md`. Paketler `assets/` klasörünü çalıştırılabilir dosyanın yanında da arar.
+- Kayıt modu `KOZMO_DEMO=trailer|gameplay` (`ui/demo.rs`): görünür halka imleç gerçek düğmelere `Activate` gönderir, açıklama kartları gösterir, uyarlanabilir bir oyuncu evren kazanmaya ve savunmaya çalışır. Sonsuz Havuz senaryosunda başlar ki bir yenilgi kaydı kesmesin; işletim sistemi imleci gizlenir.
+- README videoları: 4 dakikalık oynanış kaydı (yalnız oyun sesi, gpu-screen-recorder) ve bu kayıttan kesilmiş 70 saniyelik fragman; ikisi de v0.3.0 sürüm sayfasında. README baştan yazıldı (indirme tablosu, oyun döngüsü, videolar, geliştirici seçenekleri).
+- Gözlem: oynanış kaydında rakipler oyuncunun evrenlerini hızla geri alıyor; Faz 3.6 denge önerileriyle birlikte değerlendirilecek.
