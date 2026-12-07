@@ -304,7 +304,9 @@ if [ "$DO_BUILD" = 1 ]; then
     fi
 fi
 
-BUILT_BIN="$SCRIPT_DIR/target/release/$BIN_NAME"
+TARGET_DIR="${CARGO_TARGET_DIR:-$SCRIPT_DIR/target}"
+case "$TARGET_DIR" in /*) ;; *) TARGET_DIR="$SCRIPT_DIR/$TARGET_DIR" ;; esac
+BUILT_BIN="$TARGET_DIR/release/$BIN_NAME"
 [ -x "$BUILT_BIN" ] || die "oyun ikilisi bulunamadı: $BUILT_BIN (--no-build kullanmayın veya önce 'cargo build --release -p dominion-game' çalıştırın)"
 ok "ikili hazır: $BUILT_BIN ($(du -h "$BUILT_BIN" | cut -f1))"
 
