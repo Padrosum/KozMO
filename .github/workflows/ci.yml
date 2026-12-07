@@ -105,7 +105,7 @@ jobs:
           mkdir -p dist/${{ matrix.artifact_name }}
           cp target/release/${{ matrix.bin_name }} dist/${{ matrix.artifact_name }}/
           cp -r assets dist/${{ matrix.artifact_name }}/
-          cp README.md REHBER.md LICENSE dist/${{ matrix.artifact_name }}/
+          cp README.md REHBER.md LICENSE DESIGN.md dist/${{ matrix.artifact_name }}/
           tar -czf ${{ matrix.artifact_name }}.tar.gz -C dist ${{ matrix.artifact_name }}
 
       - name: Package release bundle (Windows)
@@ -115,7 +115,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path "dist/${{ matrix.artifact_name }}"
           Copy-Item "target/release/${{ matrix.bin_name }}" "dist/${{ matrix.artifact_name }}/"
           Copy-Item -Recurse "assets" "dist/${{ matrix.artifact_name }}/"
-          Copy-Item "README.md", "REHBER.md", "LICENSE" "dist/${{ matrix.artifact_name }}/"
+          Copy-Item "README.md", "REHBER.md", "LICENSE", "DESIGN.md" "dist/${{ matrix.artifact_name }}/"
           Compress-Archive -Path "dist/${{ matrix.artifact_name }}" -DestinationPath "${{ matrix.artifact_name }}.zip"
 
       - name: Upload build artifact
@@ -129,4 +129,5 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ matrix.artifact_name }}.${{ matrix.archive_ext }}
+          body_path: docs/surum-notlari/${{ github.ref_name }}.md
           generate_release_notes: true

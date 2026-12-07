@@ -24,14 +24,23 @@ fn resolve_assets_path() -> String {
     // launchers may start the game from the user's data directory. Canonicalize the
     // working-directory assets first (including install-time symlinks), then fall
     // back to the repository assets relative to this crate.
+    // Release bundles keep `assets/` next to the executable, so a game started
+    // from another directory (desktop shortcut, file manager) still finds it.
+    let exe_assets = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(|dir| dir.join("assets")));
     let candidates = [
-        Path::new("assets").to_path_buf(),
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets"),
+        Some(Path::new("assets").to_path_buf()),
+        exe_assets,
+        Some(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets")),
     ];
-    for candidate in candidates {
+    for candidate in candidates.into_iter().flatten() {
         if let Ok(path) = candidate.canonicalize() {
             if path.is_dir() {
-                return path.to_string_lossy().into_owned();
+                // Windows canonical paths are verbatim (`\\?\C:\...`), where `/`
+                // is not a separator; Bevy joins `fonts/x.ttf` style paths onto it.
+                let path = path.to_string_lossy();
+                return path.strip_prefix(r"\\?\").unwrap_or(&path).to_string();
             }
         }
     }
@@ -52,7 +61,10 @@ fn main() {
                 primary_window: Some(Window {
                     // WM_CLASS / Wayland app_id → .desktop dosyası ve görev çubuğu ikonu eşleşmesi
                     name: Some("kozmo".to_string()),
-                    title: "KozMO: Kozmik Sandbox Strateji (v0.2)".to_string(),
+                    title: format!(
+                        "KozMO: Kozmik Sandbox Strateji (v{})",
+                        env!("CARGO_PKG_VERSION")
+                    ),
                     resolution: WindowResolution::new(1600, 900),
                     mode: display_settings.mode.window_mode(),
                     ..default()

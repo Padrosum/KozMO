@@ -6,7 +6,7 @@
 [![Lisans: GPL-3.0-or-later](https://img.shields.io/badge/lisans-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/rust-1.80%2B-orange.svg)](https://rustup.rs)
 [![Bevy](https://img.shields.io/badge/bevy-0.20-purple.svg)](https://bevyengine.org)
-[![Sürüm](https://img.shields.io/badge/sürüm-v0.2.0-brightgreen.svg)](Geliştirme_Yol_Haritası.md)
+[![Sürüm](https://img.shields.io/badge/sürüm-v0.3.0-brightgreen.svg)](Geliştirme_Yol_Haritası.md)
 
 **KozMO**, Rust ve Bevy ile yazılmış bir **kozmik sandbox strateji oyunu**. Bedeni yok, sınırı yok, sabrı yok: sen bir tanrısın. Fiziksel bir kahramanı değil, **yaşayan 60 evrenlik bir havuzu** yönetiyorsun. Ölümlü uygarlıklar senin adını unutmadan önce mi onları kendine bağlayacaksın, yoksa onları birer kaynak olarak mı göreceksin?
 
@@ -201,7 +201,7 @@ cargo clippy --workspace --all-targets -- -D warnings   # lint
 cargo run --release -p dominion-sim --example balance -- --seeds 100   # başsız denge raporu
 ```
 
-Her `push` ve `pull_request` işleminde **CI** (`cargo fmt`, `cargo clippy`, `cargo test --workspace`) çalışır; ardından üç platform için optimize edilmiş paketler üretilir. `v*` etiketi gönderdiğinde (`git tag v0.2.0 && git push origin v0.2.0`) bu paketler otomatik olarak GitHub Releases'e düşer.
+Her `push` ve `pull_request` işleminde **CI** (`cargo fmt`, `cargo clippy`, `cargo test --workspace`) çalışır; ardından üç platform için optimize edilmiş paketler üretilir. `v*` etiketi gönderdiğinde (`git tag v0.3.0 && git push origin v0.3.0`) bu paketler otomatik olarak GitHub Releases'e düşer.
 
 Testler grafik çalışma zamanından bağımsız çalışır; simülasyon determinizmi tohumlanmış RNG ile doğrulanır.
 
