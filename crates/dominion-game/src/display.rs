@@ -75,7 +75,7 @@ impl Default for DisplaySettings {
         Self {
             mode: DisplayMode::Borderless,
             text_scale: 1.0,
-            bloom: true,
+            bloom: false,
         }
     }
 }

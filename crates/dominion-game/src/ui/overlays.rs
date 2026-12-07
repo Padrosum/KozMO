@@ -24,20 +24,16 @@ pub(super) fn refresh_bottom_event_log_text(
     match &runtime.sim.outcome {
         GameOutcome::Ongoing => {}
         GameOutcome::PlayerVictory { path, summary, .. } => {
-            lines.push_str(&format!(
-                "★ KOZMİK ZAFER ({}) — {}\n",
-                path.name_tr(),
-                summary
-            ));
+            lines.push_str(&format!("Kozmik zafer ({}): {}\n", path.name_tr(), summary));
         }
         GameOutcome::PlayerDefeat { reason, .. } => {
-            lines.push_str(&format!("✖ KOZMİK YENİLGİ — {reason}\n"));
+            lines.push_str(&format!("✖ Kozmik yenilgi: {reason}\n"));
         }
     }
 
     for ev in runtime.sim.events.iter().rev().take(3) {
         lines.push_str(&format!(
-            "• [Tur {}] {} {} — {}\n",
+            "• [Tur {}] {} {}: {}\n",
             ev.tick,
             ev.kind.symbol_tag(),
             ev.title,
@@ -83,7 +79,7 @@ pub(super) fn refresh_endgame_modal(
             set_text_if_changed(
                 &mut q_body,
                 format!(
-                    "★★★ KOZMİK ZAFER: {} ★★★\n\n\
+                    "Kozmik zafer: {}\n\n\
                     {}\n\n\
                     --- Kozmik İmparatorluk İstatistiklerin ({}) ---\n\
                     • Tamamlanan Tur: {}\n\
@@ -110,7 +106,7 @@ pub(super) fn refresh_endgame_modal(
             set_text_if_changed(
                 &mut q_body,
                 format!(
-                    "✖✖✖ KOZMİK YENİLGİ (Tur {}) ✖✖✖\n\n\
+                    "Kozmik yenilgi (Tur {})\n\n\
                     {}\n\n\
                     --- Son Durum Özeti ({}) ---\n\
                     • ★ Tam Aidiyet Evrenlerin: {}\n\

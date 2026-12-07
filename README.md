@@ -21,7 +21,7 @@ Sen yokken bile evrenler dönmeye devam eder. Uygarlıklar doğar, doktrinlerine
 - 🧠 **Uygarlıklar kendi iradesine sahip.** Beş doktrin (`Bilge`, `Tapınakçı`, `Kuşkucu`, `Hanedan`, `Mistik`) sadece sayı değiştirmez; bir uygarlığın sana tapıp tapmayacağını, bilimsel kalkanını, isyan eşiğini ve mezhep savaşlarındaki tarafını belirler.
 - ⚔️ **Mezhep savaşları gerçekten kan döker.** İki tanrı aynı evrende %25 nüfuzu aşarsa uygarlıklar kültlere bölünür. Ruh havuzu ölülerle dolar, kazanan ilah +%8 nüfuz kazanır — kaybeden ise tarihe gömülür.
 - 🔱 **Dokuz tanrı, dokuz efsane, dokuz imza mucizesi.** Her tanrının köken efsanesi, kutsal sözü, kodla çizilmiş geometrik mührü ve yalnız ona ait, bekleme süreli bir İmza Mucizesi var: Vaelkor'un Demir Taç Seferi rakibinin nüfuzunu kırar, Vespera'nın Fısıltı Ağı senin nüfuzunu çalar.
-- 🖥️ **1080p, 2K ve 4K'da yerel netlik.** Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; "Usturlap" arayüzü ve harita 1080p tasarım tuvalinden ekrana göre ölçeklenir. Yazı boyutu, ekran modu ve harita ışıması ayarlardan değiştirilebilir ve hatırlanır.
+- 🖥️ **1080p, 2K ve 4K'da yerel netlik.** Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; "Taş Oyma" arayüzü ve harita 1080p tasarım tuvalinden ekrana göre ölçeklenir. Yazı boyutu, ekran modu ve harita ışıması ayarlardan değiştirilebilir ve hatırlanır.
 - 🗺️ **Tanrıların toprakları haritada.** Her tanrının hâkim olduğu evrenler kendi renginde birleşik bir toprak olarak görünür; komşu topraklar ortak bir sınırla ayrılır. Senin toprağın nabız atan çift çizgili kutsal sınırla, evrenlerin de küçük mührünle işaretlenir.
 - 🎨 **Tek bir görsel dosyası olmadan.** Mühürler, mucize ikonları ve nebula oyun açılırken kendi yazılımsal çizicimizle koddan üretilir.
 - 🏛️ **Her evrenin senden önce bir geçmişi var.** Kadim Çağ arkeolojisi, sana yeni girdiğin bir evrenin neden harabeye döndüğünü anlatır.
@@ -66,7 +66,7 @@ Kazanamazsın. **Üç farklı yoldan kazanırsın:**
 - **Rastgele kozmik olaylar ve ikilemler** — 2–6 turda bir kehanetler, anomaliler, gerçeklik çöküşleri ve ahlaki ikilemler. Her birinin bir bedeli var.
 - **Ruh ekonomisi tamamen izlenebilir** — Ruh, Nüfuz ve Kozmik Öz; her kaynağın kaynağı, harcaması, transferi ve kaybı `ResourceLedger` üzerinde kayıt altında.
 - **4 analitik harita katmanı (`M`)** — Standart Kozmos, İlahi Hâkimiyet & Bloklar, Ekonomi & Ruh Havuzu, İstikrar & Tehlike Isı Haritası. Haritayı okumayı öğren, savaşı kazan.
-- **4 kozmik atmosfer teması (`T`)** — Safir Mor & İlahi Kehribar, Zümrüt Yeşim & Yıldız Tozu, Kızıl Kehribar & Süpernova, Ebedi Mermer & Altın Usturlap.
+- **4 taş teması (`T`)**: Bazalt, Obsidyen, Kil, Kireçtaşı. Tasarım yönü ve gerekçeleri `DESIGN.md` dosyasında.
 - **Prosedürel ses sentezleyicisi (`V`)** — 9 farklı kozmik ses kategorisi, tamamı bellek içinde üretilir.
 - **3 zorluk seviyesi** — Gözlemci (Kolay), Kozmik Denge (Normal), Ebedî Kaos (Zor).
 - **2 oyun modu** — Senaryolu **Kozmik Yükseliş** ve sınırsız **Sonsuz Havuz (Sandbox)**.

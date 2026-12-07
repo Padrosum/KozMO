@@ -42,6 +42,16 @@ fn fbm(x: f32, y: f32, seed: u32) -> f32 {
 
 /// Translucent nebula so the theme's clear colour still shows through gaps.
 pub fn draw_nebula(size: usize, seed: u32, palette: [Rgba; 3]) -> Canvas {
+    draw_sky(size, seed, palette, 0.34, true)
+}
+
+/// Very large, faint, starless cloud layer behind the nebula, so zooming out
+/// never reveals an empty edge.
+pub fn draw_far_sky(size: usize, seed: u32, palette: [Rgba; 3]) -> Canvas {
+    draw_sky(size, seed, palette, 0.2, false)
+}
+
+fn draw_sky(size: usize, seed: u32, palette: [Rgba; 3], strength: f32, stars: bool) -> Canvas {
     let mut c = Canvas::new(size, size);
     let scale = 4.2 / size as f32;
     let half = size as f32 / 2.0;
@@ -53,7 +63,10 @@ pub fn draw_nebula(size: usize, seed: u32, palette: [Rgba; 3]) -> Canvas {
             let wy = fy + 1.6 * fbm(fx - 5.2, fy + 2.3, seed + 23);
             let dx = (x as f32 - half) / half;
             let dy = (y as f32 - half) / half;
-            let vignette = (1.0 - (dx * dx + dy * dy) * 0.55).clamp(0.0, 1.0);
+            // Round fade that reaches zero before the texture edge: the square
+            // outline of the sprite must never be visible.
+            let r = (dx * dx + dy * dy).sqrt();
+            let vignette = smooth(((1.0 - r) / 0.45).clamp(0.0, 1.0));
             for (layer, color) in palette.iter().enumerate() {
                 let n = fbm(
                     wx + layer as f32 * 7.3,
@@ -61,15 +74,15 @@ pub fn draw_nebula(size: usize, seed: u32, palette: [Rgba; 3]) -> Canvas {
                     seed + 101 * layer as u32,
                 );
                 let density = ((n - 0.47) * 3.2).clamp(0.0, 1.0);
-                let a = density * density * 0.34 * vignette;
+                let a = density * density * strength * vignette;
                 if a > 0.003 {
                     c.blend(x, y, *color, a);
                 }
             }
             let star = hash(x as i32, y as i32, seed + 999);
-            if star > 0.9975 {
+            if stars && star > 0.9975 && vignette > 0.0 {
                 let twinkle = (star - 0.9975) / 0.0025;
-                c.blend(x, y, Rgba::WHITE, 0.35 + 0.65 * twinkle);
+                c.blend(x, y, Rgba::WHITE, (0.35 + 0.65 * twinkle) * vignette);
             }
         }
     }
@@ -93,5 +106,9 @@ mod tests {
         let alphas: Vec<u8> = a.chunks(4).map(|px| px[3]).collect();
         assert!(alphas.contains(&0));
         assert!(alphas.iter().any(|&v| v > 40));
+        // Corners and edge midpoints are fully transparent: no visible square.
+        for (x, y) in [(0, 0), (63, 0), (0, 63), (63, 63), (32, 0), (0, 32)] {
+            assert_eq!(a[(y * 64 + x) * 4 + 3], 0, "edge pixel {x},{y}");
+        }
     }
 }

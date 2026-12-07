@@ -229,11 +229,7 @@ pub(super) fn refresh_top_bar_cards(
         let next_str = match kind {
             TopResourceCardKind::DeityIdentityAndTurn => player.name.clone(),
             TopResourceCardKind::TurnAndSpeed => {
-                format!(
-                    "TUR {} · {}",
-                    runtime.sim.tick,
-                    runtime.speed.label_tr().to_uppercase()
-                )
+                format!("Tur {} · {}", runtime.sim.tick, runtime.speed.label_tr())
             }
             TopResourceCardKind::Souls => format!("{}  {:+}", res.souls, inc.souls),
             TopResourceCardKind::Influence => {
@@ -291,7 +287,7 @@ pub(super) fn refresh_left_panel_text(
     set_text_if_changed(
         &mut q_summary,
         format!(
-            "Durum: {} · Tür: {} · Sıra: {}\nSayfa: {}/{} ({} Evren) · Keşif: {}/60 · ★ Tam: {}",
+            "Durum: {} · Tür: {} · Sıra: {}\nSayfa: {}/{} ({} Evren) · Keşif: {}/60 · Tam: {}",
             runtime.ownership_filter.label_tr(),
             type_name,
             runtime.sort_mode.label_tr(),

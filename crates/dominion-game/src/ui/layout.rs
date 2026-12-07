@@ -1,4 +1,4 @@
-//! One-time HUD construction and button spawn helpers ("Usturlap" design, Faz 5).
+//! One-time HUD construction and button spawn helpers ("Taş Oyma" design, see DESIGN.md).
 //!
 //! All sizes are 1080p design pixels; `display` scales them to the native
 //! resolution. Runtime systems find nodes through marker components only, so the
@@ -64,7 +64,7 @@ fn segmented_with(node: Node) -> impl Bundle {
             column_gap: px(3),
             padding: UiRect::all(px(3)),
             border: UiRect::all(px(1)),
-            border_radius: BorderRadius::all(px(11)),
+            border_radius: BorderRadius::all(px(2)),
             ..node
         },
         BackgroundColor(COL_BG_VOID.with_alpha(0.55)),
@@ -133,7 +133,7 @@ fn spawn_top_bar(root: &mut ChildSpawnerCommands, player_sigil: Handle<Image>) {
             flex_shrink: 0.0,
             ..default()
         },
-        glass_panel(),
+        stone_panel(),
     ))
     .with_children(|top| {
         // Identity: sigil + deity name + turn/speed
@@ -168,7 +168,6 @@ fn spawn_top_bar(root: &mut ChildSpawnerCommands, player_sigil: Handle<Image>) {
                 col.spawn((
                     TopResourceCardKind::TurnAndSpeed,
                     label("Tur 0 · 1x", TS_SMALL, COL_TEXT_SECONDARY),
-                    LetterSpacing::Px(0.6),
                 ));
             });
         });
@@ -182,36 +181,13 @@ fn spawn_top_bar(root: &mut ChildSpawnerCommands, player_sigil: Handle<Image>) {
             ..default()
         })
         .with_children(|tiles| {
-            spawn_top_resource_card(
-                tiles,
-                TopResourceCardKind::Souls,
-                "◆",
-                "RUH",
-                COL_ACCENT_PURPLE,
-                128.0,
-            );
-            spawn_top_resource_card(
-                tiles,
-                TopResourceCardKind::Influence,
-                "♛",
-                "NÜFUZ",
-                COL_ACCENT_GOLD,
-                128.0,
-            );
-            spawn_top_resource_card(
-                tiles,
-                TopResourceCardKind::Essence,
-                "✦",
-                "KOZMİK ÖZ",
-                COL_ACCENT_TURQUOISE,
-                128.0,
-            );
+            spawn_top_resource_card(tiles, TopResourceCardKind::Souls, "Ruh", 128.0);
+            spawn_top_resource_card(tiles, TopResourceCardKind::Influence, "Nüfuz", 128.0);
+            spawn_top_resource_card(tiles, TopResourceCardKind::Essence, "Kozmik öz", 128.0);
             spawn_top_resource_card(
                 tiles,
                 TopResourceCardKind::DominionAndVictory,
-                "★",
-                "ZAFER YOLU",
-                COL_ACCENT_GOLD,
+                "Zafer yolu",
                 250.0,
             );
         });
@@ -312,7 +288,7 @@ fn spawn_universe_atlas(mid: &mut ChildSpawnerCommands) {
             overflow: Overflow::clip(),
             ..default()
         },
-        glass_panel(),
+        stone_panel(),
     ))
     .with_children(|left| {
         left.spawn(Node {
@@ -322,10 +298,7 @@ fn spawn_universe_atlas(mid: &mut ChildSpawnerCommands) {
         })
         .with_children(|h| {
             h.spawn(label("Evren Atlası", TS_TITLE, COL_TEXT_PRIMARY));
-            h.spawn((
-                label("KOZMİK HAVUZ · 60 EVREN", TS_SMALL, COL_ACCENT_GOLD),
-                LetterSpacing::Px(1.2),
-            ));
+            h.spawn((label("Kozmik havuz · 60 EVREN", TS_SMALL, COL_ACCENT_GOLD),));
         });
 
         spawn_section_header(left, "Süzgeç", COL_ACCENT_TURQUOISE);
@@ -390,7 +363,7 @@ fn spawn_endgame_modal(mid: &mut ChildSpawnerCommands) {
         },
         BackgroundColor(Color::srgba_u8(0x0C, 0x11, 0x24, 0xF7)),
         BorderColor::all(COL_ACCENT_GOLD.with_alpha(0.7)),
-        BoxShadow::new(Color::BLACK.with_alpha(0.7), px(0), px(12), px(0), px(40)),
+        raised_shadow(),
     ))
     .with_children(|modal| {
         modal.spawn((
@@ -400,7 +373,7 @@ fn spawn_endgame_modal(mid: &mut ChildSpawnerCommands) {
         modal.spawn(button_row()).with_children(|m_btns| {
             spawn_action_btn(
                 m_btns,
-                "★ Sonsuz Havuz Modunda Devam Et (Sandbox)",
+                "Sonsuz Havuz Modunda Devam Et (Sandbox)",
                 UiAction::ContinueInSandbox,
                 BtnW::Full,
             );
@@ -447,7 +420,7 @@ fn spawn_inspector(
             overflow: Overflow::clip(),
             ..default()
         },
-        glass_panel(),
+        stone_panel(),
     ))
     .with_children(|right| {
         right
@@ -612,13 +585,13 @@ fn spawn_universe_orders(
                 .with_children(|d_row| {
                     spawn_action_btn(
                         d_row,
-                        "★ İkilem A: Kutsama (+İstikrar)",
+                        "İkilem A: Kutsama (+İstikrar)",
                         UiAction::ResolveDilemmaChoice(true),
                         BtnW::Half,
                     );
                     spawn_action_btn(
                         d_row,
-                        "★ İkilem B: Sömür (+Ruh/Öz)",
+                        "İkilem B: Sömür (+Ruh/Öz)",
                         UiAction::ResolveDilemmaChoice(false),
                         BtnW::Half,
                     );
@@ -658,11 +631,10 @@ fn spawn_universe_orders(
                 UniverseSovereigntyBannerText,
                 HeadingText,
                 label(
-                    "♛ HÂKİMİYET EMİRLERİ (Söz Sahibi Evrenlerde)",
+                    "♛ Hâkimiyet emirleri (Söz Sahibi Evrenlerde)",
                     TS_SMALL,
                     COL_ACCENT_GOLD,
                 ),
-                LetterSpacing::Px(0.8),
             ));
             u_col.spawn(button_row()).with_children(|sov_btns| {
                 for (text, action) in [
@@ -671,7 +643,7 @@ fn spawn_universe_orders(
                     ("Öz Çıkar (65R 25N)", UiAction::ExtractCosmicEssence),
                     ("☀ Aydınlat (35R 20N)", UiAction::EnlightenCivilizations),
                     ("☸ Dönüştür (55R 25N 20Ö)", UiAction::ReshapeUniverseDomain),
-                    ("⚡ Rezonans (30N 10Ö)", UiAction::ChannelAmbientEnergy),
+                    ("Rezonans (30N 10Ö)", UiAction::ChannelAmbientEnergy),
                     ("Tohumla (110R 40N 25Ö)", UiAction::SeedLifeAndOrder),
                     ("Gerçeği Onar (85R 35N 20Ö)", UiAction::StabilizeReality),
                     ("Keşif (20R 20N)", UiAction::ScoutRegion),
@@ -689,7 +661,7 @@ fn spawn_universe_orders(
                 );
                 spawn_action_btn(
                     nav,
-                    "★ Odak (F)",
+                    "Odak (F)",
                     UiAction::FocusSelectedUniverse,
                     BtnW::Third,
                 );
@@ -753,7 +725,7 @@ fn spawn_deity_orders(right: &mut ChildSpawnerCommands, pantheon: &[(u32, String
                 spawn_action_btn(d_btns, "Sonraki ›", UiAction::NextRivalDeity, BtnW::Third);
                 spawn_action_btn(
                     d_btns,
-                    "✦ Ruh Armağanı (70R 5Ö)",
+                    "Ruh Armağanı (70R 5Ö)",
                     UiAction::SendDivineGift,
                     BtnW::Half,
                 );
@@ -777,13 +749,13 @@ fn spawn_deity_orders(right: &mut ChildSpawnerCommands, pantheon: &[(u32, String
                 );
                 spawn_action_btn(
                     d_btns,
-                    "⚡ Ritüeli Sabote Et (-%20 · 220R 110N 45Ö)",
+                    "Ritüeli Sabote Et (-%20 · 220R 110N 45Ö)",
                     UiAction::DisruptRivalRitual,
                     BtnW::Full,
                 );
                 spawn_action_btn(
                     d_btns,
-                    "★ Zayıflamış Tanrıyı Mühürle (320R 150N 80Ö)",
+                    "Zayıflamış Tanrıyı Mühürle (320R 150N 80Ö)",
                     UiAction::SealRival,
                     BtnW::Full,
                 );
@@ -798,7 +770,7 @@ fn spawn_victory_orders(right: &mut ChildSpawnerCommands) {
             v_col.spawn(button_row()).with_children(|v_btns| {
                 spawn_action_btn(
                     v_btns,
-                    "★ Aşkınlık Ritüelini İlerlet (+%10 · 10 Aşama)",
+                    "Aşkınlık Ritüelini İlerlet (+%10 · 10 Aşama)",
                     UiAction::AdvanceAscension,
                     BtnW::Full,
                 );
@@ -901,7 +873,7 @@ fn spawn_event_log(root: &mut ChildSpawnerCommands) {
             overflow: Overflow::clip(),
             ..default()
         },
-        glass_panel(),
+        stone_panel(),
     ))
     .with_children(|bottom| {
         bottom
@@ -918,13 +890,7 @@ fn spawn_event_log(root: &mut ChildSpawnerCommands) {
             .with_children(|cap| {
                 cap.spawn((
                     HeadingText,
-                    label("OLAY", TS_SMALL, COL_ACCENT_GOLD),
-                    LetterSpacing::Px(1.6),
-                ));
-                cap.spawn((
-                    HeadingText,
-                    label("GÜNLÜĞÜ", TS_SMALL, COL_ACCENT_GOLD),
-                    LetterSpacing::Px(1.6),
+                    label("Olay günlüğü", TS_LABEL, COL_TEXT_PRIMARY),
                 ));
                 cap.spawn(label("E · son olaya git", TS_SMALL, COL_TEXT_SECONDARY));
             });
@@ -971,7 +937,7 @@ fn spawn_main_menu(root: &mut ChildSpawnerCommands, player_sigil: Handle<Image>)
                 },
                 BackgroundColor(COL_BG_DEEP.with_alpha(0.96)),
                 BorderColor::all(COL_HAIRLINE),
-                BoxShadow::new(Color::BLACK.with_alpha(0.6), px(10), px(0), px(0), px(40)),
+                raised_shadow(),
             ))
             .with_children(|surface| {
                 surface
@@ -1017,10 +983,7 @@ fn spawn_main_menu_content(menu: &mut ChildSpawnerCommands, player_sigil: Handle
             })
             .with_children(|t| {
                 t.spawn(label("KozMO", TS_DISPLAY, COL_TEXT_PRIMARY));
-                t.spawn((
-                    label("ETERNAL DOMINION", TS_SMALL, COL_ACCENT_GOLD),
-                    LetterSpacing::Px(3.2),
-                ));
+                t.spawn((label("Eternal Dominion", TS_SMALL, COL_ACCENT_GOLD),));
             });
     });
 
@@ -1149,14 +1112,11 @@ fn spawn_main_menu_content(menu: &mut ChildSpawnerCommands, player_sigil: Handle
         });
     });
 
-    menu.spawn((
-        label(
-            "ESC  ·  HARİTAYA DÖN",
-            TS_SMALL,
-            COL_TEXT_SECONDARY.with_alpha(0.8),
-        ),
-        LetterSpacing::Px(1.4),
-    ));
+    menu.spawn((label(
+        "ESC  ·  haritaya dön",
+        TS_SMALL,
+        COL_TEXT_SECONDARY.with_alpha(0.8),
+    ),));
 }
 
 // ==================== 5. HOVER TOOLTIP ====================
@@ -1179,7 +1139,7 @@ fn spawn_hover_tooltip(root: &mut ChildSpawnerCommands) {
         Pickable::IGNORE,
         BackgroundColor(Color::srgba_u8(0x0C, 0x11, 0x24, 0xF7)),
         BorderColor::all(COL_ACCENT_GOLD.with_alpha(0.6)),
-        BoxShadow::new(Color::BLACK.with_alpha(0.65), px(0), px(10), px(0), px(28)),
+        raised_shadow(),
     ))
     .with_children(|tip| {
         tip.spawn((
@@ -1196,9 +1156,7 @@ fn spawn_hover_tooltip(root: &mut ChildSpawnerCommands) {
 pub(super) fn spawn_top_resource_card(
     parent: &mut ChildSpawnerCommands,
     kind: TopResourceCardKind,
-    glyph: &str,
     caption: &str,
-    accent: Color,
     min_width_px: f32,
 ) {
     parent
@@ -1207,30 +1165,17 @@ pub(super) fn spawn_top_resource_card(
                 min_width: px(min_width_px),
                 height: px(48),
                 padding: UiRect::axes(px(12), px(5)),
-                border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(12)),
-                flex_direction: FlexDirection::Row,
-                align_items: AlignItems::Center,
-                column_gap: px(10),
+                border: UiRect::left(px(1)),
+                flex_direction: FlexDirection::Column,
+                justify_content: JustifyContent::Center,
+                row_gap: px(1),
                 ..default()
             },
-            card(accent),
+            BorderColor::all(COL_HAIRLINE),
         ))
-        .with_children(|tile| {
-            tile.spawn(label(glyph, 22.0, accent));
-            tile.spawn(Node {
-                flex_direction: FlexDirection::Column,
-                row_gap: px(0),
-                ..default()
-            })
-            .with_children(|col| {
-                col.spawn((
-                    HeadingText,
-                    label(caption, 11.0, accent.with_alpha(0.85)),
-                    LetterSpacing::Px(1.3),
-                ));
-                col.spawn((kind, label("—", TS_HEADING, COL_TEXT_PRIMARY)));
-            });
+        .with_children(|col| {
+            col.spawn(label(caption, TS_SMALL, COL_TEXT_SECONDARY));
+            col.spawn((kind, label("-", TS_TITLE, COL_TEXT_PRIMARY)));
         });
 }
 
@@ -1251,7 +1196,7 @@ pub(super) fn spawn_visual_progress_bar(parent: &mut ChildSpawnerCommands, index
                 Node {
                     width: percent(100),
                     height: px(6),
-                    border_radius: BorderRadius::all(px(3)),
+                    border_radius: BorderRadius::all(px(2)),
                     overflow: Overflow::clip(),
                     ..default()
                 },
@@ -1263,14 +1208,10 @@ pub(super) fn spawn_visual_progress_bar(parent: &mut ChildSpawnerCommands, index
                     Node {
                         width: percent(50),
                         height: percent(100),
-                        border_radius: BorderRadius::all(px(4)),
+                        border_radius: BorderRadius::all(px(2)),
                         ..default()
                     },
                     BackgroundColor(COL_ACCENT_TURQUOISE),
-                    BackgroundGradient::from(LinearGradient::to_right(vec![
-                        ColorStop::auto(Color::WHITE.with_alpha(0.0)),
-                        ColorStop::auto(Color::WHITE.with_alpha(0.28)),
-                    ])),
                 ));
             });
         });
@@ -1286,7 +1227,7 @@ pub(super) fn spawn_action_btn(
         min_height: px(32),
         padding: UiRect::axes(px(8), px(4)),
         border: UiRect::all(px(1)),
-        border_radius: BorderRadius::all(px(9)),
+        border_radius: BorderRadius::all(px(2)),
         justify_content: JustifyContent::Center,
         align_items: AlignItems::Center,
         ..default()
@@ -1321,7 +1262,7 @@ pub(super) fn spawn_main_menu_btn(parent: &mut ChildSpawnerCommands, text: &str,
                 height: px(54),
                 padding: UiRect::axes(px(20), px(6)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(12)),
+                border_radius: BorderRadius::all(px(2)),
                 justify_content: JustifyContent::SpaceBetween,
                 align_items: AlignItems::Center,
                 ..default()
@@ -1330,12 +1271,7 @@ pub(super) fn spawn_main_menu_btn(parent: &mut ChildSpawnerCommands, text: &str,
             BorderColor::all(COL_TEXT_SECONDARY.with_alpha(0.18)),
         ))
         .with_children(|btn| {
-            btn.spawn((
-                HeadingText,
-                label(text.to_uppercase(), TS_HEADING, COL_TEXT_PRIMARY),
-                LetterSpacing::Px(1.6),
-            ));
-            btn.spawn(label("›", 22.0, COL_ACCENT_GOLD.with_alpha(0.8)));
+            btn.spawn((HeadingText, label(text, TS_HEADING, COL_TEXT_PRIMARY)));
         });
 }
 
@@ -1360,7 +1296,7 @@ pub(super) fn spawn_dynamic_slot_btn(
                     top: px(1),
                     bottom: px(1),
                 },
-                border_radius: BorderRadius::all(px(8)),
+                border_radius: BorderRadius::all(px(2)),
                 justify_content: JustifyContent::FlexStart,
                 align_items: AlignItems::Center,
                 flex_shrink: 0.0,

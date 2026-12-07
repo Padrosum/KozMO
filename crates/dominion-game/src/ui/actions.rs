@@ -26,7 +26,7 @@ pub(super) fn on_ui_button_activate(
                 "Ana Menü açıldı.".to_string()
             } else {
                 format!(
-                    "Kozmik haritaya dönüldü — İlah: {}",
+                    "Kozmik haritaya dönüldü: İlah: {}",
                     runtime.sim.player_deity().name
                 )
             };
@@ -297,7 +297,7 @@ pub(super) fn on_ui_button_activate(
                 }
                 runtime.spawn_universe_toast(
                     sel_u,
-                    "⚡ Kozmik Rezonans (+Ruh & Akış)",
+                    "Kozmik Rezonans (+Ruh & Akış)",
                     COL_ACCENT_PURPLE,
                 );
             }
@@ -443,7 +443,7 @@ pub(super) fn on_ui_button_activate(
                 runtime.ui_resource_flash_timer = 0.65;
                 runtime.ui_banner_flash_timer = 0.75;
                 runtime.spawn_universe_vfx(dilemma_u, MapVfxKind::ProphecyRings, 1.3);
-                runtime.spawn_universe_toast(dilemma_u, "★ İkilem Kararı Verildi", COL_ACCENT_GOLD);
+                runtime.spawn_universe_toast(dilemma_u, "İkilem Kararı Verildi", COL_ACCENT_GOLD);
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
@@ -460,7 +460,7 @@ pub(super) fn on_ui_button_activate(
                     runtime.spawn_universe_vfx(sel_u, MapVfxKind::ProphecyRings, 1.35);
                     runtime.spawn_universe_toast(
                         sel_u,
-                        format!("★ Güç Açıldı: {}", power.name_tr()),
+                        format!("Güç Açıldı: {}", power.name_tr()),
                         COL_ACCENT_GOLD,
                     );
                 }
@@ -513,7 +513,7 @@ pub(super) fn on_ui_button_activate(
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::ProphecyRings, 1.6);
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::HexagonOrder, 1.3);
                 let name = runtime.sim.player_deity().signature().name_tr();
-                runtime.spawn_universe_toast(sel_u, format!("✧ {name}"), COL_ACCENT_GOLD);
+                runtime.spawn_universe_toast(sel_u, name.to_string(), COL_ACCENT_GOLD);
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
@@ -527,7 +527,7 @@ pub(super) fn on_ui_button_activate(
             if res.is_ok() {
                 runtime.ui_resource_flash_timer = 0.55;
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::HexagonOrder, 1.15);
-                runtime.spawn_universe_toast(sel_u, "✦ Ruh Armağanı (+28 İlişki)", COL_ACCENT_GOLD);
+                runtime.spawn_universe_toast(sel_u, "Ruh Armağanı (+28 İlişki)", COL_ACCENT_GOLD);
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
@@ -587,7 +587,7 @@ pub(super) fn on_ui_button_activate(
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::DivineStrike, 1.35);
                 runtime.spawn_universe_toast(
                     sel_u,
-                    "⚡ Rakip Ritüeli Sabote Edildi!",
+                    "Rakip Ritüeli Sabote Edildi!",
                     COL_ACCENT_CRIMSON,
                 );
             }
@@ -603,7 +603,7 @@ pub(super) fn on_ui_button_activate(
             if res.is_ok() {
                 runtime.ui_resource_flash_timer = 0.85;
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::DivineStrike, 1.5);
-                runtime.spawn_universe_toast(sel_u, "★ Rakip Tanrı Mühürlendi!", COL_ACCENT_GOLD);
+                runtime.spawn_universe_toast(sel_u, "Rakip Tanrı Mühürlendi!", COL_ACCENT_GOLD);
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
@@ -614,7 +614,7 @@ pub(super) fn on_ui_button_activate(
             if res.is_ok() {
                 runtime.ui_resource_flash_timer = 0.8;
                 runtime.spawn_universe_vfx(sel_u, MapVfxKind::ProphecyRings, 1.5);
-                runtime.spawn_universe_toast(sel_u, "★ Aşkınlık Ritüeli +%10", COL_ACCENT_GOLD);
+                runtime.spawn_universe_toast(sel_u, "Aşkınlık Ritüeli +%10", COL_ACCENT_GOLD);
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
@@ -714,11 +714,7 @@ pub(super) fn on_ui_button_activate(
         runtime.ui_banner_flash_timer = 1.1;
         runtime.ui_resource_flash_timer = 0.85;
         runtime.play_sfx(CosmicSfxKind::CosmicEventAlert);
-        runtime.spawn_universe_toast(
-            sel_u,
-            "★ Eğitici Görev Tamamlandı! (+Ödül)",
-            COL_ACCENT_GOLD,
-        );
+        runtime.spawn_universe_toast(sel_u, "Eğitici Görev Tamamlandı! (+Ödül)", COL_ACCENT_GOLD);
     }
 }
 

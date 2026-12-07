@@ -115,30 +115,26 @@ pub fn paint_territories(
             let is_player = f.o1 == player;
             let canvas = if is_player { &mut mine } else { &mut rivals };
 
-            // Soft fill that brightens towards the border, like ink pooling at a rim.
+            // Fill: a clear wash of the deity colour that deepens over the last
+            // 20 units, so a realm reads as one solid region with a defined rim.
             if edge > 0.0 {
-                let rim = (1.0 - edge / 22.0).clamp(0.0, 1.0);
-                let base = if is_player { 0.085 } else { 0.06 };
-                canvas.blend(px, py, color, base + 0.17 * rim * rim);
+                let rim = (1.0 - edge / 20.0).clamp(0.0, 1.0);
+                let base = if is_player { 0.14 } else { 0.12 };
+                canvas.blend(px, py, color, base + 0.18 * rim * rim);
             }
-            // Main border line, centred 2.5 units inside the edge.
             let line = |center: f32, half_w: f32| {
-                (1.0 - ((edge - center).abs() - half_w) / (unit * 1.3)).clamp(0.0, 1.0)
+                (1.0 - ((edge - center).abs() - half_w) / unit).clamp(0.0, 1.0)
             };
-            let main = line(2.5, 1.4);
+            // Border: one crisp, fully opaque line in the deity's own colour.
+            let main = line(1.6, 1.1);
             if main > 0.0 {
-                let ink = if is_player {
-                    color.mix(Rgba::new(1.0, 0.86, 0.5, 1.0), 0.35)
-                } else {
-                    color
-                };
-                canvas.blend(px, py, ink, 0.85 * main);
+                canvas.blend(px, py, color, main);
             }
             // The player's realm carries a second, finer inner line.
             if is_player {
-                let inner = line(8.5, 0.6);
+                let inner = line(6.5, 0.55);
                 if inner > 0.0 {
-                    canvas.blend(px, py, color.mix(Rgba::WHITE, 0.4), 0.55 * inner);
+                    canvas.blend(px, py, color.mix(Rgba::WHITE, 0.25), 0.7 * inner);
                 }
             }
         }
@@ -192,9 +188,9 @@ mod tests {
         assert!(mine.alpha_at(lx, ly) > 0.0 && rivals.alpha_at(lx, ly) == 0.0);
         assert!(rivals.alpha_at(rx, ry) > 0.0 && mine.alpha_at(rx, ry) == 0.0);
         // Both realms draw a border near the shared edge at x = 0.
-        let (bx, by) = pixel_of(-2.5, 0.0);
+        let (bx, by) = pixel_of(-1.6, 0.0);
         assert!(mine.alpha_at(bx, by) > 0.5);
-        let (bx, by) = pixel_of(2.5, 0.0);
+        let (bx, by) = pixel_of(1.6, 0.0);
         assert!(rivals.alpha_at(bx, by) > 0.5);
         // Far away nothing is claimed.
         let (fx, fy) = pixel_of(400.0, 400.0);

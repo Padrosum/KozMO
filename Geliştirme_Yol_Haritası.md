@@ -203,3 +203,14 @@ Alihan'ın isteği: bizim evrenler için özel bir harita belirteci ve genel ola
 
 ### Onay Durumu
 - [x] **Faz 2.1, 2.2, 2.3 & 2.4 Onayı:** `ONAYLANDI VE OYUN İÇİNE TAMAMEN UYGULANDI`
+
+## Faz 7 — "Taş Oyma" tasarım dili ve tanrı renkleri (7 Aralık 2026)
+
+- Alihan'ın isteği: sınır renkleri her tanrı için özel ve uyumlu olsun; sınırlar çok soluk; uzaklaşınca kare haritanın arkasında siyahlık görünüyor; tasarım dili "AI slop" duruyor, internetten bir anti-slop reposu bulunup en baştan uygulansın.
+- Kural seti: [miqdadbadjuber/anti-slop](https://github.com/miqdadbadjuber/anti-slop) (`antislop.md`, R-01..R-40). Yön: `DESIGN.md` ("Taş Oyma", dial ENERGY 2 / RHYTHM 2 / MOTION 1).
+- Arayüz: düz opak bazalt paneller; gradyan, bulanıklık ve panel gölgesi kaldırıldı (gölge yalnız ipucu, sonuç penceresi ve ana menüde). Köşe yarıçapı 2 px. Tek vurgu okru; anlam renkleri yosun (kazanç) ve tuğla (tehlike). Başlıklar normal yazım, harf aralığı yok; çift oyma çizgi kimlik motifi. Süs ikonları (★ ✦ ✧ ⚡, düğme okları) ve metindeki uzun tireler kaldırıldı; büyük harfli ipucu başlıkları cümle düzenine çevrildi. Temalar: Bazalt, Obsidyen, Kil, Kireçtaşı.
+- Tanrı renkleri: `art::DEITY_PALETTE`, mineral boyaları; harita, mühürler ve topraklar tek kaynaktan okur (eski kayıtlardaki renk kodları yok sayılır).
+- Sınırlar: dolgu %12 ile %30 arası, kenara doğru koyulaşır; sınır çizgisi tam opak ve tanrının kendi renginde; oyuncuya ikinci iç çizgi.
+- Gökyüzü: bulutsu kenarı yuvarlak ve yumuşak sönüyor; arkasında 14 000 birimlik uzak gök katmanı ve uzak yıldızlar; en uzak yakınlaştırma 2.2.
+- Altın kayıt parmak izleri yenilendi: yalnız kayıt çıktısı (renk kodları, bir mesajın noktalaması) değişti; bu iki dosya geri alınınca eski değerler geçiyor, yani oyun kuralları aynı.
+- Geliştirici: `KOZMO_ZOOM=F` (açılıştan kısa süre sonra kamerayı o yakınlaştırmaya getirir).

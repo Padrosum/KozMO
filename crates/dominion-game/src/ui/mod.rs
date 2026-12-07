@@ -13,7 +13,7 @@ use bevy::{
     app::AppExit,
     picking::hover::Hovered,
     prelude::*,
-    text::{LetterSpacing, LineHeight},
+    text::LineHeight,
     ui::Pressed,
     ui_widgets::{Activate, Button},
 };

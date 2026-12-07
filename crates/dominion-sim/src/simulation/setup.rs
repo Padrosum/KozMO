@@ -33,7 +33,7 @@ impl SimulationState {
             title: DeityArchetype::AscendantPlayer.title_tr().to_string(),
             archetype: DeityArchetype::AscendantPlayer,
             seal_id: 1,
-            color_hex: "#9B7BFF".to_string(),
+            color_hex: "#D9A441".to_string(),
             resources: player_res,
             last_tick_income: Resources::ZERO,
             unlocked_powers: BTreeSet::new(),
@@ -47,14 +47,14 @@ impl SimulationState {
         });
 
         let rival_specs = [
-            ("Vaelkor", DeityArchetype::Conqueror, 2, "#F06A78"),
-            ("Morgeth", DeityArchetype::Harvester, 3, "#D946EF"),
-            ("Sylvara", DeityArchetype::Preserver, 4, "#5ED6C1"),
-            ("Aurelion", DeityArchetype::Architect, 5, "#E5C77A"),
-            ("Solinvictus", DeityArchetype::Zealot, 6, "#F59E0B"),
-            ("Nyxarion", DeityArchetype::Voidbringer, 7, "#FB7185"),
-            ("Mechanon", DeityArchetype::Technocrat, 8, "#38BDF8"),
-            ("Vespera", DeityArchetype::Schemer, 9, "#A78BFA"),
+            ("Vaelkor", DeityArchetype::Conqueror, 2, "#C8503E"),
+            ("Morgeth", DeityArchetype::Harvester, 3, "#A39A88"),
+            ("Sylvara", DeityArchetype::Preserver, 4, "#5FA062"),
+            ("Aurelion", DeityArchetype::Architect, 5, "#5578C8"),
+            ("Solinvictus", DeityArchetype::Zealot, 6, "#3FA9A0"),
+            ("Nyxarion", DeityArchetype::Voidbringer, 7, "#8466C6"),
+            ("Mechanon", DeityArchetype::Technocrat, 8, "#7F98A8"),
+            ("Vespera", DeityArchetype::Schemer, 9, "#C86A8E"),
         ];
 
         let rival_count = config.rival_deity_count.min(rival_specs.len());

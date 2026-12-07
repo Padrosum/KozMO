@@ -51,7 +51,7 @@ impl SimulationState {
             ResolvedTarget::Deity(t_idx) => self.apply_deity_signature(miracle, d_idx, t_idx),
             ResolvedTarget::None => self.apply_domain_signature(miracle, d_idx),
         };
-        let msg = format!("{} — {msg}", miracle.name_tr());
+        let msg = format!("{}: {msg}", miracle.name_tr());
 
         let touches_player = deity_id == PLAYER_DEITY_ID
             || matches!(target, ResolvedTarget::Deity(t) if t == PLAYER_DEITY_ID as usize)

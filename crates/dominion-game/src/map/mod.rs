@@ -1,4 +1,4 @@
-use crate::art::{ArtLibrary, NEBULA_WORLD_SIZE};
+use crate::art::{ArtLibrary, FAR_SKY_WORLD_SIZE, NEBULA_WORLD_SIZE};
 use crate::audio::CosmicSfxKind;
 use crate::display::{DESIGN_HEIGHT, DESIGN_WIDTH};
 use crate::plugins::{GameRuntimeState, InspectorTab, MapOverlayMode, MapVfxKind};
@@ -18,6 +18,9 @@ pub struct CosmicMapCamera;
 
 /// Map text is rasterized at this many times its world size and scaled back down,
 /// so labels stay crisp when the camera magnifies them on 2K/4K screens.
+/// Furthest zoom-out: the whole map plus a margin of sky.
+const MAX_ZOOM_OUT: f32 = 2.2;
+
 pub const MAP_TEXT_SUPERSAMPLE: f32 = 0.5;
 
 /// True while the mouse is over a HUD panel, so the wheel scrolls the panel
@@ -41,7 +44,7 @@ pub struct FloatingMapToast {
 impl Plugin for CosmicMapPlugin {
     fn build(&self, app: &mut App) {
         // Semavi Kehribar & Obsidyen Tapınak arka planı (#07050F)
-        app.insert_resource(ClearColor(Color::srgb_u8(0x07, 0x05, 0x0F)))
+        app.insert_resource(ClearColor(Color::srgb_u8(0x0A, 0x0B, 0x10)))
             .init_resource::<PointerOverUi>()
             .add_systems(
                 Startup,
@@ -97,6 +100,14 @@ fn setup_cosmic_map_camera(
         },
         Transform::from_xyz(0.0, 0.0, -100.0),
     ));
+    commands.spawn((
+        {
+            let mut far = Sprite::from_image(art.far_sky.clone());
+            far.custom_size = Some(Vec2::splat(FAR_SKY_WORLD_SIZE));
+            far
+        },
+        Transform::from_xyz(0.0, 0.0, -110.0),
+    ));
 
     for u in &runtime.sim.universes {
         commands.spawn((
@@ -106,7 +117,7 @@ fn setup_cosmic_map_camera(
                 font_size: FontSize::Px(13.0 / MAP_TEXT_SUPERSAMPLE),
                 ..default()
             },
-            TextColor(Color::srgb_u8(0xF8, 0xF3, 0xE6)),
+            TextColor(Color::srgb_u8(0xEC, 0xE3, 0xD2)),
             Transform::from_xyz(u.position[0], u.position[1] - 21.0, 5.0)
                 .with_scale(Vec3::splat(MAP_TEXT_SUPERSAMPLE)),
         ));
@@ -119,7 +130,7 @@ fn setup_cosmic_map_camera(
             font_size: FontSize::Px(13.5 / MAP_TEXT_SUPERSAMPLE),
             ..default()
         },
-        TextColor(Color::srgb_u8(0xFF, 0xB8, 0x4D)),
+        TextColor(Color::srgb_u8(0xD4, 0x9A, 0x45)),
         Transform::from_xyz(0.0, 0.0, 9.0).with_scale(Vec3::splat(MAP_TEXT_SUPERSAMPLE)),
         Visibility::Hidden,
     ));
@@ -149,20 +160,20 @@ fn sync_universe_map_labels(
 ) {
     let dt = time.delta_secs();
     let target_clear = match runtime.ui_theme_index % 4 {
-        0 => Color::srgb_u8(0x07, 0x05, 0x0F),
-        1 => Color::srgb_u8(0x04, 0x0D, 0x10),
-        2 => Color::srgb_u8(0x11, 0x06, 0x0B),
-        _ => Color::srgb_u8(0x0B, 0x0E, 0x17),
+        0 => Color::srgb_u8(0x0A, 0x0B, 0x10),
+        1 => Color::srgb_u8(0x07, 0x09, 0x0D),
+        2 => Color::srgb_u8(0x0F, 0x0A, 0x0A),
+        _ => Color::srgb_u8(0x0C, 0x0D, 0x10),
     };
     if clear_color.0 != target_clear {
         clear_color.0 = target_clear;
     }
 
-    let col_primary = Color::srgb_u8(0xF8, 0xF3, 0xE6);
-    let col_secondary = Color::srgb_u8(0xB9, 0xAD, 0xD2);
-    let col_gold = Color::srgb_u8(0xFF, 0xB8, 0x4D);
-    let col_turquoise = Color::srgb_u8(0x2E, 0xE5, 0xB5);
-    let col_crimson = Color::srgb_u8(0xFF, 0x4F, 0x79);
+    let col_primary = Color::srgb_u8(0xEC, 0xE3, 0xD2);
+    let col_secondary = Color::srgb_u8(0xB9, 0xAD, 0x97);
+    let col_gold = Color::srgb_u8(0xD4, 0x9A, 0x45);
+    let col_turquoise = Color::srgb_u8(0xE6, 0xB8, 0x6A);
+    let col_crimson = Color::srgb_u8(0xD9, 0x65, 0x4F);
 
     for (label_id, mut text, mut color, mut transform, mut vis) in &mut q_labels {
         let idx = label_id.0 as usize;
@@ -223,15 +234,15 @@ fn sync_universe_map_labels(
                 ""
             };
             let event_suffix = if has_dilemma {
-                " · ★ İKİLEM"
+                " · İkilem"
             } else if is_last_event {
-                " · ✦ OLAY"
+                " · olay"
             } else {
                 ""
             };
             if is_hovered && !is_selected {
                 let allegiance_tag = if full_allegiance {
-                    " · TAM AİDİYET"
+                    " · tam aidiyet"
                 } else {
                     ""
                 };
@@ -240,7 +251,7 @@ fn sync_universe_map_labels(
                     badge, u.name, inf, u.stability, allegiance_tag, event_suffix
                 );
             } else if full_allegiance {
-                **text = format!("★ {} [%{:.0} · BİZİM{}]", u.name, inf, event_suffix);
+                **text = format!("{} [%{:.0} · bizim{}]", u.name, inf, event_suffix);
             } else if inf >= 10.0 || is_selected || has_dilemma || is_last_event {
                 **text = format!("{}{} [%{:.0}{}]", badge, u.name, inf, event_suffix);
             } else {
@@ -282,9 +293,9 @@ fn sync_universe_map_labels(
             .map(|g| g.state)
             .unwrap_or(GatewayState::Closed);
         let state_str = match gw_state {
-            GatewayState::Open => "AÇIK GEÇİT (İnanç & Ruh Akışı — Tıkla: Ayrıntı)",
-            GatewayState::Closed => "KAPALI GEÇİT (Tıkla: Ayrıntı)",
-            GatewayState::Locked { .. } => "MÜHÜRLÜ GEÇİT (Tıkla: Ayrıntı)",
+            GatewayState::Open => "Açık geçit (İnanç ve ruh akışı. Tıkla: ayrıntı)",
+            GatewayState::Closed => "Kapalı geçit (Tıkla: Ayrıntı)",
+            GatewayState::Locked { .. } => "Mühürlü geçit (Tıkla: Ayrıntı)",
         };
         ***gw_text = format!("⇄ {state_str}");
         **gw_color = TextColor(col_gold);
@@ -305,9 +316,20 @@ fn control_cosmic_camera(
     mut camera_q: Single<(&mut Transform, &mut Projection), With<CosmicMapCamera>>,
     window: Single<&Window, With<bevy::window::PrimaryWindow>>,
     pointer_over_ui: Res<PointerOverUi>,
+    mut dev_zoom_frames: Local<u32>,
 ) {
     if runtime.show_main_menu {
         return;
+    }
+    // Dev aid: `KOZMO_ZOOM=F` zooms once, after any scenario start reset.
+    *dev_zoom_frames += 1;
+    if *dev_zoom_frames == 30 {
+        if let Some(z) = std::env::var("KOZMO_ZOOM")
+            .ok()
+            .and_then(|v| v.parse::<f32>().ok())
+        {
+            runtime.camera_zoom_target = Some(z.clamp(0.45, MAX_ZOOM_OUT));
+        }
     }
     let (ref mut transform, ref mut projection) = *camera_q;
     let dt = time.delta_secs();
@@ -348,16 +370,16 @@ fn control_cosmic_camera(
     if let Projection::Orthographic(ortho) = &mut **projection {
         if keys.pressed(KeyCode::Equal) || keys.pressed(KeyCode::NumpadAdd) {
             runtime.camera_zoom_target = None;
-            ortho.scale = (ortho.scale * (1.0 - 1.2 * dt)).clamp(0.45, 2.6);
+            ortho.scale = (ortho.scale * (1.0 - 1.2 * dt)).clamp(0.45, MAX_ZOOM_OUT);
         }
         if keys.pressed(KeyCode::Minus) || keys.pressed(KeyCode::NumpadSubtract) {
             runtime.camera_zoom_target = None;
-            ortho.scale = (ortho.scale * (1.0 + 1.2 * dt)).clamp(0.45, 2.6);
+            ortho.scale = (ortho.scale * (1.0 + 1.2 * dt)).clamp(0.45, MAX_ZOOM_OUT);
         }
         if mouse_scroll.delta.y.abs() > 0.001 && !pointer_over_ui.0 {
             let factor = (1.0 - mouse_scroll.delta.y * 0.11).clamp(0.75, 1.3);
             let base = runtime.camera_zoom_target.unwrap_or(ortho.scale);
-            runtime.camera_zoom_target = Some((base * factor).clamp(0.45, 2.6));
+            runtime.camera_zoom_target = Some((base * factor).clamp(0.45, MAX_ZOOM_OUT));
         }
         if keys.just_pressed(KeyCode::Home) || keys.just_pressed(KeyCode::KeyR) {
             runtime.camera_snap_target = Some(Vec2::ZERO);
@@ -519,7 +541,7 @@ fn pick_universe_node_on_click(
             let msg = if u.discovered_by_player {
                 let mut badge_note = String::new();
                 if u.has_full_allegiance(PLAYER_DEITY_ID) {
-                    badge_note.push_str(" · ★ TAM AİDİYET (Altın Taç & Çift Mühür)");
+                    badge_note.push_str(" · Tam aidiyet (Altın Taç & Çift Mühür)");
                 } else if u.is_dominated_by(PLAYER_DEITY_ID) {
                     badge_note.push_str(" · ◆ Baskın İlah Sensin");
                 }
@@ -572,13 +594,13 @@ fn pick_universe_node_on_click(
                 .unwrap_or(GatewayState::Closed);
             match gw_state {
                 GatewayState::Open => format!(
-                    "⇄ KOZMİK GEÇİT SEÇİLDİ ({name_a} ↔ {name_b}): Çizgi üzerindeki akan küreler iki evren arasındaki İnanç Yayılımı ve Ruh/Enerji akışını gösterir. Sağ panelde ayrıntıları incele."
+                    "⇄ Kozmik geçit seçildi ({name_a} ↔ {name_b}): Çizgi üzerindeki akan küreler iki evren arasındaki İnanç Yayılımı ve Ruh/Enerji akışını gösterir. Sağ panelde ayrıntıları incele."
                 ),
                 GatewayState::Closed => format!(
-                    "⇄ KAPALI GEÇİT SEÇİLDİ ({name_a} ↔ {name_b}): Bağlantı şu an kapalı; inanç veya ruh geçişi olmuyor. 'Geçit Aç' ile aktifleşebilir."
+                    "⇄ Kapalı geçit seçildi ({name_a} ↔ {name_b}): Bağlantı şu an kapalı; inanç veya ruh geçişi olmuyor. 'Geçit Aç' ile aktifleşebilir."
                 ),
                 GatewayState::Locked { .. } => format!(
-                    "⇄ MÜHÜRLÜ GEÇİT SEÇİLDİ ({name_a} ↔ {name_b}): Elmas mühür bu geçidin kilitlendiğini gösterir."
+                    "⇄ Mühürlü geçit seçildi ({name_a} ↔ {name_b}): Elmas mühür bu geçidin kilitlendiğini gösterir."
                 ),
             }
         };
@@ -586,39 +608,45 @@ fn pick_universe_node_on_click(
     }
 }
 
+/// Map colours per stone theme: (ring line, primary, accent, gain, danger).
+/// Muted mineral tones so the deity colours of the territories stay the loudest
+/// thing on the map.
 fn theme_map_palette(theme_idx: usize) -> (Color, Color, Color, Color, Color) {
+    let gain = Color::srgb_u8(0x8F, 0xAE, 0x74);
+    let danger = Color::srgb_u8(0xD9, 0x65, 0x4F);
+    let ochre = Color::srgb_u8(0xD4, 0x9A, 0x45);
     match theme_idx % 4 {
-        // Tema 1: Safir Mor & İlahi Kehribar
+        // Bazalt
         0 => (
-            Color::srgb_u8(0x28, 0x1D, 0x42),
-            Color::srgb_u8(0xC4, 0x6B, 0xFF),
-            Color::srgb_u8(0xFF, 0xB8, 0x4D),
-            Color::srgb_u8(0x2E, 0xE5, 0xB5),
-            Color::srgb_u8(0xFF, 0x4F, 0x79),
+            Color::srgb_u8(0x3A, 0x33, 0x2A),
+            Color::srgb_u8(0xC4, 0xB4, 0x98),
+            ochre,
+            gain,
+            danger,
         ),
-        // Tema 2: Zümrüt Yeşim & Yıldız Tozu
+        // Obsidyen
         1 => (
-            Color::srgb_u8(0x14, 0x32, 0x38),
-            Color::srgb_u8(0x63, 0xD2, 0xFF),
-            Color::srgb_u8(0x2E, 0xE5, 0xB5),
-            Color::srgb_u8(0x8C, 0xFF, 0xDB),
-            Color::srgb_u8(0xFF, 0x6B, 0x5B),
+            Color::srgb_u8(0x2C, 0x33, 0x3B),
+            Color::srgb_u8(0xA9, 0xB4, 0xBE),
+            ochre,
+            gain,
+            danger,
         ),
-        // Tema 3: Kızıl Kehribar & Süpernova
+        // Kil
         2 => (
-            Color::srgb_u8(0x38, 0x16, 0x27),
-            Color::srgb_u8(0xFF, 0x5D, 0x8F),
-            Color::srgb_u8(0xFF, 0xC8, 0x57),
-            Color::srgb_u8(0xFF, 0x9E, 0x6D),
-            Color::srgb_u8(0xFF, 0x33, 0x55),
+            Color::srgb_u8(0x44, 0x2C, 0x22),
+            Color::srgb_u8(0xD2, 0xA6, 0x86),
+            ochre,
+            gain,
+            danger,
         ),
-        // Tema 4: Ebedi Mermer & Altın Usturlap
+        // Kireçtaşı
         _ => (
-            Color::srgb_u8(0x24, 0x2C, 0x42),
-            Color::srgb_u8(0x8C, 0xE0, 0xFF),
-            Color::srgb_u8(0xF4, 0xD0, 0x6F),
-            Color::srgb_u8(0x5E, 0xE2, 0xC6),
-            Color::srgb_u8(0xE8, 0x48, 0x55),
+            Color::srgb_u8(0x3B, 0x39, 0x34),
+            Color::srgb_u8(0xD6, 0xD0, 0xC2),
+            ochre,
+            gain,
+            danger,
         ),
     }
 }
@@ -630,8 +658,8 @@ fn draw_cosmic_map_gizmos(mut gizmos: Gizmos, runtime: Res<GameRuntimeState>) {
     // 4-Theme Atmosphere Palette (Arayüz.md Section 2)
     let (col_panel_line, col_purple, col_gold, col_turquoise, col_crimson) =
         theme_map_palette(runtime.ui_theme_index);
-    let col_text_primary = Color::srgb_u8(0xF8, 0xF3, 0xE6);
-    let col_text_secondary = Color::srgb_u8(0xB9, 0xAD, 0xD2);
+    let col_text_primary = Color::srgb_u8(0xEC, 0xE3, 0xD2);
+    let col_text_secondary = Color::srgb_u8(0xB9, 0xAD, 0x97);
 
     // 1. Concentric cosmic ring guides and a deterministic, softly twinkling starfield.
     for &radius in &[130.0f32, 265.0, 405.0, 545.0] {
@@ -685,6 +713,24 @@ fn draw_cosmic_map_gizmos(mut gizmos: Gizmos, runtime: Res<GameRuntimeState>) {
                 glint_color,
             );
         }
+    }
+
+    // Distant, dim stars all the way out to the far sky, so zooming out shows
+    // more sky instead of an empty edge.
+    for i in 0..420u32 {
+        let mut hash = i.wrapping_mul(0x2C1B_3C6D).wrapping_add(0x297A_2D39);
+        hash ^= hash >> 15;
+        hash = hash.wrapping_mul(0x846C_A68B);
+        hash ^= hash >> 16;
+        let angle = (hash as f32 / u32::MAX as f32) * TAU;
+        let radius = 700.0 + (hash.rotate_left(11) % 2600) as f32;
+        let pos = Vec2::new(angle.cos() * radius, angle.sin() * radius);
+        let size = 0.5 + ((hash >> 9) % 80) as f32 / 100.0;
+        gizmos.circle_2d(
+            Isometry2d::from_translation(pos),
+            size,
+            col_text_secondary.with_alpha(0.12 + size * 0.12),
+        );
     }
 
     // 2. Draw Gateways (Evrenler arası bağlantılar ve akan enerji küreleri)
@@ -1308,11 +1354,11 @@ fn update_and_draw_map_vfx(
     // Freeze active map VFX progression when the game is paused!
     let is_paused = runtime.speed.anim_multiplier() == 0.0;
     let dt = if is_paused { 0.0 } else { time.delta_secs() };
-    let col_purple = Color::srgb_u8(0xC4, 0x6B, 0xFF);
-    let col_gold = Color::srgb_u8(0xFF, 0xB8, 0x4D);
-    let col_turquoise = Color::srgb_u8(0x2E, 0xE5, 0xB5);
-    let col_crimson = Color::srgb_u8(0xFF, 0x4F, 0x79);
-    let col_white = Color::srgb_u8(0xF8, 0xF3, 0xE6);
+    let col_purple = Color::srgb_u8(0xC4, 0xB4, 0x98);
+    let col_gold = Color::srgb_u8(0xD4, 0x9A, 0x45);
+    let col_turquoise = Color::srgb_u8(0xE6, 0xB8, 0x6A);
+    let col_crimson = Color::srgb_u8(0xD9, 0x65, 0x4F);
+    let col_white = Color::srgb_u8(0xEC, 0xE3, 0xD2);
 
     runtime.active_vfx.retain_mut(|vfx| {
         // Selection pulse can still complete when clicking while paused, all other cosmos VFX pause
@@ -1531,17 +1577,8 @@ fn draw_diamond(gizmos: &mut Gizmos, center: Vec2, radius: f32, color: Color) {
 }
 
 fn deity_color(deity_id: u32) -> Color {
-    match deity_id {
-        PLAYER_DEITY_ID => Color::srgb_u8(0xC4, 0x6B, 0xFF), // Royal Amethyst
-        1 => Color::srgb_u8(0xFF, 0x4F, 0x79),               // Vaelkor - Solar Crimson
-        2 => Color::srgb_u8(0xE8, 0x4A, 0xF0),               // Morgeth - Astral Magenta
-        3 => Color::srgb_u8(0x2E, 0xE5, 0xB5),               // Sylvara - Emerald Jade
-        4 => Color::srgb_u8(0xFF, 0xB8, 0x4D),               // Aurelion - Celestial Amber
-        5 => Color::srgb_u8(0xFF, 0x8A, 0x33),               // Solinvictus - Solar Flame
-        6 => Color::srgb_u8(0xFF, 0x73, 0x99),               // Nyxarion - Nebula Rose
-        7 => Color::srgb_u8(0x38, 0xD2, 0xFF),               // Mechanon - Cyber Cyan
-        _ => Color::srgb_u8(0xAE, 0x8C, 0xFF),               // Vespera - Starlight Violet
-    }
+    let c = crate::art::deity_rgba(deity_id);
+    Color::srgb(c.r, c.g, c.b)
 }
 
 // ==================== Faz 6: deity territory borders ====================
@@ -1626,7 +1663,7 @@ fn sync_territories(
     // The player's border breathes slowly; rival borders stay still.
     for (layer, mut sprite) in &mut q_layers {
         let alpha = if layer.0 == 1 {
-            0.82 + 0.18 * (t * 1.4).sin()
+            0.88 + 0.12 * (t * 1.4).sin()
         } else {
             1.0
         };
@@ -1668,7 +1705,7 @@ fn sync_territories(
         .sim
         .deities
         .iter()
-        .map(|d| (d.id, crate::art::canvas::Rgba::from_hex(&d.color_hex)))
+        .map(|d| (d.id, crate::art::deity_rgba(d.id)))
         .collect();
     let (rivals, mine) = crate::art::territory::paint_territories(&claims, PLAYER_DEITY_ID, |o| {
         colors

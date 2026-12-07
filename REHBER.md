@@ -159,7 +159,7 @@ Her tanrının arketipine özgü tek bir **İmza Mucizesi** vardır. Mucize bede
 
 ## 10. Görüntü, Çözünürlük ve Okuma (`Faz 5`)
 
-Arayüz "Usturlap" tasarım diliyle çizilir: mürekkep laciverti yüzen paneller, pirinç ince çizgiler, kazınmış bölüm başlıkları. Tüm ölçüler 1080p tasarım tuvalinde tanımlıdır ve oyun bunu pencerenin gerçek boyutuna göre büyütür; harita kamerası da aynı kuralı izler.
+Arayüz "Taş Oyma" tasarım diliyle çizilir: düz bazalt paneller, kemik rengi yazı, her bölüm başlığının altında çift oyma çizgi. Tek vurgu rengi aşı boyası okrudur ve yalnız seçimi ve oyuncuyu gösterir (ayrıntı: `DESIGN.md`). Tüm ölçüler 1080p tasarım tuvalinde tanımlıdır ve oyun bunu pencerenin gerçek boyutuna göre büyütür; harita kamerası da aynı kuralı izler.
 
 | Ekran | Arayüz ölçeği |
 | :--- | :---: |
@@ -180,3 +180,7 @@ Arayüz "Usturlap" tasarım diliyle çizilir: mürekkep laciverti yüzen panelle
 * **Senin toprağın** altın tonlu ana çizgi ve ince bir iç çizgiyle çift sınır taşır ve yavaşça nabız atar. Başkentin dışında hâkim olduğun her evrenin üstünde küçük mührün durur; Tam Aidiyet evrenlerinde mühür biraz daha büyük ve parlaktır.
 * Keşfetmediğin evrenlerdeki rakip toprakları görünmez. Sınırlar, sahiplik değiştiği anda yeniden çizilir.
 
+
+## 12. Tanrı Renkleri ve Gökyüzü (`Faz 7`)
+
+Her tanrının mineral boyasından alınmış kendi rengi vardır; toprakları, sınırları ve mühürleri bu renkle çizilir. Sen aşı boyası altınısın, Vaelkor zincifre, Morgeth kemik külü, Sylvara malahit, Aurelion lapis, Solinvictus firuze, Nyxarion ametist, Mechanon bakır pası, Vespera kök boya pembesi. Haritayı en uzağa çektiğinde de gökyüzü kesintisiz sürer; kenarda boşluk görünmez.

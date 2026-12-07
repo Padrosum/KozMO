@@ -108,7 +108,7 @@ impl OwnershipFilter {
     pub fn label_tr(self) -> &'static str {
         match self {
             Self::All => "Tümü",
-            Self::FullAllegiance => "★ Tam",
+            Self::FullAllegiance => "Tam",
             Self::PlayerDominated => "◆ Bizim",
             Self::RivalDominated => "⚔ Rakip",
             Self::DangerAlert => "▲ Tehlike",
@@ -586,7 +586,7 @@ impl GameRuntimeState {
             self.spawn_universe_vfx(sel, MapVfxKind::SelectionPulse, 1.15);
             self.spawn_universe_toast(
                 sel,
-                "★ İlahi Odak (+%25 Akış)",
+                "İlahi Odak (+%25 Akış)",
                 Color::srgb_u8(0x9B, 0x7B, 0xFF),
             );
         }
@@ -684,7 +684,7 @@ impl GameRuntimeState {
                     self.spawn_universe_vfx(dom_sel, MapVfxKind::ProphecyRings, 1.3);
                     self.spawn_universe_toast(
                         dom_sel,
-                        "★ İlahi Güç Açıldı (Adım 4 Tamamlandı)",
+                        "İlahi Güç Açıldı (Adım 4 Tamamlandı)",
                         Color::srgb_u8(0xE5, 0xC7, 0x7A),
                     );
                 }
@@ -721,7 +721,7 @@ impl GameRuntimeState {
                     self.spawn_universe_vfx(dom_sel, MapVfxKind::HexagonOrder, 1.3);
                     self.spawn_universe_toast(
                         dom_sel,
-                        "★ Eğitim Tamamlandı!",
+                        "Eğitim Tamamlandı!",
                         Color::srgb_u8(0xE5, 0xC7, 0x7A),
                     );
                 }
@@ -748,10 +748,10 @@ impl GameRuntimeState {
 
     pub fn theme_name_tr(&self) -> &'static str {
         match self.ui_theme_index % 4 {
-            0 => "Safir Mor & İlahi Kehribar",
-            1 => "Zümrüt Yeşim & Yıldız Tozu",
-            2 => "Kızıl Kehribar & Süpernova",
-            _ => "Ebedi Mermer & Altın Usturlap",
+            0 => "Bazalt",
+            1 => "Obsidyen",
+            2 => "Kil",
+            _ => "Kireçtaşı",
         }
     }
 
@@ -812,7 +812,7 @@ impl GameRuntimeState {
                 self.spawn_universe_vfx(d.universe_id, MapVfxKind::ProphecyRings, 1.35);
                 self.spawn_universe_toast(
                     d.universe_id,
-                    "★ Kozmik İkilem Doğdu!",
+                    "Kozmik İkilem Doğdu!",
                     Color::srgb_u8(0xFF, 0xB8, 0x4D),
                 );
                 return;
@@ -850,7 +850,8 @@ impl Plugin for SimulationBridgePlugin {
 /// Development aid for screenshots and quick checks:
 /// `KOZMO_SKIP_MENU=1` starts on the map, `KOZMO_TAB=universe|powers|deities|victory|guide`
 /// opens an inspector tab, `KOZMO_TICKS=N` fast-forwards N turns before the first frame and
-/// `KOZMO_OVERLAY=N` / `KOZMO_THEME=N` cycle the map layer and theme N times.
+/// `KOZMO_OVERLAY=N` / `KOZMO_THEME=N` cycle the map layer and theme N times and
+/// `KOZMO_ZOOM=F` glides the camera to that zoom level.
 /// Display overrides (`KOZMO_WINDOW`, `KOZMO_UI_SCALE`) live in `display.rs`.
 fn apply_dev_launch_options(mut runtime: ResMut<GameRuntimeState>) {
     let var = |key: &str| std::env::var(key).ok().filter(|v| !v.is_empty());
@@ -957,7 +958,7 @@ fn handle_simulation_hotkeys(
             "Ana Menü açıldı. İlah adını düzenleyebilir veya ayarları değiştirebilirsin."
                 .to_string()
         } else {
-            format!("Oyuna dönüldü — İlah: {}", runtime.sim.player_deity().name)
+            format!("Oyuna dönüldü: İlah: {}", runtime.sim.player_deity().name)
         };
         return;
     }

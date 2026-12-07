@@ -18,8 +18,34 @@ use std::collections::BTreeMap;
 pub const SIGIL_SIZE: usize = 256;
 pub const ICON_SIZE: usize = 128;
 pub const NEBULA_SIZE: usize = 1024;
-/// World-space size the nebula sprite is stretched to (matches the old PNG).
-pub const NEBULA_WORLD_SIZE: f32 = 2400.0;
+/// World-space size the nebula sprite is stretched to.
+pub const NEBULA_WORLD_SIZE: f32 = 3200.0;
+pub const FAR_SKY_SIZE: usize = 384;
+/// The far sky is large enough that the fully zoomed-out view never reaches it edge.
+pub const FAR_SKY_WORLD_SIZE: f32 = 14000.0;
+
+/// Night-sky pigments for the backdrop: indigo, ochre dust, sea-green haze.
+pub const SKY_PALETTE: [&str; 3] = ["#2B3F73", "#7A4A22", "#24585A"];
+
+/// Deity colours, indexed by deity id (0 = the player, 1..=8 the rivals in setup
+/// order). Mineral pigments of equal weight spread around the hue circle, so
+/// neighbouring realms stay distinguishable (see DESIGN.md).
+pub const DEITY_PALETTE: [&str; 9] = [
+    "#D9A441", // player: ochre gold
+    "#C8503E", // Vaelkor: cinnabar
+    "#A39A88", // Morgeth: bone ash
+    "#5FA062", // Sylvara: malachite
+    "#5578C8", // Aurelion: lapis lazuli
+    "#3FA9A0", // Solinvictus: turquoise
+    "#8466C6", // Nyxarion: amethyst
+    "#7F98A8", // Mechanon: verdigris
+    "#C86A8E", // Vespera: madder rose
+];
+
+/// Canonical colour of a deity (older saves may still store their old hex).
+pub fn deity_rgba(deity_id: u32) -> Rgba {
+    Rgba::from_hex(DEITY_PALETTE[(deity_id as usize).min(DEITY_PALETTE.len() - 1)])
+}
 
 /// Handles to every generated image, keyed by what they depict.
 #[derive(Resource, Default)]
@@ -27,6 +53,7 @@ pub struct ArtLibrary {
     pub sigils: BTreeMap<DeityArchetype, Handle<Image>>,
     pub signature_icons: BTreeMap<SignatureMiracle, Handle<Image>>,
     pub nebula: Handle<Image>,
+    pub far_sky: Handle<Image>,
 }
 
 impl ArtLibrary {
@@ -71,7 +98,7 @@ fn generate_procedural_art(
     mut library: ResMut<ArtLibrary>,
 ) {
     for deity in &runtime.sim.deities {
-        let color = Rgba::from_hex(&deity.color_hex);
+        let color = deity_rgba(deity.id);
         let lore = deity_lore(deity.archetype);
         let sigil = sigils::draw_sigil(&lore.sigil, color, SIGIL_SIZE);
         let icon = sigils::draw_signature_icon(lore.signature, color, ICON_SIZE);
@@ -82,16 +109,12 @@ fn generate_procedural_art(
             .signature_icons
             .insert(lore.signature, images.add(canvas_to_image(&icon)));
     }
-    let nebula = nebula::draw_nebula(
-        NEBULA_SIZE,
-        runtime.sim.config.seed as u32,
-        [
-            Rgba::from_hex("#5B21B6"),
-            Rgba::from_hex("#0F766E"),
-            Rgba::from_hex("#9A3412"),
-        ],
-    );
+    let sky = SKY_PALETTE.map(Rgba::from_hex);
+    let seed = runtime.sim.config.seed as u32;
+    let nebula = nebula::draw_nebula(NEBULA_SIZE, seed, sky);
     library.nebula = images.add(canvas_to_image(&nebula));
+    let far = nebula::draw_far_sky(FAR_SKY_SIZE, seed.wrapping_add(77), sky);
+    library.far_sky = images.add(canvas_to_image(&far));
 }
 
 #[cfg(test)]
@@ -194,7 +217,7 @@ mod preview {
             }
         };
         for (row, deity) in state.deities.iter().enumerate() {
-            let color = Rgba::from_hex(&deity.color_hex);
+            let color = deity_rgba(deity.id);
             let lore = deity_lore(deity.archetype);
             paste(
                 &sigils::draw_sigil(&lore.sigil, color, SIGIL_SIZE),
@@ -210,15 +233,7 @@ mod preview {
             png(cell * 2, cell * rows, &sheet_bytes),
         )
         .expect("write sheet");
-        let neb = nebula::draw_nebula(
-            NEBULA_SIZE,
-            42_026,
-            [
-                Rgba::from_hex("#5B21B6"),
-                Rgba::from_hex("#0F766E"),
-                Rgba::from_hex("#9A3412"),
-            ],
-        );
+        let neb = nebula::draw_nebula(NEBULA_SIZE, 42_026, SKY_PALETTE.map(Rgba::from_hex));
         // Composite over the default clear colour so the preview shows the in-game look.
         let mut flat = neb.to_rgba8();
         for px in flat.chunks_mut(4) {

@@ -58,7 +58,7 @@ pub(super) fn spawn_pantheon_card(parent: &mut ChildSpawnerCommands) {
                     align_items: AlignItems::Center,
                     padding: UiRect::all(px(10)),
                     border: UiRect::all(px(1)),
-                    border_radius: BorderRadius::all(px(10)),
+                    border_radius: BorderRadius::all(px(2)),
                     ..default()
                 },
                 super::card(COL_ACCENT_PURPLE),
@@ -105,7 +105,7 @@ pub(super) fn spawn_deity_chip(
                 height: px(34),
                 padding: UiRect::axes(px(5), px(2)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(17)),
+                border_radius: BorderRadius::all(px(2)),
                 column_gap: px(6),
                 align_items: AlignItems::Center,
                 ..default()
@@ -279,14 +279,14 @@ pub(super) fn refresh_pantheon_card(
     let wait = deity.signature_cooldown_remaining(runtime.sim.tick);
     let cost = miracle.cost();
     let state = if deity.is_sealed {
-        "Mühürlü — kullanılamaz".to_string()
+        "Mühürlü: kullanılamaz".to_string()
     } else if wait > 0 {
         format!("◷ {wait} tur sonra hazır")
     } else {
         "✓ Hazır".to_string()
     };
     let signature = format!(
-        "✧ {}\n{}\nBedel: {} Ruh · {} Nüfuz · {} Öz  |  Bekleme: {} tur  |  {state}",
+        "{}\n{}\nBedel: {} Ruh · {} Nüfuz · {} Öz  |  Bekleme: {} tur  |  {state}",
         miracle.name_tr(),
         miracle.effect_tr(),
         cost.souls,
@@ -322,7 +322,7 @@ pub(super) fn spawn_signature_button(
                 height: px(44),
                 padding: UiRect::axes(px(10), px(4)),
                 border: UiRect::all(px(1)),
-                border_radius: BorderRadius::all(px(11)),
+                border_radius: BorderRadius::all(px(2)),
                 column_gap: px(10),
                 align_items: AlignItems::Center,
                 justify_content: JustifyContent::Center,
@@ -343,7 +343,7 @@ pub(super) fn spawn_signature_button(
             btn.spawn((
                 HeadingText,
                 label(
-                    format!("✧ İmza Mucizesi · {miracle_name}"),
+                    format!("İmza Mucizesi · {miracle_name}"),
                     TS_LABEL,
                     COL_ACCENT_GOLD,
                 ),

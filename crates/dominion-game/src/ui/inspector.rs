@@ -128,15 +128,15 @@ pub(super) fn refresh_right_inspector_text(
 
     let next_banner_str = if let Some(d) = &runtime.sim.active_dilemma {
         if runtime.tutorial_collapsed {
-            format!("★ AKTİF İKİLEM: {}", d.title)
+            format!("Aktif ikilem: {}", d.title)
         } else {
-            format!("★ AKTİF İKİLEM: {}\n{}", d.title, d.description)
+            format!("Aktif ikilem: {}\n{}", d.title, d.description)
         }
     } else if runtime.tutorial_collapsed {
-        format!("EĞİTİCİ: {}", tut.title_tr())
+        format!("Eğitici: {}", tut.title_tr())
     } else {
         format!(
-            "EĞİTİCİ — {}{}\n{}",
+            "Eğitici: {}{}\n{}",
             tut.title_tr(),
             reward_str,
             tut.instruction_tr()
@@ -152,7 +152,7 @@ pub(super) fn refresh_right_inspector_text(
     if u.discovered_by_player && u.is_dominated_by(PLAYER_DEITY_ID) {
         set_text_if_changed(
             sov_text,
-            "♛ HÂKİMİYET EMİRLERİ (✓ Söz Sahibisin — Tüm Güçler Açık)".to_string(),
+            "♛ Hâkimiyet emirleri (✓ Söz sahibisin, tüm güçler açık)".to_string(),
         );
         if color_differs(sov_color.0, COL_ACCENT_GOLD) {
             sov_color.0 = COL_ACCENT_GOLD;
@@ -160,7 +160,7 @@ pub(super) fn refresh_right_inspector_text(
     } else {
         set_text_if_changed(
             sov_text,
-            "⊗ HÂKİMİYET EMİRLERİ (KİLİTLİ — Önce Baskın İlah Olmalısın!)".to_string(),
+            "⊗ Hâkimiyet emirleri (Kilitli: önce Baskın İlah Olmalısın!)".to_string(),
         );
         if color_differs(sov_color.0, COL_ACCENT_CRIMSON) {
             sov_color.0 = COL_ACCENT_CRIMSON;
@@ -189,7 +189,7 @@ pub(super) fn refresh_right_inspector_text(
                         COL_ACCENT_CRIMSON,
                     ),
                     (
-                        format!("Aidiyetimiz: %{:.0} (Hedef: %65 ★ Tam Aidiyet)", my_inf),
+                        format!("Aidiyetimiz: %{:.0} (Hedef: %65 Tam Aidiyet)", my_inf),
                         (my_inf / 100.0).clamp(0.0, 1.0),
                         if u.has_full_allegiance(PLAYER_DEITY_ID) {
                             COL_ACCENT_GOLD
@@ -221,7 +221,7 @@ pub(super) fn refresh_right_inspector_text(
             [
                 (
                     format!(
-                        "1. Hâkimiyet Zaferi: %{:.0} (35 Baskın · 18 ★ Tam · 5 Mühür)",
+                        "1. Hâkimiyet Zaferi: %{:.0} (35 Baskın · 18 Tam · 5 Mühür)",
                         dom_ratio * 100.0
                     ),
                     dom_ratio,
@@ -229,7 +229,7 @@ pub(super) fn refresh_right_inspector_text(
                 ),
                 (
                     format!(
-                        "2. Aşkınlık Zaferi: %{:.0} (%100 Ritüel · 10 Güç · 10 ★ Tam)",
+                        "2. Aşkınlık Zaferi: %{:.0} (%100 Ritüel · 10 Güç · 10 Tam)",
                         trans_ratio * 100.0
                     ),
                     trans_ratio,
@@ -288,15 +288,15 @@ pub(super) fn refresh_right_inspector_text(
 
                 let (state_title, anim_explanation) = match gw_state {
                     GatewayState::Open => (
-                        "AÇIK KOZMİK GEÇİT (Aktif Akış)",
+                        "Açık kozmik geçit (Aktif Akış)",
                         "• Çizgi Üzerinde Akan Altın ve Turkuaz Küreler Nedir?\n  İki evren arasındaki açık boyutsal geçitten akan İnanç Yayılımı, Ruh Göçü ve Kozmik Enerji akışını temsil eder.\n• Oyun Duraklatıldığında: Zaman durduğu için kürelerin akışı da tamamen durur.",
                     ),
                     GatewayState::Closed => (
-                        "KAPALI KOZMİK GEÇİT (Akış Yok)",
+                        "Kapalı kozmik geçit (Akış Yok)",
                         "• Kesik Çizgi Nedir?\n  İki evren arasında doğal bir bağ olduğunu ancak geçidin kapalı olduğunu gösterir.\n• 'Geçit Aç' butonuna tıklayarak bağlantıyı aktif hale getirebilir ve hedef evreni keşfedebilirsin.",
                     ),
                     GatewayState::Locked { owner_deity } => (
-                        "MÜHÜRLÜ GEÇİT (Elmas Mühür)",
+                        "Mühürlü geçit (Elmas Mühür)",
                         if owner_deity == PLAYER_DEITY_ID {
                             "• Ortadaki Altın Elmas Mühür Nedir?\n  Bu geçidin senin tarafından mühürlendiğini ve rakip sızıntılarına kapatıldığını gösterir."
                         } else {
@@ -336,7 +336,7 @@ pub(super) fn refresh_right_inspector_text(
                 }
 
                 format!(
-                    "=== ⇄ EVRENLER ARASI GEÇİT VE ANİMASYON ===\n\
+                    "=== ⇄ evrenler arası geçit ve animasyon ===\n\
                     Bağlantı: {} ↔ {}\n\
                     Durum: {}\n\n\
                     --- Görsel ve Animasyon Açıklaması ---\n{}\n\n\
@@ -346,7 +346,7 @@ pub(super) fn refresh_right_inspector_text(
                 )
             } else if !u.discovered_by_player {
                 format!(
-                    "=== ? KEŞFEDİLMEMİŞ KOZMİK BÖLGE #{} ===\n\n\
+                    "=== ? keşfedilmemiş kozmik bölge #{} ===\n\n\
                     Katman: {}. Kozmik Halka\n\
                     Durum: Henüz keşfedilmedi.\n\n\
                     Bu gizemli evreni açmak için söz sahibi olduğun komşu bir evreni seçip \
@@ -360,10 +360,10 @@ pub(super) fn refresh_right_inspector_text(
                 let my_inf = u.influence_of(PLAYER_DEITY_ID);
                 let is_sovereign = u.is_dominated_by(PLAYER_DEITY_ID);
                 let allegiance_status = if u.has_full_allegiance(PLAYER_DEITY_ID) {
-                    format!("★ TAM AİDİYET (Mutlak Söz Sahibisin: %{my_inf:.0} · +%30 Getiri)")
+                    format!("Tam aidiyet (Mutlak Söz Sahibisin: %{my_inf:.0} · +%30 Getiri)")
                 } else if is_sovereign {
                     format!(
-                        "◆ BASKIN İLAH SENSİN (Söz Sahibisin: %{my_inf:.0} — %65'te ★ Tam Aidiyet)"
+                        "◆ Baskın ilah sensin (Söz Sahibisin: %{my_inf:.0}: %65'te Tam Aidiyet)"
                     )
                 } else if let Some((d_id, val)) = u.dominant_deity() {
                     let d_name = &runtime.sim.deities[d_id as usize].name;
@@ -413,7 +413,7 @@ pub(super) fn refresh_right_inspector_text(
                     for civ in &u.civilizations {
                         let tags = match (civ.divine_shield_active, civ.in_rebellion) {
                             (true, true) => " [KALKAN | İSYAN]",
-                            (true, false) => " [BİLİMSEL KALKAN]",
+                            (true, false) => " [Bilimsel kalkan]",
                             (false, true) => " [İSYAN]",
                             (false, false) => "",
                         };
@@ -461,11 +461,11 @@ pub(super) fn refresh_right_inspector_text(
         InspectorTab::Powers => {
             let player = runtime.sim.player_deity();
             let mut out = format!(
-                "=== 5 TANRISAL GÜÇ AĞACI ({}/15 Açık · Aşkınlık İçin: 10 Gerekli) ===\n",
+                "=== 5 tanrısal güç ağacı ({}/15 Açık · Aşkınlık İçin: 10 Gerekli) ===\n",
                 player.unlocked_powers.len()
             );
             out.push_str(
-                "Her güç açıldığında anında KOZMİK PATLAMA etkisi yaratır ve kalıcı pasif/aktif bonus verir!\n\n",
+                "Her güç açıldığında anında kozmik patlama etkisi yaratır ve kalıcı pasif/aktif bonus verir!\n\n",
             );
 
             for tree in PowerTree::ALL {
@@ -474,7 +474,7 @@ pub(super) fn refresh_right_inspector_text(
                     let is_unlocked = player.has_power(p_def.id);
                     let is_next = !is_unlocked && player.can_unlock_power(p_def.id);
                     let status = if is_unlocked {
-                        "★ AÇIK"
+                        "Açık"
                     } else if is_next {
                         "▶ AÇILABİLİR"
                     } else {
@@ -522,9 +522,9 @@ pub(super) fn refresh_right_inspector_text(
                 1
             };
             let seal_ready = if rival.is_sealed {
-                "✓ ZATEN MÜHÜRLENDİ".to_string()
+                "✓ Zaten mühürlendi".to_string()
             } else if dom_u <= max_seal_dom {
-                format!("★ MÜHÜRLENEBİLİR! (Evren sayısı {dom_u} <= {max_seal_dom})")
+                format!("Mühürlenebilir! (Evren sayısı {dom_u} <= {max_seal_dom})")
             } else {
                 format!("Kilitli (Önce evren sayısını {max_seal_dom} veya altına düşür)")
             };
@@ -545,7 +545,7 @@ pub(super) fn refresh_right_inspector_text(
             }
 
             format!(
-                "=== TANRILAR MECLİSİ & DİPLOMASİ (Sen: ♛ {} [{} Evren, {} ★]) ===\n\
+                "=== tanrılar meclisi & diplomasi (Sen: ♛ {} [{} Evren, {} ★]) ===\n\
                 Seçili Rakip: #{} {} ({})\n\
                 Arketip Hedefi: {}\n\
                 Rakip Evrenleri: {} (★ Tam: {})  |  Ruh: {}  |  Tutum: {} (İlişki: {:+})\n\
@@ -604,7 +604,7 @@ pub(super) fn refresh_right_inspector_text(
             let inc = player.last_tick_income;
 
             let mut out = format!(
-                "=== ZORLU ZAFER YOLLARI ({}) ===\n\
+                "=== zorlu zafer yolları ({}) ===\n\
                 1. HÂKİMİYET ZAFERİ {} %{:.0}:\n\
                    • Baskın Evren: {}/{}  |  ★ Tam Aidiyet: {}/{}\n\
                    • Mühürlenen Rakip Tanrı: {}/{}\n\
@@ -753,7 +753,7 @@ pub(super) fn refresh_right_inspector_text(
             }
 
             format!(
-                "=== UYGULAMALI EĞİTİCİ GÖREVLER ===\n\
+                "=== uygulamalı eğitici görevler ===\n\
                 {}\
                 İPUCU: Alttaki '▶ Aktif Görevi Uygula' butonuyla mevcut eğitim adımını anında gerçekleştirebilirsin!\n\n\
                 === HARİTA SEMBOLLERİ VE ANİMASYON SÖZLÜĞÜ ===\n\
@@ -763,7 +763,7 @@ pub(super) fn refresh_right_inspector_text(
                 • Duraklatma: Oyun duraklatıldığında tüm harita animasyonları da durur.\n\n\
                 === KOZMO ANSİKLOPEDİSİ & WİKİ ({}/{}: {}) ===\n\
                 {}\n\
-                ★ {}",
+                {}",
                 checklist,
                 ch_idx + 1,
                 chapters.len(),
@@ -776,18 +776,48 @@ pub(super) fn refresh_right_inspector_text(
     set_text_if_changed(&mut q_body, polish_headings(&next_body));
 }
 
-/// Turns legacy `=== TITLE ===` lines into the Usturlap section style (`◆ TITLE`).
+/// Turns legacy `=== TITLE ===` lines into plain sentence-case section titles.
 pub(super) fn polish_headings(text: &str) -> String {
     text.lines()
         .map(|line| {
             let t = line.trim();
             match t.strip_prefix("===").and_then(|r| r.strip_suffix("===")) {
-                Some(inner) if !inner.trim().is_empty() => format!("◆ {}", inner.trim()),
+                Some(inner) if !inner.trim().is_empty() => sentence_case_tr(inner.trim()),
                 _ => line.to_string(),
             }
         })
         .collect::<Vec<_>>()
         .join("\n")
+}
+
+/// Turkish-aware sentence case: shouting capitals become normal text, the first
+/// letter stays capital. Mixed-case input only gets its first letter raised.
+pub(super) fn sentence_case_tr(text: &str) -> String {
+    let has_lower = text.chars().any(|c| c.is_lowercase());
+    let mut out = String::with_capacity(text.len());
+    let mut first = true;
+    for c in text.chars() {
+        let lowered: String = if has_lower {
+            c.to_string()
+        } else {
+            match c {
+                'I' => "ı".to_string(),
+                'İ' => "i".to_string(),
+                _ => c.to_lowercase().collect(),
+            }
+        };
+        if first && c.is_alphabetic() {
+            first = false;
+            match lowered.as_str() {
+                "i" => out.push('İ'),
+                "ı" => out.push('I'),
+                _ => out.extend(lowered.chars().flat_map(char::to_uppercase)),
+            }
+        } else {
+            out.push_str(&lowered);
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -797,8 +827,9 @@ mod tests {
     #[test]
     fn legacy_headings_become_section_titles() {
         assert_eq!(
-            polish_headings("=== HARİTA ===\nmetin\n====\n• === a"),
-            "◆ HARİTA\nmetin\n====\n• === a"
+            polish_headings("=== HARİTA KILAVUZU ===\nmetin\n====\n• === a"),
+            "Harita kılavuzu\nmetin\n====\n• === a"
         );
+        assert_eq!(polish_headings("=== ? keşif ==="), "? Keşif");
     }
 }

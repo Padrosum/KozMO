@@ -1,5 +1,7 @@
 # KozMO — Arayüz, Tema ve Görsellik Tasarım Önerisi (`Arayüz.md`)
 
+> **Not (7 Aralık 2026):** Görsel dil artık `DESIGN.md` ("Taş Oyma") dosyasında tanımlı; bu belgedeki renk ve tema bölümleri tarihsel kayıttır.
+
 > **Durum:** `ONAYLANDI — Oyuncu Tarafından Onaylandı ve Uygulandı`  
 > **Oyun Adı:** **KozMO** (*Kozmik Sandbox Strateji — 60 Evren · 9 İlah · 5 Güç Ağacı · 3 Zafer Yolu*)  
 > **Onay Süreci:** Bu doküman oyunun mimarisi (`dominion-sim`, `dominion-content`, `dominion-game`) ve oynanış döngüsü çerçevesinde hazırlanmış, oyuncu tarafından onaylanmış ve doğrudan oyuna uygulanmış resmi arayüz, tema ve görsellik tasarım spesifikasyonudur.

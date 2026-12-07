@@ -168,10 +168,12 @@ const GOLDEN_TICKS: u64 = 150;
 
 /// Fingerprints re-recorded for Faz 4.1 (signature miracles: an intentional rule change).
 /// See module docs before editing.
+/// Last regenerated for Faz 7: only save output changed (mineral deity colour hex
+/// strings and one message's punctuation); with those reverted the old values pass.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0xcd3f3f6dcb7c1dcf),
-    ("story-sandbox", 0x76fa4bb50c898bff),
-    ("grandmaster", 0xc1bc214b4e5ea0b5),
+    ("default", 0x3c0e421d44437c2f),
+    ("story-sandbox", 0x12606807c63acc93),
+    ("grandmaster", 0x7a2261216b953c0f),
 ];
 
 #[test]
