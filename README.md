@@ -15,6 +15,16 @@ KozMO, Rust ve Bevy ile yazılmış Türkçe bir tanrı strateji oyunu. Bir kahr
 
 ## İndir ve oyna
 
+**Linux, tek komut** (gerekli paketleri ve Rust'ı kurar, oyunu derler, menüye ekler):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Padrosum/KozMO/main/kur.sh | bash
+```
+
+Sonra oyunu uygulama menüsünden ya da terminalde `kozmo` yazarak aç. Ubuntu/Debian, Fedora, Arch ve openSUSE paket yöneticilerini tanır; paketler zaten kuruluysa sudo istemez. Oyun `~/.local` altına kurulur, kaynak ve derleme önbelleği `~/.cache/kozmo/src` klasöründe kalır (birkaç GB; silinebilir). Aynı komut oyunu günceller. Masaüstü kısayolu için `| bash -s -- --desktop-shortcut`, belirli bir sürüm için `KOZMO_REF=v0.3.0` ekle. Kaldırmak için `~/.cache/kozmo/src/install.sh --uninstall`.
+
+Derlemeden oynamak istersen hazır paketler:
+
 | Platform | Paket | Nasıl açılır |
 | :--- | :--- | :--- |
 | Linux x86_64 | [KozMO-linux-x86_64.tar.gz](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-linux-x86_64.tar.gz) | Arşivi aç, `dominion-game` dosyasını çalıştır. |
@@ -107,7 +117,7 @@ cd KozMO
 cargo run --release -p dominion-game
 ```
 
-Linux'ta sisteme kurmak ve uygulama menüsüne eklemek için `./install.sh` (`--user` ile sudo gerekmez, `--uninstall` ile kaldırılır). Kurulumdan sonra oyun menüde **Oyunlar → KozMO** altında ya da terminalde `kozmo` komutuyla açılır.
+Klonladığın depodan sisteme kurmak ve uygulama menüsüne eklemek için `./install.sh` (`--user` ile sudo gerekmez, `--uninstall` ile kaldırılır). Yukarıdaki tek komut da aynı betiği kullanır. Kurulumdan sonra oyun menüde **Oyunlar → KozMO** altında ya da terminalde `kozmo` komutuyla açılır.
 
 ### Geliştirici seçenekleri
 
