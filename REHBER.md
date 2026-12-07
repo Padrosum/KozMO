@@ -173,3 +173,10 @@ Arayüz "Usturlap" tasarım diliyle çizilir: mürekkep laciverti yüzen panelle
 * Bu ayarlar kayıt klasöründeki `settings.json` dosyasında saklanır.
 * Sağ paneldeki okuma alanı (evren ayrıntısı, Panteon efsanesi, Wiki) fare tekerleğiyle kayar; fare panellerin üzerindeyken tekerlek haritayı yakınlaştırmaz. Düğme açıklamaları imlecin yanında yarım saniyede açılır.
 
+## 11. Tanrı Toprakları ve Sınırlar (`Faz 6`)
+
+* Bir tanrının **baskın** olduğu (en az %15 ve en yüksek nüfuz) her evren, çevresinde bir toprak alanı talep eder. Aynı tanrının alanları tek bir toprakta birleşir ve tanrının renginde yarı saydam boyanır.
+* İki tanrının toprağı komşuysa sınır, iki taraftaki en yakın evrenlere eşit uzaklıktaki çizgiden geçer; böylece cepheler haritada açıkça görünür.
+* **Senin toprağın** altın tonlu ana çizgi ve ince bir iç çizgiyle çift sınır taşır ve yavaşça nabız atar. Başkentin dışında hâkim olduğun her evrenin üstünde küçük mührün durur; Tam Aidiyet evrenlerinde mühür biraz daha büyük ve parlaktır.
+* Keşfetmediğin evrenlerdeki rakip toprakları görünmez. Sınırlar, sahiplik değiştiği anda yeniden çizilir.
+

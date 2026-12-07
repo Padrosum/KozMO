@@ -878,6 +878,25 @@ fn apply_dev_launch_options(mut runtime: ResMut<GameRuntimeState>) {
     {
         runtime.cycle_ui_theme();
     }
+    // Debug builds only: hand the player the N nearest discovered universes, to
+    // preview the player's realm border without playing a long game.
+    #[cfg(debug_assertions)]
+    if let Some(grant) = var("KOZMO_GRANT").and_then(|v| v.parse::<usize>().ok()) {
+        let mut ids: Vec<(f32, usize)> = runtime
+            .sim
+            .universes
+            .iter()
+            .enumerate()
+            .filter(|(_, u)| u.discovered_by_player && !u.is_destroyed)
+            .map(|(i, u)| (u.position[0].hypot(u.position[1]), i))
+            .collect();
+        ids.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for &(_, i) in ids.iter().take(grant) {
+            runtime.sim.universes[i]
+                .deity_influence
+                .insert(dominion_sim::PLAYER_DEITY_ID, 70.0);
+        }
+    }
     if let Some(ticks) = var("KOZMO_TICKS").and_then(|v| v.parse::<u32>().ok()) {
         for _ in 0..ticks.min(2_000) {
             runtime.sim.step_tick();

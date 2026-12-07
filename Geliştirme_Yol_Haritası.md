@@ -190,5 +190,16 @@ Oyun kuralı ve kayıt biçimi değişmedi. Geliştirici seçenekleri: `KOZMO_WI
 
 ---
 
+## Faz 6 — Tanrı toprakları ve sınır belirteçleri (7 Aralık 2026)
+
+Alihan'ın isteği: bizim evrenler için özel bir harita belirteci ve genel olarak tanrılara ait evrenler için sınır belirteci.
+
+* `art::territory`: Her baskın evren 82 birimlik bir alan talep eder; aynı tanrının alanları birleşir, farklı tanrılar arasında sınır en yakın evrenlere eşit uzaklık çizgisinden geçer. Sınıra doğru koyulaşan dolgu ve kenar çizgisi 1400 px dokuya çizilir; yalnız sahiplik değişince yeniden çizilir.
+* Oyuncu toprağı ayrı katmanda: altın tonlu çift sınır, yavaş nabız. Başkent dışındaki her oyuncu evreninde küçük mühür rozeti (Tam Aidiyet'te büyük).
+* Keşfedilmemiş rakip toprakları gizli kalır. Oyun kuralı ve kayıt biçimi değişmedi.
+* Geliştirme derlemesinde `KOZMO_GRANT=N` oyuncuya en yakın N keşfedilmiş evreni verir (sınırları önizlemek için).
+
+---
+
 ### Onay Durumu
 - [x] **Faz 2.1, 2.2, 2.3 & 2.4 Onayı:** `ONAYLANDI VE OYUN İÇİNE TAMAMEN UYGULANDI`

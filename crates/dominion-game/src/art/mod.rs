@@ -4,6 +4,7 @@
 pub mod canvas;
 pub mod nebula;
 pub mod sigils;
+pub mod territory;
 
 use crate::plugins::GameRuntimeState;
 use bevy::asset::RenderAssetUsages;
