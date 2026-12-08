@@ -108,7 +108,7 @@ impl DifficultyLevel {
         match self {
             Self::Story => 0.7,
             Self::Balanced => 1.0,
-            Self::Grandmaster => 1.3,
+            Self::Grandmaster => 1.15,
         }
     }
 
