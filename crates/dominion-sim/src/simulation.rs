@@ -26,7 +26,7 @@ mod rivals;
 mod setup;
 mod tutorial;
 
-pub use feedback::{Threat, TurnReport, AT_RISK_MARGIN};
+pub use feedback::{Threat, TurnReport, AT_RISK_MARGIN, RIVAL_DOMINION_THREAT_MIN};
 
 pub const DEFAULT_UNIVERSE_COUNT: usize = 60;
 pub const DEFAULT_RIVAL_DEITY_COUNT: usize = 8;
@@ -44,6 +44,13 @@ pub const TRANSCENDENCE_STEP_GAIN: f32 = 10.0;
 /// Turns that must pass between two ascension ritual steps, so a ritual takes
 /// at least `9 * TRANSCENDENCE_STEP_COOLDOWN` turns and rivals have time to react.
 pub const TRANSCENDENCE_STEP_COOLDOWN: u64 = 12;
+
+/// Turns that must pass between two soul-consecration rites (`ConsecrateSouls`),
+/// keeping the soul-to-influence outlet from breaking the expansion brake.
+pub const CONSECRATE_SOULS_COOLDOWN: u64 = 5;
+/// Extra soul price, in percent of the base rite price, per previous
+/// `ConsecrateSouls` performed by the deity.
+pub const CONSECRATE_SOULS_COST_GROWTH_PERCENT: i64 = 25;
 
 pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 17;
 
@@ -323,6 +330,8 @@ pub enum DivineAction {
     ReshapeUniverseDomain { universe_id: u32 },
     /// Kozmik Rezonans Başlat: Evrenin ortam enerjisini kanalize ederek ruh üretir ve açık geçitlerden komşulara nüfuz yayar.
     ChannelAmbientEnergy { universe_id: u32 },
+    /// Ruh Sunusu: Biriken ruhları kutsayarak Nüfuza dönüştürür (bekleme süreli, artan ruh bedelli).
+    ConsecrateSouls,
     /// İmza Mucizesi: Tanrının arketipine özgü, bekleme süreli eşsiz yeteneği.
     InvokeSignatureMiracle {
         universe_id: Option<u32>,
@@ -424,6 +433,11 @@ impl DivineAction {
                 20 / anchor_discount,
             ),
             Self::ChannelAmbientEnergy { .. } => Resources::new(0, 30, 10),
+            Self::ConsecrateSouls => {
+                let pct =
+                    100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT * deity.consecrate_count as i64;
+                Resources::new(500 * pct / 100, 0, 0)
+            }
             Self::InvokeSignatureMiracle { .. } => deity.signature().cost(),
             Self::FocusUniverse { .. } | Self::ResolveDilemma { .. } => Resources::ZERO,
         }

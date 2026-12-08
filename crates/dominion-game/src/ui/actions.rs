@@ -607,6 +607,17 @@ pub(super) fn on_ui_button_activate(
             }
             runtime.status_message = res.unwrap_or_else(|e| e);
         }
+        UiAction::ConsecrateSouls => {
+            let res = runtime
+                .sim
+                .execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls);
+            if res.is_ok() {
+                runtime.ui_resource_flash_timer = 0.65;
+                runtime.spawn_universe_vfx(sel_u, MapVfxKind::ProphecyRings, 1.2);
+                runtime.spawn_universe_toast(sel_u, "+Ruh Sunusu (Nüfuz)", COL_ACCENT_GOLD);
+            }
+            runtime.status_message = res.unwrap_or_else(|e| e);
+        }
         UiAction::AdvanceAscension => {
             let res = runtime
                 .sim
@@ -676,7 +687,8 @@ pub(super) fn on_ui_button_activate(
         UiAction::SpreadProphecy
         | UiAction::EnlightenCivilizations
         | UiAction::SendDivineGift
-        | UiAction::OfferPact => Some(CosmicSfxKind::ProphecyChime),
+        | UiAction::OfferPact
+        | UiAction::ConsecrateSouls => Some(CosmicSfxKind::ProphecyChime),
         UiAction::HarvestSouls | UiAction::ExtractCosmicEssence | UiAction::DemandTribute => {
             Some(CosmicSfxKind::SoulHarvest)
         }
@@ -742,6 +754,13 @@ pub(super) fn is_action_currently_selected(action: &UiAction, runtime: &GameRunt
 pub(super) fn is_ui_action_sovereign_locked(action: &UiAction, runtime: &GameRuntimeState) -> bool {
     if matches!(action, UiAction::ResolveDilemmaChoice(_)) {
         return runtime.sim.active_dilemma.is_none();
+    }
+    if matches!(action, UiAction::ConsecrateSouls) {
+        return runtime
+            .sim
+            .player_deity()
+            .consecrate_cooldown_remaining(runtime.sim.tick)
+            > 0;
     }
     if matches!(action, UiAction::InvokeSignature) {
         let player = runtime.sim.player_deity();
@@ -839,6 +858,7 @@ pub(super) fn ui_action_to_divine_action(
         UiAction::SealRival => Some(DivineAction::SealWeakenedDeity {
             target_deity_id: sel_rival,
         }),
+        UiAction::ConsecrateSouls => Some(DivineAction::ConsecrateSouls),
         UiAction::AdvanceAscension => Some(DivineAction::AdvanceAscensionRitual),
         UiAction::UnlockNextInTree(tree) => PowerId::ALL
             .into_iter()

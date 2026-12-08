@@ -622,11 +622,20 @@ pub(super) fn refresh_right_inspector_text(
                     .push_str(&format!("• ... ve {} tehdit daha\n", threats.len() - 6));
             }
             let held = dom_u;
+            let (consecrate_souls, consecrate_inf) =
+                runtime.sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+            let consecrate_wait = player.consecrate_cooldown_remaining(runtime.sim.tick);
+            let consecrate_status = if consecrate_wait > 0 {
+                format!("{consecrate_wait} tur bekleme")
+            } else {
+                format!("hazır, bekleme {CONSECRATE_SOULS_COOLDOWN} tur")
+            };
             threats_and_growth.push_str(&format!(
                 "\n=== BÜYÜMENİN BEDELİ ===\n\
                  • Verim: %{:.0} ({held} evren; ilk {OVEREXTENSION_FREE_UNIVERSES} evren tam verim verir)\n\
                  • Yayılma bedeli: +%{} (hâkim olmadığın evrenlere yönelik emirlerde)\n\
-                 • Sonraki güç fiyatı: +%{} (açılan her güç için %{POWER_COST_GROWTH_PERCENT})\n\n",
+                 • Sonraki güç fiyatı: +%{} (açılan her güç için %{POWER_COST_GROWTH_PERCENT})\n\
+                 • Ruh sunusu: {consecrate_souls}R -> +{consecrate_inf}N ({consecrate_status}; her sunu +%{CONSECRATE_SOULS_COST_GROWTH_PERCENT})\n\n",
                 dominion_sim::overextension_yield_mult(held) * 100.0,
                 EXPANSION_COST_PERCENT_PER_UNIVERSE * held as i64,
                 POWER_COST_GROWTH_PERCENT * player.unlocked_powers.len() as i64,

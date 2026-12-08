@@ -196,6 +196,7 @@ pub(super) enum UiAction {
     DisruptRivalRitual,
     SealRival,
     // Victory, Ledger & New Game Tab
+    ConsecrateSouls,
     AdvanceAscension,
     ContinueInSandbox,
     DismissEndgameModal,

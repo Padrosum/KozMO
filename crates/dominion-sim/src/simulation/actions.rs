@@ -143,6 +143,7 @@ impl SimulationState {
             DivineAction::ChannelAmbientEnergy { universe_id } => {
                 self.act_channel_ambient_energy(&actor, universe_id)
             }
+            DivineAction::ConsecrateSouls => self.act_consecrate_souls(&actor),
             DivineAction::InvokeSignatureMiracle {
                 universe_id,
                 target_deity_id,
@@ -162,6 +163,22 @@ impl SimulationState {
         }
     }
 
+    /// Returns `(souls_cost, influence_gain)` for `DivineAction::ConsecrateSouls`.
+    /// Scales with domain size and prior uses so late-game soul surpluses stay
+    /// meaningful without bypassing the expansion brake.
+    pub fn consecrate_souls_terms(&self, deity_id: u32) -> (i64, i64) {
+        let Some(deity) = self.deities.get(deity_id as usize) else {
+            return (500, 45);
+        };
+        let held = self.dominated_universe_count(deity_id) as i64;
+        let uses = deity.consecrate_count as i64;
+        let base_souls = 500 + 150 * held;
+        let souls_cost = base_souls * (100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT * uses) / 100;
+        let free = OVEREXTENSION_FREE_UNIVERSES as i64;
+        let influence_gain = 45 + 6 * held.min(free) + 3 * (held - free).max(0);
+        (souls_cost, influence_gain)
+    }
+
     /// What `deity_id` pays for `action` right now: the base price plus, for
     /// actions reaching into a universe the deity does not dominate, the
     /// expansion surcharge that grows with the size of its domain.
@@ -169,6 +186,10 @@ impl SimulationState {
         let Some(deity) = self.deities.get(deity_id as usize) else {
             return Resources::ZERO;
         };
+        if matches!(action, DivineAction::ConsecrateSouls) {
+            let (souls_cost, _) = self.consecrate_souls_terms(deity_id);
+            return Resources::new(souls_cost, 0, 0);
+        }
         let base = action.base_cost(deity);
         let reaching_out = action.expansion_target().is_some_and(|u_id| {
             self.universes

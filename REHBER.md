@@ -193,3 +193,8 @@ Her tanrının mineral boyasından alınmış kendi rengi vardır; toprakları, 
 - **Aşkınlık Ritüeli:** İki aşama arasında en az 12 tur geçer. Rakipler de bu kurala uyar: bir rakip ritüele başladığında bitirmesi en az 108 tur sürer, sabote etmek için zamanın var.
 - **Zorluk:** Seçtiğin zorluk bütün oyun boyunca rakiplerin gelirini (×0,7 / ×1,0 / ×1,3), ne sıklıkla hamle yaptıklarını ve hedeflerini ne kadar bilinçli seçtiklerini belirler.
 - **Bu tur:** Olay günlüğünün sağındaki sütun her turu özetler: kaç evrenin var, ne kazandın, neyi kime kaybettin, gelirin ve en acil tehdit. Kayıp ya da acil tehdit varsa kırmızıya döner. Tüm tehditler Zafer sekmesinde listelenir.
+
+## 14. Ruh Sunusu ve Rakip Hâkimiyeti (`Faz 10`)
+
+- **Ruh Sunusu (Zafer sekmesi):** Geç oyunda biriken ruh fazlasını doğrudan Nüfuza dönüştürür (5 tur bekleme). Ruh bedeli hâkim olduğun evren sayısıyla (`500 + 150 × evren`) ve her kullanımda +%25 artar; böylece biriken ruhlar anlam kazanırken yayılma freni korunur.
+- **Rakip Hâkimiyeti Tehdidi:** Fetihçi arketipler (Vaelkor ve Solinvictus) Aşkınlık ritüeli yerine harita hâkimiyeti peşinde koşar: sınırlarını komşu geçitlerden genişletir ve orta/geç oyunda zayıflayan diğer rakipleri mühürleyebilir (seni asla doğrudan mühürlemezler). Bir rakip 18 evrene ulaştığında "Bu tur" sütununda ve Zafer sekmesindeki "Tehditler" listesinde görünür; 26 evrende kırmızı uyarı verir.

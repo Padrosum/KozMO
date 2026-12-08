@@ -10,6 +10,10 @@ use super::*;
 /// influence is within this many points of the player's.
 pub const AT_RISK_MARGIN: f32 = 10.0;
 
+/// Once a rival dominates this many universes, it appears in the player's
+/// threat list as a Dominion contender.
+pub const RIVAL_DOMINION_THREAT_MIN: usize = 18;
+
 /// What changed for the player during the last simulated turn.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct TurnReport {
@@ -34,6 +38,12 @@ pub enum Threat {
         progress: f32,
         /// Lower bound on turns until the ritual can complete.
         min_turns_left: u64,
+    },
+    /// A rival is expanding toward territorial Dominion (`DOMINION_REQUIRED_DOMINATED`).
+    RivalDominion {
+        deity_id: u32,
+        dominated: usize,
+        required: usize,
     },
     /// A rival is within [`AT_RISK_MARGIN`] influence of a universe the player holds.
     UniverseAtRisk {
@@ -135,10 +145,12 @@ impl SimulationState {
     }
 
     /// Current dangers for the player, most urgent first: running rival
-    /// rituals (closest to completion first), then contested universes
+    /// rituals (closest to completion first), rising rival hegemonies
+    /// (most dominated universes first), then contested universes
     /// (smallest margin first).
     pub fn player_threats(&self) -> Vec<Threat> {
-        let mut rituals: Vec<Threat> = self
+        let (dom_counts, _) = self.all_deity_universe_counts();
+        let mut threats: Vec<Threat> = self
             .deities
             .iter()
             .skip(1)
@@ -155,13 +167,36 @@ impl SimulationState {
                 }
             })
             .collect();
-        rituals.sort_by(|a, b| match (a, b) {
+        threats.sort_by(|a, b| match (a, b) {
             (
                 Threat::RivalRitual { progress: pa, .. },
                 Threat::RivalRitual { progress: pb, .. },
             ) => pb.total_cmp(pa),
             _ => std::cmp::Ordering::Equal,
         });
+
+        let mut dominions: Vec<Threat> = self
+            .deities
+            .iter()
+            .skip(1)
+            .filter(|d| !d.is_sealed)
+            .filter_map(|d| {
+                let dominated = dom_counts.get(d.id as usize).copied().unwrap_or(0);
+                (dominated >= RIVAL_DOMINION_THREAT_MIN).then_some(Threat::RivalDominion {
+                    deity_id: d.id,
+                    dominated,
+                    required: DOMINION_REQUIRED_DOMINATED,
+                })
+            })
+            .collect();
+        dominions.sort_by(|a, b| match (a, b) {
+            (
+                Threat::RivalDominion { dominated: da, .. },
+                Threat::RivalDominion { dominated: db, .. },
+            ) => db.cmp(da),
+            _ => std::cmp::Ordering::Equal,
+        });
+        threats.extend(dominions);
 
         let mut risks: Vec<(f32, Threat)> = self
             .universes
@@ -187,7 +222,7 @@ impl SimulationState {
             })
             .collect();
         risks.sort_by(|a, b| a.0.total_cmp(&b.0));
-        rituals.extend(risks.into_iter().map(|(_, t)| t));
-        rituals
+        threats.extend(risks.into_iter().map(|(_, t)| t));
+        threats
     }
 }

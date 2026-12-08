@@ -120,6 +120,58 @@ impl SimulationState {
         Ok(msg)
     }
 
+    pub(super) fn act_consecrate_souls(&mut self, actor: &ActionActor) -> Result<String, String> {
+        let ActionActor {
+            deity_id,
+            d_idx,
+            cost,
+            ref deity_name,
+            ..
+        } = *actor;
+        let wait = self.deities[d_idx].consecrate_cooldown_remaining(self.tick);
+        if wait > 0 {
+            return Err(format!("Ruh sunusu henüz hazır değil: {wait} tur bekle."));
+        }
+
+        let (_, influence_gain) = self.consecrate_souls_terms(deity_id);
+        self.spend_for_action(
+            deity_id,
+            ResourceExpenditure::DivineAction,
+            cost,
+            None,
+            "Ruh sunusu",
+        );
+        self.ledger.record_source_ext(
+            self.tick,
+            &mut self.deities[d_idx].resources,
+            deity_id,
+            ResourceSource::DivineHarvest,
+            Resources::new(0, influence_gain, 0),
+            None,
+            deity_id == PLAYER_DEITY_ID,
+            "Ruh sunusu nüfuzu",
+        );
+        self.deities[d_idx].consecrate_ready_tick = self.tick + CONSECRATE_SOULS_COOLDOWN;
+        self.deities[d_idx].consecrate_count =
+            self.deities[d_idx].consecrate_count.saturating_add(1);
+
+        let msg = format!(
+            "{deity_name} ruh sunusu gerçekleştirdi: {} Ruh -> +{influence_gain} Nüfuz (bekleme: {CONSECRATE_SOULS_COOLDOWN} tur).",
+            cost.souls
+        );
+        if deity_id == PLAYER_DEITY_ID {
+            self.push_event(
+                None,
+                Some(deity_id),
+                CosmicEventKind::DivineIntervention,
+                EventSeverity::Positive,
+                "Ruh Sunusu",
+                &msg,
+            );
+        }
+        Ok(msg)
+    }
+
     pub(super) fn act_focus_universe(
         &mut self,
         actor: &ActionActor,

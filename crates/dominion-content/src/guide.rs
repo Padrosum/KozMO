@@ -38,8 +38,9 @@ BÜYÜMENİN BEDELİ:\n\
 • DAĞILMA: İlk 10 evrenin tam verim verir. Daha fazlasında her evrenin verimi düşer; toplam gelirin yine artar ama giderek yavaşlar. Zafer sekmesi güncel verim oranını gösterir.\n\
 • YAYILMA BEDELİ: Hâkim olmadığın bir evrene yönelik Kehanet, Rakip Vur, İsyan ve Aydınlatma emirleri, hâkim olduğun her evren için %25 daha pahalıdır. Kendi evrenlerindeki emirler bu bedeli ödemez.\n\
 • GÜÇ FİYATI: Açtığın her ilahi güç, sonrakilerin fiyatını %20 artırır.\n\
+• RUH SUNUSU: Geç oyunda biriken ruh fazlasını Zafer sekmesindeki 'Ruh Sunusu' ayiniyle Nüfuza çevirebilirsin (5 tur bekleme; bedel evren sayınla ve her sunuda +%25 artar).\n\
 • RİTÜEL: Aşkınlık Ritüelinin iki aşaması arasında en az 12 tur geçmelidir. Rakiplerin ritüeli de aynı kurala uyar; bu süre sabotaj için zamandır.\n\
-• ZORLUK: Zorluk seviyesi bütün oyun boyunca rakiplerin gelirini, hamle sıklığını ve hedef seçme isabetini belirler.",
+• ZORLUK: Zorluk seviyesi bütün oyun boyunca rakiplerin gelirini, hamle sıklığını ve hedef seçme isabetini belirler. Fetihçi rakipler (Vaelkor, Solinvictus) zayıflayan rakipleri mühürleyip Hâkimiyet zaferine yürüyebilir.",
             pro_tip_tr: "WİKİ İPUCU: 'Zafer' sekmesindeki Kaynak Defteri'nden hangi kaynaktan ne kadar kazandığını ve hangi sebeple kayıp yaşadığını anlık takip edebilirsin.",
         },
         GuideChapter {
@@ -117,7 +118,7 @@ DİPLOMASİ VE SAVAŞ EMİRLERİ ('Tanrılar' Sekmesi):\n\
 • ♛ Haraç İste (20R 35N): Güçlüysen rakipten anında Ruh ve Öz koparır.\n\
 • ⚔ Kutsal Rekabet (60R 40N 10Ö): Ortak evrenlerdeki rakip nüfuzunu kırar ve +45 Nüfuz kazandırır.\n\
 • ⚡ Ritüeli Sabote Et (220R 110N 45Ö): Aşkınlık Zaferine yaklaşan rakibin ritüelini -%20 geri düşürür!\n\
-• ★ Zayıflamış Tanrıyı Mühürle (320R 150N 80Ö): Evren sayısı 1'e (Ebedî Mühür gücüyle 2'ye) düşen rakibi ebedî boşluğa hapseder.",
+• ★ Zayıflamış Tanrıyı Mühürle (600R 280N 150Ö): Evren sayısı 1'e (Ebedî Mühür gücüyle 2'ye) düşen rakibi ebedî boşluğa hapseder.",
             pro_tip_tr: "WİKİ İPUCU: '◎ Rakibin Evrenini Bul' butonuna tıklayarak seçili rakip ilahın ana evrenine haritada anında odaklanabilirsin.",
         },
         GuideChapter {

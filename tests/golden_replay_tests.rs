@@ -55,7 +55,7 @@ fn scripted_player_action(state: &SimulationState, step: u64) -> DivineAction {
         .map_or(frontier, |g| g.target_universe_id);
     let power = PowerId::ALL[(step as usize / 3) % PowerId::ALL.len()];
 
-    match step % 25 {
+    match step % 26 {
         0 => DivineAction::SpreadProphecy {
             universe_id: frontier,
         },
@@ -113,6 +113,7 @@ fn scripted_player_action(state: &SimulationState, step: u64) -> DivineAction {
             universe_id: Some(own),
             target_deity_id: None,
         },
+        24 => DivineAction::ConsecrateSouls,
         _ => DivineAction::CloseGateway {
             from_universe_id: own,
             to_universe_id: gateway_target,
@@ -171,10 +172,13 @@ const GOLDEN_TICKS: u64 = 150;
 /// Re-recorded for Faz 9 (balance): escalating power prices, ritual cooldown,
 /// expansion surcharge, overextension, persistent difficulty, focused rival
 /// targeting and the new turn report / at-risk fields in the save.
+/// Re-recorded for Faz 10 (balance): ConsecrateSouls (soul-to-influence rite),
+/// dominion-focused rival archetypes (border expansion, rival-vs-rival sealing,
+/// rising hegemon tempo) and RivalDominion threats.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0xd6756e66216b7e2f),
-    ("story-sandbox", 0xe0af96cd9995158e),
-    ("grandmaster", 0x0bd86b682601ae30),
+    ("default", 0x32e949d4a4d43a03),
+    ("story-sandbox", 0x8d42d9348d572aed),
+    ("grandmaster", 0x6c2f2e405e36bfea),
 ];
 
 #[test]

@@ -361,7 +361,7 @@ fn spawn_deity_orders(right: &mut ChildSpawnerCommands, pantheon: &[(u32, String
                 );
                 spawn_action_btn(
                     d_btns,
-                    "Zayıflamış Tanrıyı Mühürle (320R 150N 80Ö)",
+                    "Zayıflamış Tanrıyı Mühürle (600R 280N 150Ö)",
                     UiAction::SealRival,
                     BtnW::Full,
                 );
@@ -374,6 +374,12 @@ fn spawn_victory_orders(right: &mut ChildSpawnerCommands) {
         .spawn(tab_container(InspectorTab::VictoryAndLedger, false))
         .with_children(|v_col| {
             v_col.spawn(button_row()).with_children(|v_btns| {
+                spawn_action_btn(
+                    v_btns,
+                    "Ruh Sunusu (Ruh -> Nüfuz)",
+                    UiAction::ConsecrateSouls,
+                    BtnW::Full,
+                );
                 spawn_action_btn(
                     v_btns,
                     "Aşkınlık Ritüelini İlerlet (+%10 · 10 Aşama)",

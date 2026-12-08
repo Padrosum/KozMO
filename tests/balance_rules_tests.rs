@@ -3,9 +3,10 @@
 
 use dominion_sim::{
     overextension_yield_mult, DifficultyLevel, DivineAction, EventSeverity, GameMode, PowerId,
-    SimulationConfig, SimulationState, Threat, EXPANSION_COST_PERCENT_PER_UNIVERSE,
-    OVEREXTENSION_FREE_UNIVERSES, PLAYER_DEITY_ID, POWER_COST_GROWTH_PERCENT,
-    TRANSCENDENCE_STEP_COOLDOWN,
+    SimulationConfig, SimulationState, Threat, CONSECRATE_SOULS_COOLDOWN,
+    CONSECRATE_SOULS_COST_GROWTH_PERCENT, DOMINION_REQUIRED_DOMINATED,
+    EXPANSION_COST_PERCENT_PER_UNIVERSE, OVEREXTENSION_FREE_UNIVERSES, PLAYER_DEITY_ID,
+    POWER_COST_GROWTH_PERCENT, RIVAL_DOMINION_THREAT_MIN, TRANSCENDENCE_STEP_COOLDOWN,
 };
 
 fn rich_sim() -> SimulationState {
@@ -224,4 +225,83 @@ fn turn_report_and_threats_describe_losses() {
         }
     }
     assert!(losses_seen > 0, "a passive player should lose ground");
+}
+
+#[test]
+fn consecrate_souls_converts_surplus_with_cooldown_and_scaling_cost() {
+    let mut sim = rich_sim();
+    let (cost1, gain1) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    assert_eq!(
+        sim.action_cost(PLAYER_DEITY_ID, &DivineAction::ConsecrateSouls)
+            .souls,
+        cost1
+    );
+
+    let souls_before = sim.player_deity().resources.souls;
+    let inf_before = sim.player_deity().resources.influence;
+    sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .unwrap();
+    assert_eq!(sim.player_deity().resources.souls, souls_before - cost1);
+    assert_eq!(sim.player_deity().resources.influence, inf_before + gain1);
+    assert_eq!(
+        sim.player_deity().consecrate_cooldown_remaining(sim.tick),
+        CONSECRATE_SOULS_COOLDOWN
+    );
+
+    // Cooldown prevents spamming in the same turn.
+    assert!(sim
+        .execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .is_err());
+
+    // After cooldown expires, the second rite costs +CONSECRATE_SOULS_COST_GROWTH_PERCENT%.
+    sim.tick += CONSECRATE_SOULS_COOLDOWN;
+    let (cost2, _) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    assert_eq!(
+        cost2,
+        cost1 * (100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT) / 100
+    );
+    sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .unwrap();
+    assert_eq!(sim.player_deity().consecrate_count, 2);
+}
+
+#[test]
+fn rival_dominion_threat_triggers_when_rival_grows() {
+    let mut sim = SimulationState::new(SimulationConfig::default());
+    for u in sim.universes.iter_mut().take(RIVAL_DOMINION_THREAT_MIN) {
+        u.deity_influence.clear();
+        u.add_influence(1, 80.0);
+    }
+    assert!(sim.player_threats().iter().any(|t| matches!(
+        t,
+        Threat::RivalDominion {
+            deity_id: 1,
+            dominated,
+            required
+        } if *dominated >= RIVAL_DOMINION_THREAT_MIN && *required == DOMINION_REQUIRED_DOMINATED
+    )));
+}
+
+#[test]
+fn rivals_never_seal_the_player_even_when_weakened() {
+    let mut sim = SimulationState::new(SimulationConfig {
+        difficulty: DifficultyLevel::Grandmaster,
+        ..SimulationConfig::default()
+    });
+    // Strip the player down to zero universes and give Vaelkor huge wealth and territory.
+    for u in &mut sim.universes {
+        u.deity_influence.remove(&PLAYER_DEITY_ID);
+    }
+    for u in sim.universes.iter_mut().take(12) {
+        u.add_influence(1, 80.0);
+    }
+    sim.deities[1].resources = dominion_sim::Resources::new(50_000, 50_000, 50_000);
+    sim.tick = 45;
+    for _ in 0..20 {
+        sim.step_tick();
+        assert!(
+            !sim.player_deity().is_sealed,
+            "rivals must never directly seal the player deity"
+        );
+    }
 }

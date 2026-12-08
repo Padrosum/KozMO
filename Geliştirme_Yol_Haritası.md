@@ -1,6 +1,6 @@
 # KozMO — Faz 2.2 ve 2.3 Geliştirme Yol Haritası ve Tasarım Taslağı (`Geliştirme_Yol_Haritası.md`)
 
-> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.6, Faz 4–9 tamamlandı` (Faz 3.6 denge ayarı Faz 9'da yapıldı)
+> **Durum:** `Faz 2.1–2.6, Faz 3.1–3.6, Faz 4–10 tamamlandı` (Faz 3.6 denge ayarı Faz 9–10'da tamamlandı)
 > **Kapsam:** **Adım 2.1 (Tüm Markdown Belgelerinin ve Lisans Kayıtlarının KozMO v0.2 ile Senkronizasyonu)**, **Faz 2.2 (Derinleştirilmiş Uygarlık Doktrinleri, Rakip Kültler ve Mezhep Savaşları)**, **Faz 2.3 (Başlangıç Arkeolojisi, Harita Görünüm Katmanları `M` ve Başkent Mühür Geometrisi)** ve **Faz 2.4 (Prosedürel Kozmik Ses / Sentezleyici Geri Bildirimi `V` / `♪ Ses`)** simülasyon çekirdeğine ve arayüze eksiksiz uygulanmış ve birim testleriyle doğrulanmıştır.
 
 ---
@@ -281,5 +281,37 @@ Eski kurallarla Normal'de genel bot 43. turda kazanıyor, pasif oyuncu 80. turda
 
 ### Açık kalanlar
 
-- Ruh geç oyunda birikip değersizleşiyor (yüz binler), nüfuz kıt kalıyor. Bir ruh→nüfuz dönüşümü bunu çözer ama yayılma frenini delmemesi için kendi ayarını ister.
-- Zor seviyede kayıpların neredeyse tamamı rakip aşkınlığından geliyor; rakip hâkimiyetiyle yenilgi pratikte yok.
+- Ruh geç oyunda birikip değersizleşiyor (yüz binler), nüfuz kıt kalıyor. Bir ruh→nüfuz dönüşümü bunu çözer ama yayılma frenini delmemesi için kendi ayarını ister. → **Faz 10'da `ConsecrateSouls` (Ruh Sunusu) ile çözüldü.**
+- Zor seviyede kayıpların neredeyse tamamı rakip aşkınlığından geliyor; rakip hâkimiyetiyle yenilgi pratikte yok. → **Faz 10'da fetihçi rakip stratejisi ve `Threat::RivalDominion` ile çözüldü.**
+
+---
+
+## Faz 10: Ruh Sunusu, rakip hâkimiyeti ve modül bölünmesi (7 Aralık 2026)
+
+Faz 9'dan kalan iki denge açığı çözüldü ve en büyük iki sunum modülü (`map/mod.rs`, `ui/layout.rs`) odaklı alt modüllere bölündü.
+
+### Denge ve yeni kurallar
+
+| Kural | Değer | Etki |
+| :--- | :--- | :--- |
+| Ruh Sunusu (`DivineAction::ConsecrateSouls`) | Bedel `(500 + 150 × evren) × (1 + 0,25 × kullanım)` Ruh; kazanç `45 + 6 × ilk 10 evren + 3 × fazlası` Nüfuz; bekleme 5 tur | Geç oyunda biriken ruh fazlasını anlamlı Nüfuza dönüştürür, yayılma frenini delmez (`Deity::consecrate_ready_tick` ve `consecrate_count` `#[serde(default)]` ile v2 uyumlu) |
+| Fetihçi rakip stratejisi (`DeityArchetype::prefers_dominion`) | Vaelkor (`Conqueror`) ve Solinvictus (`Zealot`) Aşkınlık yerine Hâkimiyet odaklı oynar; 8 güçten sonra fethe odaklanır, geçit komşularına genişler | Haritada organik, bütünleşik rakip imparatorluklar oluşur |
+| Rakipler arası mühürleme ve sabotaj | 40. turdan sonra güçlü rakipler zayıflayan diğer rakipleri mühürleyebilir (oyuncu asla doğrudan mühürlenmez); `Schemer` Normal/Zor'da %80+ rakip ritüelini seyrek (36 turda bir) sabote eder | Yalnız Aşkınlık değil, rakip Hâkimiyeti de gerçek bir yenilgi tehdidi olur |
+| Yükselen hegemon temposu | `prefers_dominion` rakipler büyüyünce karar turunda tam bedelini ödeyerek ek emir verebilir (Zor: 12+ evrende 2, 18+ evrende 3; Normal: 14+ evrende 2; Kolay: 18+ evrende 2) | Elinde birikmiş on binlerce nüfuzla 20 evrende takılmayı önler |
+| Rakip hâkimiyeti tehdidi (`Threat::RivalDominion`) | 18+ evrende Zafer/Tehditler ve "Bu tur" sütununda uyarı; 26+ evrende kırmızı acil uyarı | Oyuncu büyüyen hegemonu zamanında görüp karşılık verebilir |
+
+### Denge sonucu (100 tohum, en çok 600 tur, usta bot: `--actions 6 --reserve-after 2`)
+
+| Zorluk | Pasif yenilgi (Aşkınlık / Hâkimiyet) | Hâkimiyet botu | Aşkınlık botu | Genel bot |
+| :--- | :--- | :--- | :--- | :--- |
+| Kolay | %90, 214. tur (58 / 32) | %100, 92. tur | %100 (%80 Aşk., %20 Hâk.), 136. tur | %100, 109. tur |
+| Normal | %95, 202. tur (70 / 25) | %100, 129. tur | %98 (%80 Aşk., %18 Hâk.), 145. tur | %99, 143. tur |
+| Zor | %100, 172. tur (60 / 40) | %63 zafer / %35 yenilgi (19 / 16) | %21 zafer / %60 yenilgi (28 / 32) | %23 zafer / %57 yenilgi (29 / 28) |
+
+Eski kurallarda Zor seviyede rakip hâkimiyeti yenilgileri `0/100` iken artık tüm zorluk ve politikalarda Aşkınlık ile Hâkimiyet dengeli çift tehdit oluşturuyor; Normal'de yayılma hızı korunuyor (Hâkimiyet 128 → 129 tur).
+
+### Arayüz, modül temizliği ve doğrulama
+
+- **Arayüz ve rehber:** Zafer sekmesine "Ruh Sunusu (Ruh -> Nüfuz)" düğmesi ve "Büyümenin bedeli" satırı eklendi; mühürleme düğme/ipucu/Wiki etiketlerindeki eski `320R 150N 80Ö` metni güncel `600R 280N 150Ö` ile eşitlendi; `Threat::RivalDominion` "Bu tur" ve "Zafer → Tehditler" alanlarına bağlandı.
+- **Modül bölünmesi:** `map/mod.rs` (1723 → 88 satır; `camera`, `gizmos`, `labels`, `territories`, `vfx`) ve `ui/layout.rs` (1349 satır → `ui/layout/{mod,inspector_tabs,main_menu,widgets}.rs`) davranış korunarak bölündü.
+- **Doğrulama:** 3 yeni denge testi (`consecrate_souls`, `rival_dominion_threat`, `rivals_never_seal_the_player`), güncellenmiş golden parmak izleri (52 test), `cargo fmt` ve `cargo clippy --workspace --all-targets -- -D warnings` temiz.

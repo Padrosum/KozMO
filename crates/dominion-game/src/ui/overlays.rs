@@ -56,6 +56,14 @@ pub(super) fn describe_threat(threat: &Threat, runtime: &GameRuntimeState) -> St
             "{} Aşkınlık Ritüeli %{progress:.0}, en erken {min_turns_left} turda biter. Tanrılar sekmesinden sabote et.",
             sim.deities[deity_id as usize].name
         ),
+        Threat::RivalDominion {
+            deity_id,
+            dominated,
+            required,
+        } => format!(
+            "{} hâkimiyeti {dominated}/{required} evren; durdurulmazsa Hâkimiyetle kazanır. Evrenlerini vur veya sınırını kır.",
+            sim.deities[deity_id as usize].name
+        ),
         Threat::UniverseAtRisk {
             universe_id,
             rival_id,
@@ -80,6 +88,14 @@ fn short_threat(threat: &Threat, runtime: &GameRuntimeState) -> String {
             "{} ritüeli %{progress:.0} · en erken {min_turns_left} tur",
             sim.deities[deity_id as usize].name
         ),
+        Threat::RivalDominion {
+            deity_id,
+            dominated,
+            required,
+        } => format!(
+            "{} hâkimiyeti {dominated}/{required} evren",
+            sim.deities[deity_id as usize].name
+        ),
         Threat::UniverseAtRisk {
             universe_id,
             rival_id,
@@ -97,6 +113,11 @@ fn short_threat(threat: &Threat, runtime: &GameRuntimeState) -> String {
 fn is_urgent(threat: &Threat) -> bool {
     match *threat {
         Threat::RivalRitual { progress, .. } => progress >= 50.0,
+        Threat::RivalDominion {
+            dominated,
+            required,
+            ..
+        } => dominated * 3 >= required * 2,
         Threat::UniverseAtRisk { .. } => true,
     }
 }

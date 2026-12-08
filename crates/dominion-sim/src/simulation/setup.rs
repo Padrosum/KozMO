@@ -45,6 +45,8 @@ impl SimulationState {
             ascension_progress: 0.0,
             signature_ready_tick: 0,
             ascension_ready_tick: 0,
+            consecrate_ready_tick: 0,
+            consecrate_count: 0,
         });
 
         let rival_specs = [
@@ -103,6 +105,8 @@ impl SimulationState {
                 ascension_progress: 0.0,
                 signature_ready_tick: 0,
                 ascension_ready_tick: 0,
+                consecrate_ready_tick: 0,
+                consecrate_count: 0,
             });
         }
 

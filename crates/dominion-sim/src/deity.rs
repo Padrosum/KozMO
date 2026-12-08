@@ -50,6 +50,13 @@ impl DeityArchetype {
             Self::Schemer => "İttifaklar, haraçlar ve isyanlarla rakipleri birbirine düşürmek.",
         }
     }
+
+    /// Whether this rival archetype primarily pursues territorial Dominion
+    /// (expansion, sealing weakened rivals, disrupting rival rituals) rather
+    /// than racing the Transcendence ritual.
+    pub fn prefers_dominion(self) -> bool {
+        matches!(self, Self::Conqueror | Self::Zealot)
+    }
 }
 
 /// The 5 Divine Power Development Trees (`taslak.md`: "5 gelişim ağacı").
@@ -308,6 +315,12 @@ pub struct Deity {
     /// First tick at which the next Transcendence ritual step may be performed.
     #[serde(default)]
     pub ascension_ready_tick: u64,
+    /// First tick at which `ConsecrateSouls` (soul-to-influence rite) may be performed again.
+    #[serde(default)]
+    pub consecrate_ready_tick: u64,
+    /// Number of times this deity has performed `ConsecrateSouls` (scales soul cost).
+    #[serde(default)]
+    pub consecrate_count: u32,
 }
 
 impl Deity {
@@ -341,6 +354,11 @@ impl Deity {
     /// Turns left before the next ascension ritual step at `tick`.
     pub fn ascension_cooldown_remaining(&self, tick: u64) -> u64 {
         self.ascension_ready_tick.saturating_sub(tick)
+    }
+
+    /// Turns left before the next `ConsecrateSouls` rite at `tick`.
+    pub fn consecrate_cooldown_remaining(&self, tick: u64) -> u64 {
+        self.consecrate_ready_tick.saturating_sub(tick)
     }
 
     pub fn can_unlock_power(&self, power: PowerId) -> bool {

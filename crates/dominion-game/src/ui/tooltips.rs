@@ -157,11 +157,16 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
         String::new()
     };
     let signature_wait = player.signature_cooldown_remaining(runtime.sim.tick);
-    let signature_badge;
+    let consecrate_wait = player.consecrate_cooldown_remaining(runtime.sim.tick);
+    let wait_badge;
     let status_badge = if matches!(action, UiAction::InvokeSignature) && signature_wait > 0 {
-        signature_badge =
+        wait_badge =
             format!("\n[Durum: ◷ TOPLANIYOR: {signature_wait} tur sonra yeniden kullanılabilir]");
-        signature_badge.as_str()
+        wait_badge.as_str()
+    } else if matches!(action, UiAction::ConsecrateSouls) && consecrate_wait > 0 {
+        wait_badge =
+            format!("\n[Durum: ◷ BEKLEMEDE: {consecrate_wait} tur sonra yeniden kullanılabilir]");
+        wait_badge.as_str()
     } else if matches!(action, UiAction::InvokeSignature) && locked {
         "\n[Durum: ⊗ Hedef yok: Önce keşfedilmiş bir evren seç]"
     } else if locked {
@@ -384,7 +389,13 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
             "Rakip ritüelini sabote et (Maliyet: 220 Ruh, 110 Nüfuz, 45 Öz)\nAşkınlık zaferine yaklaşan rakip ilahın ritüel ilerlemesini anında -%20 geri düşürür.".to_string()
         }
         UiAction::SealRival => {
-            "Zayıflamış tanrıyı mühürle (Maliyet: 320 Ruh, 150 Nüfuz, 80 Öz)\nEvren sayısı 1 veya altına (Ebedi Mühür gücüyle 2 veya altına) düşmüş rakip ilahı kalıcı olarak mühürler ve kalan evrenlerini sana devreder!".to_string()
+            "Zayıflamış tanrıyı mühürle (Maliyet: 600 Ruh, 280 Nüfuz, 150 Öz)\nEvren sayısı 1 veya altına (Ebedî Mühür gücüyle 2 veya altına) düşmüş rakip ilahı kalıcı olarak mühürler ve kalan evrenlerini sana devreder!".to_string()
+        }
+        UiAction::ConsecrateSouls => {
+            let (souls_cost, inf_gain) = runtime.sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+            format!(
+                "Ruh sunusu ({souls_cost} Ruh -> +{inf_gain} Nüfuz · Bekleme: {CONSECRATE_SOULS_COOLDOWN} tur)\nBiriken ruh fazlasını doğrudan Nüfuza dönüştürür. Bedel evren sayınla ve her sunuda +%{CONSECRATE_SOULS_COST_GROWTH_PERCENT} artar; geç oyundaki ruh yığınını değerlendirir."
+            )
         }
         UiAction::AdvanceAscension => {
             "Aşkınlık ritüelini ilerlet (+%10 İlerleme · Toplam 10 Aşama)\nAşkınlık Zaferi için kozmik ritüeli +%10 ilerletir. %100'e ulaştığında (10 Güç ve 10 Tam Aidiyet ile) oyunu zaferle taçlandırır.".to_string()
