@@ -4,7 +4,7 @@
 use dominion_sim::{
     overextension_yield_mult, DifficultyLevel, DivineAction, EventSeverity, GameMode, PowerId,
     ResourceSource, SimulationConfig, SimulationState, Threat, CONSECRATE_SOULS_COOLDOWN,
-    CONSECRATE_SOULS_COST_GROWTH_PERCENT, DOMINION_REQUIRED_DOMINATED,
+    CONSECRATE_SOULS_STOCK_PERCENT, DOMINION_REQUIRED_DOMINATED,
     EXPANSION_COST_PERCENT_PER_UNIVERSE, OVEREXTENSION_FREE_UNIVERSES, PLAYER_DEITY_ID,
     POWER_COST_GROWTH_PERCENT, RIVAL_DOMINION_THREAT_MIN, TRANSCENDENCE_STEP_COOLDOWN,
 };
@@ -253,16 +253,33 @@ fn consecrate_souls_converts_surplus_with_cooldown_and_scaling_cost() {
         .execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
         .is_err());
 
-    // After cooldown expires, the second rite costs +CONSECRATE_SOULS_COST_GROWTH_PERCENT%.
+    // The offer follows the hoard, not the number of previous rites.
     sim.tick += CONSECRATE_SOULS_COOLDOWN;
-    let (cost2, _) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
-    assert_eq!(
-        cost2,
-        cost1 * (100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT) / 100
+    let souls_now = sim.player_deity().resources.souls;
+    let (cost2, gain2) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    assert_eq!(cost2, souls_now * CONSECRATE_SOULS_STOCK_PERCENT / 100);
+    assert!(
+        cost2 < cost1 && gain2 < gain1,
+        "a smaller hoard offers less and earns less"
     );
     sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
         .unwrap();
     assert_eq!(sim.player_deity().consecrate_count, 2);
+}
+
+#[test]
+fn consecrate_gain_grows_with_the_offer_at_a_diminishing_rate() {
+    let mut sim = SimulationState::new(SimulationConfig::default());
+    sim.player_deity_mut().resources.souls = 0;
+    let (base_cost, base_gain) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    // A hoard four times the base price offers 4x souls for about 2x influence.
+    sim.player_deity_mut().resources.souls = base_cost * 10;
+    let (cost, gain) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    assert_eq!(cost, base_cost * 4);
+    assert!(
+        (gain - base_gain * 2).abs() <= 1,
+        "gain {gain} vs base {base_gain}"
+    );
 }
 
 #[test]

@@ -196,5 +196,5 @@ Her tanrının mineral boyasından alınmış kendi rengi vardır; toprakları, 
 
 ## 14. Ruh Sunusu ve Rakip Hâkimiyeti (`Faz 10`)
 
-- **Ruh Sunusu (Zafer sekmesi):** Geç oyunda biriken ruh fazlasını doğrudan Nüfuza dönüştürür (5 tur bekleme). Ruh bedeli hâkim olduğun evren sayısıyla (`500 + 150 × evren`) ve her kullanımda +%25 artar; böylece biriken ruhlar anlam kazanırken yayılma freni korunur.
+- **Ruh Sunusu (Zafer sekmesi):** Geç oyunda biriken ruh fazlasını doğrudan Nüfuza dönüştürür (5 tur bekleme). Taban bedel hâkim olduğun evren sayısıyla artar (`500 + 150 × evren`). Elindeki ruhun %40'ı bundan büyükse sunu o kadarını alır. Kazanç, bedelin taban bedele oranının kareköküyle büyür: büyük birikim daha çok Nüfuz verir ama azalan oranda, ve her sunu birikimin bir kısmını eritir.
 - **Rakip Hâkimiyeti Tehdidi:** Fetihçi arketipler (Vaelkor ve Solinvictus) Aşkınlık ritüeli yerine harita hâkimiyeti peşinde koşar: sınırlarını komşu geçitlerden genişletir ve orta/geç oyunda zayıflayan diğer rakipleri mühürleyebilir (seni asla doğrudan mühürlemezler). Bir rakip 18 evrene ulaştığında "Bu tur" sütununda ve Zafer sekmesindeki "Tehditler" listesinde görünür; 26 evrende kırmızı uyarı verir.

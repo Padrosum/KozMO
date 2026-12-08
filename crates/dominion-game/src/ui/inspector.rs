@@ -635,7 +635,7 @@ pub(super) fn refresh_right_inspector_text(
                  • Verim: %{:.0} ({held} evren; ilk {OVEREXTENSION_FREE_UNIVERSES} evren tam verim verir)\n\
                  • Yayılma bedeli: +%{} (hâkim olmadığın evrenlere yönelik emirlerde)\n\
                  • Sonraki güç fiyatı: +%{} (açılan her güç için %{POWER_COST_GROWTH_PERCENT})\n\
-                 • Ruh sunusu: {consecrate_souls}R -> +{consecrate_inf}N ({consecrate_status}; her sunu +%{CONSECRATE_SOULS_COST_GROWTH_PERCENT})\n\n",
+                 • Ruh sunusu: {consecrate_souls}R -> +{consecrate_inf}N ({consecrate_status}; birikimin %{CONSECRATE_SOULS_STOCK_PERCENT}'ı)\n\n",
                 dominion_sim::overextension_yield_mult(held) * 100.0,
                 EXPANSION_COST_PERCENT_PER_UNIVERSE * held as i64,
                 POWER_COST_GROWTH_PERCENT * player.unlocked_powers.len() as i64,

@@ -171,11 +171,13 @@ impl SimulationState {
             return (500, 45);
         };
         let held = self.dominated_universe_count(deity_id) as i64;
-        let uses = deity.consecrate_count as i64;
         let base_souls = 500 + 150 * held;
-        let souls_cost = base_souls * (100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT * uses) / 100;
+        let souls_cost =
+            base_souls.max(deity.resources.souls * CONSECRATE_SOULS_STOCK_PERCENT / 100);
         let free = OVEREXTENSION_FREE_UNIVERSES as i64;
-        let influence_gain = 45 + 6 * held.min(free) + 3 * (held - free).max(0);
+        let base_gain = 45 + 6 * held.min(free) + 3 * (held - free).max(0);
+        let scale = (souls_cost as f64 / base_souls as f64).sqrt();
+        let influence_gain = (base_gain as f64 * scale).round() as i64;
         (souls_cost, influence_gain)
     }
 

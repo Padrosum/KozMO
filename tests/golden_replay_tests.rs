@@ -178,10 +178,12 @@ const GOLDEN_TICKS: u64 = 150;
 /// Re-recorded for ledger labels (no rule change): Soul Offering influence gets
 /// its own source, scouting its own expenditure, and the ledger keeps
 /// player-only totals. The 100-seed balance table was identical before/after.
+/// Re-recorded for Faz 11 (rule change): the Soul Offering offers a share of
+/// the hoard instead of growing with each use.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0x1534759ec307642f),
-    ("story-sandbox", 0xde7b14fab7cf7d65),
-    ("grandmaster", 0x7be7ff9bc9165463),
+    ("default", 0x0609f3fcdc6d64e3),
+    ("story-sandbox", 0x3928ae4b1a36926c),
+    ("grandmaster", 0x5b0ce476ebac96f9),
 ];
 
 #[test]

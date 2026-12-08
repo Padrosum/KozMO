@@ -48,9 +48,11 @@ pub const TRANSCENDENCE_STEP_COOLDOWN: u64 = 12;
 /// Turns that must pass between two soul-consecration rites (`ConsecrateSouls`),
 /// keeping the soul-to-influence outlet from breaking the expansion brake.
 pub const CONSECRATE_SOULS_COOLDOWN: u64 = 5;
-/// Extra soul price, in percent of the base rite price, per previous
-/// `ConsecrateSouls` performed by the deity.
-pub const CONSECRATE_SOULS_COST_GROWTH_PERCENT: i64 = 25;
+/// Share of the deity's current souls a `ConsecrateSouls` rite offers once the
+/// hoard is larger than the base price. The influence gain grows with the
+/// square root of (offer / base price), so large hoards convert at a
+/// diminishing rate and every rite melts a fixed share of the surplus.
+pub const CONSECRATE_SOULS_STOCK_PERCENT: i64 = 40;
 
 pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 17;
 
@@ -433,11 +435,9 @@ impl DivineAction {
                 20 / anchor_discount,
             ),
             Self::ChannelAmbientEnergy { .. } => Resources::new(0, 30, 10),
-            Self::ConsecrateSouls => {
-                let pct =
-                    100 + CONSECRATE_SOULS_COST_GROWTH_PERCENT * deity.consecrate_count as i64;
-                Resources::new(500 * pct / 100, 0, 0)
-            }
+            // The real price depends on the domain and the hoard: see
+            // `SimulationState::consecrate_souls_terms`.
+            Self::ConsecrateSouls => Resources::new(500, 0, 0),
             Self::InvokeSignatureMiracle { .. } => deity.signature().cost(),
             Self::FocusUniverse { .. } | Self::ResolveDilemma { .. } => Resources::ZERO,
         }

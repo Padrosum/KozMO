@@ -394,7 +394,7 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
         UiAction::ConsecrateSouls => {
             let (souls_cost, inf_gain) = runtime.sim.consecrate_souls_terms(PLAYER_DEITY_ID);
             format!(
-                "Ruh sunusu ({souls_cost} Ruh -> +{inf_gain} Nüfuz · Bekleme: {CONSECRATE_SOULS_COOLDOWN} tur)\nBiriken ruh fazlasını doğrudan Nüfuza dönüştürür. Bedel evren sayınla ve her sunuda +%{CONSECRATE_SOULS_COST_GROWTH_PERCENT} artar; geç oyundaki ruh yığınını değerlendirir."
+                "Ruh sunusu ({souls_cost} Ruh -> +{inf_gain} Nüfuz · Bekleme: {CONSECRATE_SOULS_COOLDOWN} tur)\nBiriken ruh fazlasını Nüfuza dönüştürür. Ruhun taban bedeli aşınca sunu elindeki ruhun %{CONSECRATE_SOULS_STOCK_PERCENT}'ını alır; büyük birikim daha çok Nüfuz verir ama azalan oranda."
             )
         }
         UiAction::AdvanceAscension => {
