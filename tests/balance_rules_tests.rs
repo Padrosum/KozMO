@@ -3,7 +3,7 @@
 
 use dominion_sim::{
     overextension_yield_mult, DifficultyLevel, DivineAction, EventSeverity, GameMode, PowerId,
-    SimulationConfig, SimulationState, Threat, CONSECRATE_SOULS_COOLDOWN,
+    ResourceSource, SimulationConfig, SimulationState, Threat, CONSECRATE_SOULS_COOLDOWN,
     CONSECRATE_SOULS_COST_GROWTH_PERCENT, DOMINION_REQUIRED_DOMINATED,
     EXPANSION_COST_PERCENT_PER_UNIVERSE, OVEREXTENSION_FREE_UNIVERSES, PLAYER_DEITY_ID,
     POWER_COST_GROWTH_PERCENT, RIVAL_DOMINION_THREAT_MIN, TRANSCENDENCE_STEP_COOLDOWN,
@@ -263,6 +263,55 @@ fn consecrate_souls_converts_surplus_with_cooldown_and_scaling_cost() {
     sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
         .unwrap();
     assert_eq!(sim.player_deity().consecrate_count, 2);
+}
+
+#[test]
+fn consecrate_influence_has_its_own_ledger_source_and_player_totals_exclude_rivals() {
+    let mut sim = rich_sim();
+    let (_, gain) = sim.consecrate_souls_terms(PLAYER_DEITY_ID);
+    let harvest_before = sim
+        .ledger
+        .player_by_source
+        .get(&ResourceSource::DivineHarvest)
+        .copied()
+        .unwrap_or_default();
+    sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .unwrap();
+    let consecrated = sim.ledger.player_by_source[&ResourceSource::SoulConsecration];
+    assert_eq!(consecrated.influence, gain);
+    assert_eq!(
+        sim.ledger
+            .player_by_source
+            .get(&ResourceSource::DivineHarvest)
+            .copied()
+            .unwrap_or_default(),
+        harvest_before
+    );
+
+    // Rivals earn every turn; the player's own totals must never include them.
+    for _ in 0..20 {
+        sim.step_tick();
+    }
+    for (src, all) in &sim.ledger.totals_by_source {
+        let mine = sim
+            .ledger
+            .player_by_source
+            .get(src)
+            .copied()
+            .unwrap_or_default();
+        assert!(mine.souls <= all.souls && mine.influence <= all.influence);
+    }
+    let all_faith = sim.ledger.totals_by_source[&ResourceSource::FaithDevotion];
+    let my_faith = sim
+        .ledger
+        .player_by_source
+        .get(&ResourceSource::FaithDevotion)
+        .copied()
+        .unwrap_or_default();
+    assert!(
+        my_faith.souls < all_faith.souls,
+        "rival faith income leaked into player totals"
+    );
 }
 
 #[test]

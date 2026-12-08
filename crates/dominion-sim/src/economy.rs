@@ -1,3 +1,4 @@
+use crate::deity::PLAYER_DEITY_ID;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
@@ -96,6 +97,8 @@ pub enum ResourceSource {
     AnomalyDiscovery,
     DiplomacyTribute,
     SignatureMiracle,
+    /// Influence bought with souls through the Soul Offering (`ConsecrateSouls`).
+    SoulConsecration,
 }
 
 impl ResourceSource {
@@ -109,6 +112,7 @@ impl ResourceSource {
             Self::AnomalyDiscovery => "Kozmik Anomali",
             Self::DiplomacyTribute => "Diplomatik Haraç",
             Self::SignatureMiracle => "İmza Mucizesi",
+            Self::SoulConsecration => "Ruh Sunusu",
         }
     }
 }
@@ -122,6 +126,8 @@ pub enum ResourceExpenditure {
     DiplomacyPact,
     AscensionRitual,
     SignatureMiracle,
+    /// Scouting neighbouring regions (`ScoutRegion`).
+    Exploration,
 }
 
 impl ResourceExpenditure {
@@ -134,6 +140,7 @@ impl ResourceExpenditure {
             Self::DiplomacyPact => "Diplomasi Anlaşması",
             Self::AscensionRitual => "Aşkınlık Ritüeli",
             Self::SignatureMiracle => "İmza Mucizesi",
+            Self::Exploration => "Kozmik Keşif",
         }
     }
 }
@@ -185,6 +192,13 @@ pub struct ResourceLedger {
     pub totals_by_removal: BTreeMap<ResourceRemovalReason, Resources>,
     pub recent_entries: Vec<LedgerEntry>,
     pub max_recent_entries: usize,
+    /// The same totals for the player deity alone; the totals above mix every deity.
+    #[serde(default)]
+    pub player_by_source: BTreeMap<ResourceSource, Resources>,
+    #[serde(default)]
+    pub player_by_expenditure: BTreeMap<ResourceExpenditure, Resources>,
+    #[serde(default)]
+    pub player_by_removal: BTreeMap<ResourceRemovalReason, Resources>,
 }
 
 impl ResourceLedger {
@@ -196,6 +210,9 @@ impl ResourceLedger {
             totals_by_removal: BTreeMap::new(),
             recent_entries: Vec::new(),
             max_recent_entries: max_recent_entries.max(32),
+            player_by_source: BTreeMap::new(),
+            player_by_expenditure: BTreeMap::new(),
+            player_by_removal: BTreeMap::new(),
         }
     }
 
@@ -245,6 +262,12 @@ impl ResourceLedger {
             .entry(source)
             .or_insert(Resources::ZERO);
         entry_tot.add_assign(&amount);
+        if deity_id == PLAYER_DEITY_ID {
+            self.player_by_source
+                .entry(source)
+                .or_insert(Resources::ZERO)
+                .add_assign(&amount);
+        }
         if log_recent {
             self.push_entry(LedgerEntry {
                 tick,
@@ -277,6 +300,12 @@ impl ResourceLedger {
             .entry(expenditure)
             .or_insert(Resources::ZERO);
         entry_tot.add_assign(&spent);
+        if deity_id == PLAYER_DEITY_ID {
+            self.player_by_expenditure
+                .entry(expenditure)
+                .or_insert(Resources::ZERO)
+                .add_assign(&spent);
+        }
         self.push_entry(LedgerEntry {
             tick,
             deity_id,
@@ -363,6 +392,12 @@ impl ResourceLedger {
             .entry(reason)
             .or_insert(Resources::ZERO);
         entry_tot.add_assign(&removed);
+        if deity_id == PLAYER_DEITY_ID {
+            self.player_by_removal
+                .entry(reason)
+                .or_insert(Resources::ZERO)
+                .add_assign(&removed);
+        }
         if log_recent {
             self.push_entry(LedgerEntry {
                 tick,

@@ -136,7 +136,7 @@ impl SimulationState {
         let u_idx = self.validate_dominated_universe(universe_id, deity_id)?;
         self.spend_for_action(
             deity_id,
-            ResourceExpenditure::GatewayOperation,
+            ResourceExpenditure::Exploration,
             cost,
             Some(universe_id),
             "Kozmik keşif",

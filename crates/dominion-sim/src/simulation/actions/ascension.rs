@@ -145,7 +145,7 @@ impl SimulationState {
             self.tick,
             &mut self.deities[d_idx].resources,
             deity_id,
-            ResourceSource::DivineHarvest,
+            ResourceSource::SoulConsecration,
             Resources::new(0, influence_gain, 0),
             None,
             deity_id == PLAYER_DEITY_ID,

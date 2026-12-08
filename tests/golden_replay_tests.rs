@@ -175,10 +175,13 @@ const GOLDEN_TICKS: u64 = 150;
 /// Re-recorded for Faz 10 (balance): ConsecrateSouls (soul-to-influence rite),
 /// dominion-focused rival archetypes (border expansion, rival-vs-rival sealing,
 /// rising hegemon tempo) and RivalDominion threats.
+/// Re-recorded for ledger labels (no rule change): Soul Offering influence gets
+/// its own source, scouting its own expenditure, and the ledger keeps
+/// player-only totals. The 100-seed balance table was identical before/after.
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0x32e949d4a4d43a03),
-    ("story-sandbox", 0x8d42d9348d572aed),
-    ("grandmaster", 0x6c2f2e405e36bfea),
+    ("default", 0x1534759ec307642f),
+    ("story-sandbox", 0xde7b14fab7cf7d65),
+    ("grandmaster", 0x7be7ff9bc9165463),
 ];
 
 #[test]

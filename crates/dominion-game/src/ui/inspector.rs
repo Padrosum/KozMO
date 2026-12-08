@@ -700,12 +700,13 @@ pub(super) fn refresh_right_inspector_text(
                 ResourceSource::UniversePassive,
                 ResourceSource::DiplomacyTribute,
                 ResourceSource::DivineHarvest,
+                ResourceSource::SoulConsecration,
                 ResourceSource::AnomalyDiscovery,
             ] {
                 let tot = runtime
                     .sim
                     .ledger
-                    .totals_by_source
+                    .player_by_source
                     .get(&src)
                     .copied()
                     .unwrap_or_default();
@@ -721,11 +722,13 @@ pub(super) fn refresh_right_inspector_text(
                 ResourceExpenditure::DivineAction,
                 ResourceExpenditure::PowerUnlock,
                 ResourceExpenditure::AscensionRitual,
+                ResourceExpenditure::Exploration,
+                ResourceExpenditure::GatewayOperation,
             ] {
                 let tot = runtime
                     .sim
                     .ledger
-                    .totals_by_expenditure
+                    .player_by_expenditure
                     .get(&exp)
                     .copied()
                     .unwrap_or_default();
@@ -745,7 +748,7 @@ pub(super) fn refresh_right_inspector_text(
                 let tot = runtime
                     .sim
                     .ledger
-                    .totals_by_removal
+                    .player_by_removal
                     .get(&rem)
                     .copied()
                     .unwrap_or_default();
