@@ -72,7 +72,7 @@ Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11
 - **Yaşayan harita.** Her tanrının toprağı haritada kendi mineral renginde boyanır; komşu topraklar arasında ortak sınır çizilir. Senin toprağın altın çift çizgiyle nabız atar, hâkim olduğun evrenlerde mührün durur.
 - **Okunur arayüz.** "Taş Oyma" tasarım dili: düz taş paneller, kemik rengi yazı, tek bir vurgu rengi. Kararlar ve gerekçeleri [`DESIGN.md`](DESIGN.md) dosyasında.
 - **1080p, 2K ve 4K.** Arayüz ve harita 1080p tasarım tuvalinden ekrana ölçeklenir; yazı boyutu ayarlardan büyütülebilir.
-- **Koddan üretilen görsel ve ses.** Tanrı mühürleri, mucize ikonları, gökyüzü ve tüm ses efektleri oyun açılırken koddan üretilir.
+- **Koddan üretilen görsel, ses ve müzik.** Tanrı mühürleri, mucize ikonları, gökyüzü, tüm ses efektleri ve arka plan müziği "Kozmik Sükûnet" oyun açılırken koddan üretilir. Müzik kodun içinde bestelenmiş özgün bir parçadır; kayıt ya da örnek ses kullanmaz.
 - **Deterministik simülasyon.** Aynı tohum aynı evreni üretir; simülasyon Bevy'den bağımsız bir kütüphanede çalışır ve kayıt testleriyle kilitlenmiştir.
 - **Güvenli kayıt.** Sürümlü kayıt biçimi, eski kayıtların otomatik dönüştürülmesi, atomik yazma ve 10 turda bir otomatik kayıt.
 - **Oyun içi Wiki.** Sekiz bölümlük ansiklopedi ve adım adım eğitici görevler (`F1`).
@@ -92,6 +92,7 @@ Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11
 | `M` | Harita katmanı |
 | `T` | Taş teması (Bazalt, Obsidyen, Kil, Kireçtaşı) |
 | `V` | Ses aç / kapat |
+| `B` | Arka plan müziği aç / kapat |
 | `F1` veya `H` | Wiki ve eğitici |
 | `F5` / `F9` | Hızlı kaydet / yükle |
 | `Shift+F9` | Otomatik kaydı yükle |

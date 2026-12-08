@@ -99,6 +99,7 @@ Haritadaki her evren kategorisi, yalnızca renkle değil özgün geometrik şekl
 * **`[M]`** veya **`◎ Katman`**: 4 analitik harita görünüm katmanı (`1. Standart Kozmos`, `2. İlahi Hâkimiyet & Bloklar`, `3. Ekonomi & Ruh Havuzu`, `4. İstikrar & Tehlike Isısı`) arasında geçiş yapar.
 * **`[T]`** veya **`❖ Tema`**: 4 kozmik atmosfer teması (`Safir Mor`, `Zümrüt Yeşim`, `Kızıl Kehribar`, `Ebedi Mermer`) arasında geçiş yapar.
 * **`[V]`** veya **`♪ Ses`**: Bellek içi çok-harmonikli **Prosedürel Kozmik Ses Sentezleyicisini** açar veya kapatır.
+* **`[B]`** veya **`♫ Müzik`**: Arka plan müziği **"Kozmik Sükûnet"**i açar veya kapatır. Müzik, oyunun kodunda bestelenen ve açılışta sentezlenen 128 saniyelik kesintisiz bir ortam parçasıdır (pad, bas, FM çanları, kozmik rüzgâr); telifsizdir. Ses kapalıyken (`V`) müzik de susar.
 * **`[F1]`** veya **`[H]`**: Oyun içi **KozMO Wiki ve Ansiklopedi** sekmesini açar.
 * **`[Space]`**: Zamanı duraklatır / devam ettirir.
 * **`[1]` / `[2]` / `[3]`**: Simülasyon hızını `1x` / `2x` / `5x` yapar.

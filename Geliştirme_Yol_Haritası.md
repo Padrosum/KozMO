@@ -336,10 +336,15 @@ Kaynak: [`docs/denge/ekonomi-denge-analizi-2026-12-08.md`](docs/denge/ekonomi-de
 | Dengeli | %95 (136) | %100 (121) | %96 (141) | %100 (95) | %98 |
 | Zor | %44 (234) | %76 (199) | %43 (240) | %79 (169) | %100 |
 
+### Sonradan çözülenler (aynı gün)
+
+- **Yaratım eşiği 17 → 27:** 17 evrene 60–90. turda ulaşılıyordu, zaferi ağacın üç gücü belirliyordu. 27'de iki koşul da bağlayıcı: Dengeli medyanı 95 → 118 tur (Hâkimiyet 121), Zor 169 → 195 (Hâkimiyet 199), kazanma oranları korunuyor.
+- **"Nüfuz 100'de doyuyor" yanlıştı:** Toplam 160'ı aşınca nüfuz normalize ediliyor. Test: kehanet, 100'deki bir rakibi en çok 5 seferde geçiyor.
+- **Hikâye bilinçli olarak değişmedi:** Rakip gelirini 1,0'a çıkarmak dahil hiçbir kaldıraç usta botların %100'ünü değiştirmedi. Usta oyuncunun Hikâye'de kazanması bu düzeyin amacına uygun; pasif oyuncu yine %90 kaybediyor.
+- **Hamle kullanımı sayacı:** Oyuncunun başarılı hamleleri Türkçe adlarıyla sayılıyor, kayıtta saklanıyor (yalnız yerel) ve Zafer sekmesinde en sık 8 hamle gösteriliyor. Hamle çeşitliliği kararı gerçek oyun verisiyle verilecek.
+- **Arka plan müziği "Kozmik Sükûnet":** `audio/music.rs`. Kodun içinde bestelenmiş 128 saniyelik kesintisiz döngü: Re minör/Dor akor dizisi, nefes alan pad, bas, FM çan melodisi, kozmik rüzgâr ve stereo yankı. Açılışta ayrı bir iş parçacığında render ediliyor (release'te ~2,4 sn), 4 sn'de yükseliyor, efektlerin altında duruyor. `B` ya da menüden açılıp kapanıyor. Telifsiz: örnek ses ya da kayıt yok. Dışa aktarma: `KOZMO_MUSIC_WAV=yol.wav cargo test -p dominion-game --release music_export -- --ignored`.
+
 ### Açık kalanlar
 
-- **Hikâye fazla kolay:** Bütün botlar %100 kazanıyor.
-- **Yaratım en hızlı yol:** Dengeli'de 95 tura karşılık Hâkimiyet 121, Aşkınlık 141. Gereken evren sayısını 17'den 20'ye ya da 22'ye çıkarmak sonucu değiştirmedi; hızı başka koşullar belirliyor.
-- **Nüfuz 100'de doyuyor:** Rakibin 99–100 nüfuzla tuttuğu evren yalnız kehanetle geri alınamıyor; rakibi zayıflatmak (`SmiteRivalInfluence`) gerekiyor. Oyuncuya bunun açıkça söylenip söylenmediğine bakılmalı.
-- **Hamle çeşitliliği:** Kutsal savaş, pakt, hediye, haraç, isyan, enerji, geçit kapama, odak ve öz çıkarma denge botunun aday listesinde yok. Gerçek oyundan kullanım verisi gerekiyor.
+- **Hamle çeşitliliği:** Sayaçtan gelecek gerçek oyun verisi bekleniyor.
 - **Ruh yine birikiyor:** Sunu birikimi her seferinde eritse de stok gelirle orantılı bir dengede kalıyor (Dengeli'de 150. turda ~27 bin).

@@ -140,6 +140,7 @@ pub(super) enum UiAction {
     CycleUiTheme,
     CycleMapOverlayMode,
     ToggleAudio,
+    ToggleMusic,
     ToggleBackgroundOptimization,
     ExitGame,
     // Time & Save

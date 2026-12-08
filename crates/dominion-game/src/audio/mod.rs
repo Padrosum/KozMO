@@ -11,13 +11,19 @@ use std::{
     time::Duration,
 };
 
+pub mod music;
+
 pub struct CosmicAudioPlugin;
 
 impl Plugin for CosmicAudioPlugin {
     fn build(&self, app: &mut App) {
         app.add_audio_source::<CosmicSynthAsset>()
-            .add_systems(Startup, setup_procedural_synth_bank)
-            .add_systems(Update, play_pending_cosmic_sfx);
+            .add_audio_source::<music::MusicAsset>()
+            .add_systems(
+                Startup,
+                (setup_procedural_synth_bank, music::start_music_render),
+            )
+            .add_systems(Update, (play_pending_cosmic_sfx, music::drive_music));
     }
 }
 

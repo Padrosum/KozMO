@@ -207,7 +207,13 @@ fn spawn_main_menu_content(menu: &mut ChildSpawnerCommands, player_sigil: Handle
                 UiAction::ToggleBackgroundOptimization,
                 BtnW::Half,
             );
-            spawn_action_btn(row, "♪ Ses Aç/Kapat (V)", UiAction::ToggleAudio, BtnW::Full);
+            spawn_action_btn(row, "♪ Ses Aç/Kapat (V)", UiAction::ToggleAudio, BtnW::Half);
+            spawn_action_btn(
+                row,
+                "♫ Müzik Aç/Kapat (B)",
+                UiAction::ToggleMusic,
+                BtnW::Half,
+            );
         });
     });
 

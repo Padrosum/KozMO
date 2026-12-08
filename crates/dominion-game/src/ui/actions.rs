@@ -50,6 +50,9 @@ pub(super) fn on_ui_button_activate(
         UiAction::ToggleAudio => {
             runtime.toggle_audio();
         }
+        UiAction::ToggleMusic => {
+            runtime.toggle_music();
+        }
         UiAction::ToggleBackgroundOptimization => {
             runtime.sim.enable_background_optimization =
                 !runtime.sim.enable_background_optimization;
@@ -683,7 +686,7 @@ pub(super) fn on_ui_button_activate(
 
     // Trigger procedural synthesizer feedback tailored to the action category
     let sfx_kind = match action {
-        UiAction::ToggleAudio | UiAction::CycleMapOverlayMode => None,
+        UiAction::ToggleAudio | UiAction::ToggleMusic | UiAction::CycleMapOverlayMode => None,
         UiAction::SpreadProphecy
         | UiAction::EnlightenCivilizations
         | UiAction::SendDivineGift
@@ -740,6 +743,7 @@ pub(super) fn is_action_currently_selected(action: &UiAction, runtime: &GameRunt
         UiAction::StartScenario(idx) => runtime.active_scenario_index == *idx,
         UiAction::ToggleMainMenuSettings => runtime.main_menu_settings_open,
         UiAction::ToggleAudio => runtime.audio_enabled,
+        UiAction::ToggleMusic => runtime.audio_enabled && runtime.music_enabled,
         UiAction::FocusSelectedUniverse => {
             runtime.sim.focused_universe_id == Some(runtime.selected_universe_id)
         }

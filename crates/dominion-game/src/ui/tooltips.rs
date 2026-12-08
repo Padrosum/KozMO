@@ -208,6 +208,18 @@ pub(super) fn describe_ui_action_tooltip(action: UiAction, runtime: &GameRuntime
                 if runtime.audio_enabled { "AÇIK" } else { "KAPALI" }
             )
         }
+        UiAction::ToggleMusic => {
+            format!(
+                "Arka plan müziği \"Kozmik Sükûnet\" (Kısayol: B · Durum: {})\nOyunun kendi kodunda bestelenen ve açılışta sentezlenen, kesintisiz dönen 128 saniyelik ortam müziği: yumuşak pad, bas, FM çanları ve kozmik rüzgâr. Kayıt ya da örnek ses kullanmaz; telifsizdir.",
+                if !runtime.audio_enabled {
+                    "SES KAPALI"
+                } else if runtime.music_enabled {
+                    "AÇIK"
+                } else {
+                    "KAPALI"
+                }
+            )
+        }
         UiAction::ToggleBackgroundOptimization => {
             "Uzak evren arka plan optimizasyonu\nOdak dışındaki uzak evrenlerin simülasyonunu deterministik toplu adımlarla çalıştırarak 60 evrende yüksek FPS ve düşük işlemci kullanımı sağlar.".to_string()
         }

@@ -17,3 +17,4 @@
 | `assets/art/ui/*.svg` | KozMO / Eternal Dominion Projesi (Özgün Geometrik Vektör) | CC-BY-SA-4.0 / GPL-3.0-or-later | 2026-10-22 | Ruh, Nüfuz ve Kozmik Öz kaynak sembolleri |
 | `assets/art/logos/*.svg` | KozMO / Eternal Dominion Projesi (Özgün Geometrik Vektör) | CC-BY-SA-4.0 / GPL-3.0-or-later | 2026-10-22 | KozMO ana mühür logosu |
 | `docs/screenshots/*.png` | KozMO / Eternal Dominion Projesi (oyun içi ekran görüntüleri) | CC-BY-SA-4.0 / GPL-3.0-or-later | 2026-10-30 | README tanıtımı için gerçek oyun içi görüntüler (1600 px, optimize PNG) |
+| `crates/dominion-game/src/audio/music.rs` (çalışma anında üretilir, dosya yok) | KozMO / Eternal Dominion Projesi (özgün prosedürel beste, Asya ile kodlandı) | Projenin lisansı (CC-BY-SA-4.0 / GPL-3.0-or-later) | 2026-12-08 | Arka plan müziği "Kozmik Sükûnet": 128 sn kesintisiz döngü; akor dizisi, melodi ve bütün sesler koddan sentezlenir, örnek ses, kayıt ya da üçüncü taraf malzeme içermez |

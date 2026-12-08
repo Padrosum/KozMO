@@ -255,6 +255,8 @@ pub struct GameRuntimeState {
     pub pending_sfx: Vec<CosmicSfxKind>,
     pub audio_enabled: bool,
     pub audio_volume: f32,
+    /// Procedural background music ("Kozmik Sükûnet"); also needs `audio_enabled`.
+    pub music_enabled: bool,
     pub ui_resource_flash_timer: f32,
     pub ui_banner_flash_timer: f32,
 }
@@ -306,6 +308,7 @@ impl Default for GameRuntimeState {
             pending_sfx: Vec::new(),
             audio_enabled: true,
             audio_volume: 0.65,
+            music_enabled: true,
             ui_resource_flash_timer: 0.0,
             ui_banner_flash_timer: 0.0,
         }
@@ -460,6 +463,18 @@ impl GameRuntimeState {
         if self.audio_enabled {
             self.pending_sfx.push(kind);
         }
+    }
+
+    pub fn toggle_music(&mut self) {
+        self.music_enabled = !self.music_enabled;
+        self.play_sfx(CosmicSfxKind::UiClick);
+        self.status_message = if !self.audio_enabled {
+            "Müzik için önce sesi aç (V).".to_string()
+        } else if self.music_enabled {
+            "Arka plan müziği \"Kozmik Sükûnet\": AÇIK (Kısayol: B)".to_string()
+        } else {
+            "Arka plan müziği: KAPALI (Kısayol: B)".to_string()
+        };
     }
 
     pub fn toggle_audio(&mut self) {
@@ -1099,5 +1114,7 @@ fn handle_simulation_hotkeys(
         runtime.cycle_map_overlay_mode();
     } else if keys.just_pressed(KeyCode::KeyV) {
         runtime.toggle_audio();
+    } else if keys.just_pressed(KeyCode::KeyB) {
+        runtime.toggle_music();
     }
 }
