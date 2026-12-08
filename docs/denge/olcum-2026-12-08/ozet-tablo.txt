@@ -1,0 +1,34 @@
+KozMO balance: 100 seeds x 600 max turns, scenario mode, up to 6 actions/turn for bots
+difficulty   policy     dom% trans% creat% defeat% ongoing% med.turn   act/t    dom   full  rival  us/turn     runs
+story        passive     0.0    0.0    0.0    90.0     10.0      214    0.00    0.0    0.0   28.0     21.3      100
+                      win turn - | loss turn 214 | losses: rival ascension 58 / rival dominion 32 / eliminated 0 | first rival ritual 48 (100 runs) | powers 0.0
+story        bot        99.0    1.0    0.0     0.0      0.0      109    2.16   40.0   39.2    6.9     27.0      100
+                      win turn 109 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 53 (98 runs) | powers 10.4
+story        dom       100.0    0.0    0.0     0.0      0.0       92    1.97   40.0   38.8    6.6     26.8      100
+                      win turn 92 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 50 (94 runs) | powers 11.1
+story        trans      20.0   80.0    0.0     0.0      0.0      136    2.22   42.2   41.8    5.7     27.6      100
+                      win turn 136 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 54 (99 runs) | powers 10.4
+story        creat       0.0    0.0   47.0     0.0     53.0       91    5.06   17.2   16.9   14.4     23.8      100
+                      win turn 91 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 48 (98 runs) | powers 5.8
+balanced     passive     0.0    0.0    0.0    95.0      5.0      202    0.00    0.0    0.0   26.6     25.5      100
+                      win turn - | loss turn 202 | losses: rival ascension 70 / rival dominion 25 / eliminated 0 | first rival ritual 36 (100 runs) | powers 0.0
+balanced     bot        50.0   48.0    1.0     1.0      0.0      143    2.30   34.6   34.2    9.4     30.8      100
+                      win turn 143 | loss turn 197 | losses: rival ascension 1 / rival dominion 0 / eliminated 0 | first rival ritual 38 (100 runs) | powers 10.6
+balanced     dom       100.0    0.0    0.0     0.0      0.0      129    2.08   39.3   38.3    7.9     31.0      100
+                      win turn 129 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 38 (100 runs) | powers 13.4
+balanced     trans      18.0   80.0    0.0     2.0      0.0      145    2.34   31.4   31.2   10.6     31.3      100
+                      win turn 145 | loss turn 197 | losses: rival ascension 1 / rival dominion 1 / eliminated 0 | first rival ritual 38 (100 runs) | powers 10.2
+balanced     creat       0.0    0.0   40.0     0.0     60.0      277    5.11   15.5   15.2   16.8     27.0      100
+                      win turn 277 | loss turn - | losses: rival ascension 0 / rival dominion 0 / eliminated 0 | first rival ritual 38 (100 runs) | powers 6.0
+grandmaster  passive     0.0    0.0    0.0   100.0      0.0      172    0.00    0.0    0.0   29.7     32.1      100
+                      win turn - | loss turn 172 | losses: rival ascension 60 / rival dominion 40 / eliminated 0 | first rival ritual 30 (100 runs) | powers 0.0
+grandmaster  bot         5.0   18.0    0.0    57.0     20.0      226    1.71    6.0    5.9   27.7     33.4      100
+                      win turn 262 | loss turn 212 | losses: rival ascension 29 / rival dominion 28 / eliminated 0 | first rival ritual 30 (100 runs) | powers 7.8
+grandmaster  dom        63.0    0.0    0.0    35.0      2.0      221    1.83   24.8   24.2   16.4     35.6      100
+                      win turn 234 | loss turn 202 | losses: rival ascension 19 / rival dominion 16 / eliminated 0 | first rival ritual 30 (100 runs) | powers 11.5
+grandmaster  trans       0.0   21.0    0.0    60.0     19.0      242    1.70    5.2    5.2   28.5     33.8      100
+                      win turn 281 | loss turn 236 | losses: rival ascension 28 / rival dominion 32 / eliminated 0 | first rival ritual 30 (100 runs) | powers 7.5
+grandmaster  creat       0.0    0.0    9.0    24.0     67.0      201    3.86    8.9    8.8   20.9     32.6      100
+                      win turn 374 | loss turn 199 | losses: rival ascension 15 / rival dominion 9 / eliminated 0 | first rival ritual 30 (100 runs) | powers 4.9
+
+dom/full = player's dominated / full-allegiance universes at the end; rival = strongest rival's dominated universes; us/turn = step_tick cost only.

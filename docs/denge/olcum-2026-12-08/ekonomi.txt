@@ -1,0 +1,826 @@
+== econ story passive
+  runs 100 | ended 90 (avg end turn 246) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       818    234    72  (100 runs)
+    t25       998    273    81  (100 runs)
+    t50      1242    359    96  (100 runs)
+    t100     1696    537   122  (100 runs)
+    t150     2091    703   148  (95 runs)
+    t200     2489    870   174  (65 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24      582    145    21 |       0      0     0 |       5      1     0  (100 runs)
+    t 25-49      244     90    15 |       0      0     0 |       0      0     0  (100 runs)
+    t 50-74      233     90    13 |       0      0     0 |       0      0     0  (100 runs)
+    t 75-99      222     88    14 |       0      0     0 |       0      0     0  (100 runs)
+    t100-124     213     85    12 |       0      0     0 |       0      0     0  (100 runs)
+    t125-149     208     84    13 |       0      0     0 |       0      0     0  (96 runs)
+    t150-174     146     73    12 |       0      0     0 |       0      0     0  (95 runs)
+    t175-199     134     67    12 |       0      0     0 |       0      0     0  (90 runs)
+    t200-224     127     64    10 |       0      0     0 |       0      0     0  (65 runs)
+    t225-249     134     67    12 |       0      0     0 |       0      0     0  (47 runs)
+    t250-274     136     68    11 |       0      0     0 |       0      0     0  (39 runs)
+    t275-299     143     72    12 |       0      0     0 |       0      0     0  (31 runs)
+    t300-324     137     68    11 |       0      0     0 |       0      0     0  (28 runs)
+    t325-349     401     76    13 |       0      0     0 |       0      0     0  (23 runs)
+    t350-374     452     79    13 |       0      0     0 |       0      0     0  (21 runs)
+    t375-399     484     78    13 |       0      0     0 |       0      0     0  (19 runs)
+    t400-424     510     79    12 |       0      0     0 |       0      0     0  (18 runs)
+    t425-449     551     82    14 |       0      0     0 |       0      0     0  (17 runs)
+    t450-474     427     68    12 |       0      0     0 |       0      0     0  (17 runs)
+    t475-499     147     74    13 |       0      0     0 |       0      0     0  (14 runs)
+    t500-524     150     75    12 |       0      0     0 |       0      0     0  (13 runs)
+    t525-549     149     75    13 |       0      0     0 |       0      0     0  (13 runs)
+    t550-574     138     69    11 |       0      0     0 |       0      0     0  (12 runs)
+    t575-599     150     75    13 |       0      0     0 |       0      0     0  (10 runs)
+  income by source (per run):
+    MortalDeaths                   668      0     0
+    FaithDevotion                  497     85     0
+    UniversePassive               1690    897   151
+    AnomalyDiscovery                 8      1     3
+  spend by category (per run):
+  removed by reason (per run):
+    UniverseCollapse                 3      1     0
+    RebellionSchism                  1      1     0
+    UpkeepDecay                      0      0     0
+  transfers in       0      0     0 | out       0     55     0
+== econ story bot
+  runs 100 | ended 100 (avg end turn 110) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1902     62    69  (100 runs)
+    t25      3430    119   142  (100 runs)
+    t50      6778    170   227  (100 runs)
+    t100    14874    393   319  (73 runs)
+    t150    24690   1124  1134  (5 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     9703   1713   284 |    6507   1686   202 |     185     58     0  (100 runs)
+    t 25-49    15594   2921   399 |   12098   2811   314 |     156     63     0  (100 runs)
+    t 50-74    20426   3960   527 |   17352   3922   522 |      79     37     0  (100 runs)
+    t 75-99    26565   4617   549 |   24576   5042   625 |      85     45     0  (100 runs)
+    t100-124   22905   3123   379 |   19920   3812   482 |      59     32     0  (72 runs)
+    t125-149   23221   2514   341 |   23383   2871   328 |      45     25     0  (15 runs)
+    t150-174   20451   1340   274 |   17090   3422   979 |      11      8     0  (2 runs)
+  income by source (per run):
+    InitialGrant                   359    100    85
+    MortalDeaths                 19107      0     0
+    FaithDevotion                26969   5548    73
+    UniversePassive                708   9126  1572
+    DivineHarvest                45361   1053   288
+    AnomalyDiscovery               167     36    70
+  spend by category (per run):
+    DivineAction                 69279  13045   517
+    PowerUnlock                   4859   1899   777
+    GatewayOperation               181    149    16
+    UniverseCreation               216     93    68
+    AscensionRitual               4190   1326   603
+    SignatureMiracle                 0    194    97
+  removed by reason (per run):
+    UniverseCollapse               335     67     0
+    RebellionSchism                103     69     0
+    UpkeepDecay                    117     94     0
+  transfers in    8602   1634   261 | out       0     32     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      118.7       73     91     0
+    HarvestSouls         48.7        0     25     0
+    ResolveDilemma       14.7        0      0     0
+    UnlockPower          10.4      468    183    75
+    SignatureMiracle      9.7        0     20    10
+    ScoutRegion           8.5       14     14     0
+    ConsecrateSouls       8.4     6989      0     0
+    AdvanceRitual         7.1      591    187    85
+    ReshapeDomain         4.7       27     12    10
+    SealDeity             3.4      600    280   150
+    StabilizeReality      2.0       44     18    10
+    OpenGateway           1.8       35     17     9
+    DisruptRitual         0.1      220    110    45
+== econ story dom
+  runs 100 | ended 100 (avg end turn 95) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1897     62    70  (100 runs)
+    t25      3752    120   181  (100 runs)
+    t50      7391    191   354  (100 runs)
+    t100    16973    437   560  (35 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     9701   1740   287 |    6185   1711   166 |     184     58     0  (100 runs)
+    t 25-49    15917   3065   417 |   12132   2930   245 |     154     64     0  (100 runs)
+    t 50-74    20195   4236   556 |   16615   4415   618 |     110     48     0  (100 runs)
+    t 75-99    17432   3538   439 |   15317   4100   581 |      93     45     0  (92 runs)
+    t100-124   14992   2541   330 |   15516   3058   487 |      50     28     0  (34 runs)
+    t125-149   17001   2655   424 |   21207   5153   971 |      19      9     0  (4 runs)
+  income by source (per run):
+    InitialGrant                   333    100    74
+    MortalDeaths                 16111      0     0
+    FaithDevotion                22393   4532    62
+    UniversePassive                611   7792  1408
+    DivineHarvest                28030    813   192
+    AnomalyDiscovery               146     29    56
+    DiplomacyTribute                 2      1     0
+  spend by category (per run):
+    DivineAction                 48790  11338   624
+    PowerUnlock                   6128   2406  1031
+    GatewayOperation               167    138    15
+    UniverseCreation                62     25    15
+    SignatureMiracle                 0    167    84
+  removed by reason (per run):
+    UniverseCollapse               354     71     0
+    RebellionSchism                 71     47     0
+    UpkeepDecay                    127    103     0
+  transfers in    7745   1554   299 | out       0     32     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy       98.9       75     94     0
+    HarvestSouls         35.6        0     25     0
+    ResolveDilemma       12.3        0      0     0
+    UnlockPower          11.1      551    216    93
+    SignatureMiracle      8.3        0     20    10
+    ScoutRegion           7.6       14     14     0
+    ConsecrateSouls       6.6     5860      0     0
+    SealDeity             4.2      600    280   150
+    OpenGateway           1.8       32     16     8
+    StabilizeReality      1.4       44     18    11
+    DisruptRitual         0.0      220    110    45
+== econ story trans
+  runs 100 | ended 100 (avg end turn 133) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1902     62    69  (100 runs)
+    t25      3428    120   141  (100 runs)
+    t50      6676    167   226  (100 runs)
+    t100    16754    330   581  (98 runs)
+    t150    24335    384  1316  (10 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     9698   1713   283 |    6506   1686   201 |     185     58     0  (100 runs)
+    t 25-49    15478   2910   390 |   12069   2798   306 |     160     64     0  (100 runs)
+    t 50-74    20558   3938   525 |   16668   3798   436 |      79     36     0  (100 runs)
+    t 75-99    32882   4978   622 |   26411   4876   354 |      81     43     0  (100 runs)
+    t100-124   43078   4976   632 |   36987   4897   312 |      84     50     0  (98 runs)
+    t125-149   30488   2924   385 |   27508   3052   293 |      61     37     0  (82 runs)
+    t150-174   22568   1633   226 |   20148   2039   313 |      14      7     0  (7 runs)
+  income by source (per run):
+    InitialGrant                   351    100    81
+    MortalDeaths                 25332      0     0
+    FaithDevotion                35736   7311    88
+    UniversePassive                819  12042  1977
+    DivineHarvest                84956   1431   542
+    AnomalyDiscovery               217     44    82
+  spend by category (per run):
+    DivineAction                110513  16255    15
+    PowerUnlock                   4821   1883   769
+    GatewayOperation               300    231    34
+    UniverseCreation               117     47    28
+    AscensionRitual               6118   1944   898
+    SignatureMiracle                 0    241   121
+  removed by reason (per run):
+    UniverseCollapse               360     72     0
+    RebellionSchism                121     81     0
+    UpkeepDecay                    157    128     0
+  transfers in       0      0     0 | out       0     31     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      146.9       79     98     0
+    HarvestSouls         70.3        0     25     0
+    ResolveDilemma       17.5        0      0     0
+    ScoutRegion          13.0       12     12     0
+    SignatureMiracle     12.1        0     20    10
+    ConsecrateSouls      10.4     9523      0     0
+    UnlockPower          10.4      465    182    74
+    AdvanceRitual         9.5      644    205    94
+    OpenGateway           5.0       28     14     7
+    StabilizeReality      2.7       43     18    10
+    DisruptRitual         0.3      220    110    45
+== econ story creat
+  runs 100 | ended 47 (avg end turn 151) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1393     77    37  (100 runs)
+    t25      2903    341    23  (100 runs)
+    t50      8381   1531    55  (100 runs)
+    t100    35849   5818   677  (71 runs)
+    t150    94120  12899  2256  (64 runs)
+    t200   189063  22462  3700  (62 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     5191   1624   207 |    2618   1400   244 |      90     29     0  (100 runs)
+    t 25-49     9022   3051   213 |    3501   1791   182 |      43     22     0  (100 runs)
+    t 50-74    12839   3912   368 |    2782   2216   236 |      14      8     0  (100 runs)
+    t 75-99    17959   4704   622 |    3265   2722   234 |      17     11     0  (92 runs)
+    t100-124   26886   6122   773 |    3022   3089    35 |      25     16     0  (71 runs)
+    t125-149   35024   6987   795 |    3135   3202    41 |      21     14     0  (66 runs)
+    t150-174   44329   7802   775 |    3376   3442    55 |      16     11     0  (64 runs)
+    t175-199   57766   8884   781 |    3533   3573    68 |      17     12     0  (62 runs)
+    t200-224   75002   9979   791 |    3525   3547    72 |      18     11     0  (62 runs)
+    t225-249   96450  11141   768 |    3569   3618    74 |      17     10     0  (62 runs)
+    t250-274  114948  11787   776 |    3651   3706    76 |      17     10     0  (61 runs)
+    t275-299  126980  12030   788 |    3632   3702    73 |      21     13     0  (60 runs)
+    t300-324  131364  11667   770 |    3602   3662    74 |      23     14     0  (60 runs)
+    t325-349  133826  11213   767 |    3668   3742    70 |      17     11     0  (59 runs)
+    t350-374  135930  10770   783 |    3643   3666    78 |      14      9     0  (58 runs)
+    t375-399  135874  10388   779 |    3703   3721    80 |      15     10     0  (57 runs)
+    t400-424  136047  10015   776 |    3740   3783    78 |      14      9     0  (57 runs)
+    t425-449  134031   9505   790 |    3708   3747    78 |      16     11     0  (57 runs)
+    t450-474  131805   8983   767 |    3692   3730    79 |      16     11     0  (57 runs)
+    t475-499  133003   8676   780 |    3717   3739    81 |      20     13     0  (56 runs)
+    t500-524  129548   8335   776 |    3661   3678    83 |      14      9     0  (56 runs)
+    t525-549  131917   8397   782 |    3732   3759    82 |      13      9     0  (54 runs)
+    t550-574  132669   8368   778 |    3750   3788    81 |      19     12     0  (54 runs)
+    t575-599  130272   8137   777 |    3679   3713    79 |      18     12     0  (54 runs)
+  income by source (per run):
+    InitialGrant                   140     25    20
+    MortalDeaths                760106      0     0
+    FaithDevotion               528758  85483   235
+    UniversePassive              16152  39108 10028
+    DivineHarvest                    0    107     0
+    AnomalyDiscovery               804    157   320
+  spend by category (per run):
+    DivineAction                 19643  18582   800
+    PowerUnlock                   3018   1195   551
+    GatewayOperation             30617  30596    11
+    UniverseCreation              1052    462   342
+    SignatureMiracle                 0     30    15
+  removed by reason (per run):
+    UniverseCollapse               104     21     0
+    RebellionSchism                227    151     0
+    UpkeepDecay                     41     34     0
+  transfers in       0      0     0 | out       0    399     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    ScoutRegion        1528.7       20     20     0
+    SpreadProphecy      337.3       39     49     0
+    ResolveDilemma       47.0        0      0     0
+    DisruptRitual        17.8      220    110    45
+    ReshapeDomain        16.7       44     20    16
+    UnlockPower           5.8      517    205    94
+    StabilizeReality      5.2       63     26    15
+    BestowMiracle         4.5       60     25     0
+    SignatureMiracle      1.5        0     20    10
+    OpenGateway           1.1       40     20    10
+    ConsecrateSouls       1.0     2178      0     0
+== econ balanced passive
+  runs 100 | ended 95 (avg end turn 234) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       576    179    48  (100 runs)
+    t25       712    228    56  (100 runs)
+    t50       968    320    71  (100 runs)
+    t100     1381    488    97  (99 runs)
+    t150     1685    639   123  (95 runs)
+    t200     1945    782   148  (57 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24      414    115    16 |       0      0     0 |       1      0     0  (100 runs)
+    t 25-49      255     91    15 |       0      0     0 |       0      0     0  (100 runs)
+    t 50-74      232     88    13 |       0      0     0 |       0      0     0  (100 runs)
+    t 75-99      176     79    13 |       0      0     0 |       0      0     0  (100 runs)
+    t100-124     154     75    12 |       0      0     0 |       0      0     0  (99 runs)
+    t125-149     149     74    13 |       0      0     0 |       0      0     0  (97 runs)
+    t150-174     144     72    12 |       0      0     0 |       0      0     0  (95 runs)
+    t175-199     131     65    11 |       0      0     0 |       0      0     0  (78 runs)
+    t200-224     118     59     9 |       0      0     0 |       0      0     0  (53 runs)
+    t225-249     139     69    12 |       0      0     0 |       0      0     0  (36 runs)
+    t250-274     144     72    12 |       0      0     0 |       0      0     0  (29 runs)
+    t275-299     139     69    12 |       0      0     0 |       0      0     0  (26 runs)
+    t300-324     138     69    11 |       0      0     0 |       0      0     0  (19 runs)
+    t325-349     144     72    12 |       0      0     0 |       0      0     0  (16 runs)
+    t350-374     149     75    12 |       0      0     0 |       0      0     0  (15 runs)
+    t375-399     150     75    13 |       0      0     0 |       0      0     0  (14 runs)
+    t400-424     137     69    11 |       0      0     0 |       0      0     0  (14 runs)
+    t425-449     140     70    12 |       0      0     0 |       0      0     0  (11 runs)
+    t450-474     150     75    12 |       0      0     0 |       0      0     0  (10 runs)
+    t475-499     138     69    12 |       0      0     0 |       0      0     0  (10 runs)
+    t500-524     150     75    12 |       0      0     0 |       0      0     0  (8 runs)
+    t525-549     136     68    12 |       0      0     0 |       0      0     0  (8 runs)
+    t550-574     150     75    12 |       0      0     0 |       0      0     0  (6 runs)
+    t575-599     132     66    12 |       0      0     0 |       0      0     0  (6 runs)
+  income by source (per run):
+    MortalDeaths                   205      0     0
+    FaithDevotion                  272     45     0
+    UniversePassive               1516    786   131
+    AnomalyDiscovery                 7      1     2
+  spend by category (per run):
+  removed by reason (per run):
+    UniverseCollapse                 1      0     0
+    RebellionSchism                  0      0     0
+    UpkeepDecay                      0      0     0
+  transfers in       0      0     0 | out       0     16     0
+== econ balanced bot
+  runs 100 | ended 100 (avg end turn 152) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1607     53    69  (100 runs)
+    t25      2683     95   123  (100 runs)
+    t50      4887    154   226  (100 runs)
+    t100    11690    450   324  (99 runs)
+    t150    29924    666   525  (40 runs)
+    t200    54842    898   429  (7 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     7668   1502   250 |    5133   1492   166 |     152     44     0  (100 runs)
+    t 25-49    12488   2517   330 |   10143   2407   227 |     141     52     0  (100 runs)
+    t 50-74    16858   3418   427 |   14629   3338   426 |      50     22     0  (100 runs)
+    t 75-99    25137   4483   494 |   21895   4460   462 |      52     27     0  (100 runs)
+    t100-124   39119   5068   543 |   34103   5485   465 |      65     37     0  (99 runs)
+    t125-149   39082   3925   436 |   34304   4373   409 |      55     33     0  (89 runs)
+    t150-174   23167   2210   219 |   18666   2581   267 |      20     10     0  (36 runs)
+    t175-199   54487   3395   306 |   29349   3461   373 |      33     15     0  (9 runs)
+    t200-224  125212   3834   317 |   31082   4385   329 |      32     19     0  (7 runs)
+    t225-249   84863   3392   329 |   31000   4979   431 |      32     20     0  (5 runs)
+    t250-274    8174   1215    77 |    8812   1260   122 |       2      1     0  (2 runs)
+    t275-299   17810   1984    88 |    3942   1293   113 |       0      0     0  (2 runs)
+    t300-324   22566   2452   132 |    3554   1524   163 |       3      2     0  (2 runs)
+    t325-349   46282   3640   208 |    5114   2296   220 |       4      3     0  (2 runs)
+    t350-374   25570   2088   107 |   17480   1708   173 |       0      0     0  (2 runs)
+    t375-399   50992   2637    67 |    8730   1734    45 |      15     10     0  (1 runs)
+    t400-424   63189   3542    95 |    1865   1988    90 |      12      8     0  (1 runs)
+    t425-449   62059   3580    81 |    1385   1715     0 |       0      0     0  (1 runs)
+    t450-474   66072   2884   107 |    2380   2003   177 |      63     42     0  (1 runs)
+    t475-499   83132   3925   216 |    3125   2889   185 |      54     36     0  (1 runs)
+    t500-524  100380   4853   262 |    2815   2510   185 |      18     12     0  (1 runs)
+    t525-549   42148   2321   119 |    2140   1666   185 |       6      3     0  (1 runs)
+  income by source (per run):
+    InitialGrant                   355    100    83
+    MortalDeaths                 34491      0     0
+    FaithDevotion                44862   8793   100
+    UniversePassive                997  12017  1958
+    DivineHarvest                88112   1491   379
+    AnomalyDiscovery               185     35    71
+  spend by category (per run):
+    DivineAction                118553  18653   360
+    PowerUnlock                   5327   2086   872
+    GatewayOperation               222    185    18
+    UniverseCreation               233    102    79
+    AscensionRitual               5846   1857   856
+    SignatureMiracle                 0    240   120
+  removed by reason (per run):
+    UniverseCollapse               290     58     0
+    RebellionSchism                146     97     0
+    UpkeepDecay                     88     65     0
+  transfers in   14075   2139   210 | out       0      1     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      206.7       64     80     0
+    HarvestSouls         53.4        0     25     0
+    ResolveDilemma       20.1        0      0     0
+    ConsecrateSouls      12.7     8153      0     0
+    SignatureMiracle     12.0        0     20    10
+    ScoutRegion          11.1       13     13     0
+    UnlockPower          10.6      501    196    82
+    AdvanceRitual         9.2      637    202    93
+    ReshapeDomain         6.6       27     12    10
+    DisruptRitual         2.9      220    110    45
+    OpenGateway           2.3       31     16     8
+    SealDeity             1.5      600    280   150
+    StabilizeReality      1.3       42     17    10
+== econ balanced dom
+  runs 100 | ended 100 (avg end turn 133) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1607     53    69  (100 runs)
+    t25      2827    104   150  (100 runs)
+    t50      5726    168   321  (100 runs)
+    t100    16152    784   421  (95 runs)
+    t150    50573   2693   726  (21 runs)
+    t200   142550  12668   212  (1 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     7706   1517   253 |    5025   1497   142 |     154     45     0  (100 runs)
+    t 25-49    12593   2604   333 |    9564   2491   163 |     131     49     0  (100 runs)
+    t 50-74    17003   3780   455 |   14207   3694   389 |      58     26     0  (100 runs)
+    t 75-99    20034   4843   509 |   16260   4978   634 |      78     37     0  (100 runs)
+    t100-124   25555   5162   644 |   17805   5477   689 |      65     34     0  (94 runs)
+    t125-149   32748   4146   744 |   22483   4991   679 |      35     19     0  (61 runs)
+    t150-174   86158   4910  1082 |   36860   5659   466 |      23     16     0  (17 runs)
+    t175-199   70986   4778   859 |   42931   5064   380 |      33     28     0  (6 runs)
+    t200-224   88474  11497  1036 |   11860   8966  1428 |      11     11     0  (1 runs)
+    t225-249   12087   1484   209 |    2685   2883   150 |       0      0     0  (1 runs)
+  income by source (per run):
+    InitialGrant                   319    100    69
+    MortalDeaths                 27535      0     0
+    FaithDevotion                46216   8755    87
+    UniversePassive                977  11353  2406
+    DivineHarvest                45854   1026   184
+    AnomalyDiscovery               173     35    68
+    DiplomacyTribute               172    108    43
+  spend by category (per run):
+    DivineAction                 73911  17781   521
+    PowerUnlock                  10342   4092  1873
+    GatewayOperation               207    173    17
+    UniverseCreation                35     14     8
+    SignatureMiracle                 0    178    89
+  removed by reason (per run):
+    UniverseCollapse               317     63     0
+    RebellionSchism                 86     58     0
+    UpkeepDecay                    107     84     0
+  transfers in   28551   4335   362 | out       0      4     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      177.1       72     90     0
+    HarvestSouls         33.5        0     25     0
+    ResolveDilemma       17.4        0      0     0
+    UnlockPower          13.4      774    306   140
+    ScoutRegion          10.1       14     14     0
+    SignatureMiracle      8.9        0     20    10
+    ConsecrateSouls       8.8     6718      0     0
+    SealDeity             3.0      600    280   150
+    OpenGateway           2.1       33     16     8
+    DisruptRitual         1.7      220    110    45
+    StabilizeReality      0.8       43     17    10
+== econ balanced trans
+  runs 100 | ended 100 (avg end turn 150) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1607     53    69  (100 runs)
+    t25      2677     95   123  (100 runs)
+    t50      4733    149   216  (100 runs)
+    t100    11624    393   352  (100 runs)
+    t150    23506    498   662  (36 runs)
+    t200    45261   1110   376  (6 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     7663   1502   250 |    5133   1492   166 |     152     44     0  (100 runs)
+    t 25-49    12425   2510   321 |   10228   2403   227 |     141     52     0  (100 runs)
+    t 50-74    16577   3394   421 |   14022   3282   375 |      52     23     0  (100 runs)
+    t 75-99    24441   4437   490 |   20010   4260   401 |      42     22     0  (100 runs)
+    t100-124   43711   5109   576 |   35974   5031   331 |      58     32     0  (100 runs)
+    t125-149   41351   4073   447 |   36760   4191   315 |      56     32     0  (96 runs)
+    t150-174   38378   2739   285 |   27766   2812   239 |      38     21     0  (30 runs)
+    t175-199   33656   3256   292 |   23337   3256   268 |      31     15     0  (10 runs)
+    t200-224  134759   3935   347 |   31358   4510   220 |      24     14     0  (6 runs)
+    t225-249  435496   6987   702 |  132808   7206   466 |      84     56     0  (2 runs)
+    t250-274  450772   8104   778 |  194513   7981   329 |     137    105     0  (1 runs)
+    t275-299  177535   4214   316 |  155204   4621   366 |      67     52     0  (1 runs)
+  income by source (per run):
+    InitialGrant                   331    100    73
+    MortalDeaths                 30403      0     0
+    FaithDevotion                44267   8725   100
+    UniversePassive                912  12078  1964
+    DivineHarvest               106384   1570   440
+    AnomalyDiscovery               172     34    68
+  spend by category (per run):
+    DivineAction                128168  17911   129
+    PowerUnlock                   4498   1754   706
+    GatewayOperation               341    269    36
+    UniverseCreation                65     26    15
+    AscensionRitual               6282   1997   923
+    SignatureMiracle                 0    244   122
+  removed by reason (per run):
+    UniverseCollapse               296     59     0
+    RebellionSchism                128     85     0
+    UpkeepDecay                     95     71     0
+  transfers in       0      0     0 | out       0      1     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      204.7       63     79     0
+    HarvestSouls         58.3        0     25     0
+    ResolveDilemma       20.0        0      0     0
+    ScoutRegion          15.9       12     12     0
+    ConsecrateSouls      13.2     8681      0     0
+    SignatureMiracle     12.2        0     20    10
+    UnlockPower          10.2      443    173    70
+    AdvanceRitual         9.7      647    206    95
+    OpenGateway           5.4       27     13     7
+    DisruptRitual         2.9      220    110    45
+    StabilizeReality      1.5       42     17    10
+== econ balanced creat
+  runs 100 | ended 40 (avg end turn 285) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10      1221     58    41  (100 runs)
+    t25      2392    219    24  (100 runs)
+    t50      6419   1002    51  (100 runs)
+    t100    29752   3717   500  (95 runs)
+    t150    81993   8898  1771  (87 runs)
+    t200   174645  17216  3149  (83 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     4492   1383   188 |    2319   1268   205 |      80     25     0  (100 runs)
+    t 25-49     8199   2765   198 |    4144   1952   171 |      28     15     0  (100 runs)
+    t 50-74    11824   3616   314 |    3028   2391   209 |       7      4     0  (100 runs)
+    t 75-99    18347   4855   589 |    4072   3416   253 |      11      7     0  (99 runs)
+    t100-124   25570   5856   712 |    3720   3680   126 |      19     12     0  (94 runs)
+    t125-149   33300   6701   759 |    3832   3887    83 |      28     18     0  (90 runs)
+    t150-174   43558   7736   763 |    3889   4083    75 |      26     18     0  (87 runs)
+    t175-199   55582   8667   748 |    3941   4152    78 |      26     17     0  (86 runs)
+    t200-224   72943   9874   768 |    4098   4329    81 |      31     21     0  (83 runs)
+    t225-249   93246  10917   766 |    4137   4377    83 |      35     23     0  (83 runs)
+    t250-274  111241  11437   750 |    4163   4375    90 |      35     23     0  (83 runs)
+    t275-299  122449  11447   760 |    4123   4353    82 |      31     21     0  (80 runs)
+    t300-324  132152  11427   755 |    4184   4380    92 |      42     28     0  (77 runs)
+    t325-349  135401  11182   753 |    4160   4386    82 |      32     21     0  (75 runs)
+    t350-374  142063  11270   773 |    4223   4463    81 |      32     21     0  (73 runs)
+    t375-399  143190  10901   765 |    4155   4356    85 |      32     21     0  (73 runs)
+    t400-424  141847  10340   746 |    4219   4427    89 |      27     18     0  (72 runs)
+    t425-449  142228  10034   765 |    4161   4378    82 |      31     21     0  (70 runs)
+    t450-474  145862   9900   764 |    4270   4482    89 |      29     19     0  (68 runs)
+    t475-499  145391   9547   754 |    4101   4303    79 |      30     20     0  (68 runs)
+    t500-524  145975   9290   770 |    4185   4379    87 |      29     19     0  (66 runs)
+    t525-549  145895   9039   768 |    4278   4511    84 |      22     15     0  (64 runs)
+    t550-574  144510   8751   765 |    4148   4330    85 |      30     20     0  (62 runs)
+    t575-599  145367   8700   786 |    4239   4490    75 |      25     17     0  (60 runs)
+  income by source (per run):
+    InitialGrant                   140     25    20
+    MortalDeaths                974422      0     0
+    FaithDevotion               692946 110780   288
+    UniversePassive              19976  46675 12087
+    DivineHarvest                    0    151     0
+    AnomalyDiscovery               938    188   372
+  spend by category (per run):
+    DivineAction                 38101  38944  1171
+    PowerUnlock                   3161   1252   579
+    GatewayOperation             33212  33186    13
+    UniverseCreation              1072    470   350
+    SignatureMiracle                 0     42    21
+  removed by reason (per run):
+    UniverseCollapse                79     16     0
+    RebellionSchism                474    316     0
+    UpkeepDecay                     22     17     0
+  transfers in       0      0     0 | out       0    130     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    ScoutRegion        1658.0       20     20     0
+    SpreadProphecy      641.8       45     56     0
+    ResolveDilemma       57.6        0      0     0
+    DisruptRitual        26.0      220    110    45
+    ReshapeDomain        18.5       40     18    15
+    UnlockPower           6.0      529    210    97
+    StabilizeReality      5.3       61     25    14
+    BestowMiracle         3.5       60     25     0
+    SignatureMiracle      2.1        0     20    10
+    ConsecrateSouls       1.6     2055      0     0
+    OpenGateway           1.3       40     20    10
+== econ grandmaster passive
+  runs 100 | ended 100 (avg end turn 177) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       474    155    34  (100 runs)
+    t25       588    203    41  (100 runs)
+    t50       766    282    54  (100 runs)
+    t100     1068    432    79  (100 runs)
+    t150     1380    584   104  (79 runs)
+    t200     1757    747   130  (17 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24      369    108    16 |       0      0     0 |       1      0     0  (100 runs)
+    t 25-49      178     80    13 |       0      0     0 |       0      0     0  (100 runs)
+    t 50-74      152     75    12 |       0      0     0 |       0      0     0  (100 runs)
+    t 75-99      151     75    13 |       0      0     0 |       0      0     0  (100 runs)
+    t100-124     145     72    12 |       0      0     0 |       0      0     0  (100 runs)
+    t125-149     140     70    12 |       0      0     0 |       0      0     0  (91 runs)
+    t150-174     127     64    10 |       0      0     0 |       0      0     0  (77 runs)
+    t175-199     101     50     9 |       0      0     0 |       0      0     0  (46 runs)
+    t200-224     126     63    10 |       0      0     0 |       0      0     0  (16 runs)
+    t225-249      94     47     8 |       0      0     0 |       0      0     0  (12 runs)
+    t250-274     126     63    10 |       0      0     0 |       0      0     0  (6 runs)
+    t275-299     136     68    12 |       0      0     0 |       0      0     0  (3 runs)
+    t300-324      81     40     6 |       0      0     0 |       0      0     0  (2 runs)
+    t325-349     150     75    13 |       0      0     0 |       0      0     0  (1 runs)
+    t350-374       6      3     0 |       0      0     0 |       0      0     0  (1 runs)
+  income by source (per run):
+    MortalDeaths                   117      0     0
+    FaithDevotion                  131     23     0
+    UniversePassive               1062    546    91
+    AnomalyDiscovery                 2      1     1
+  spend by category (per run):
+  removed by reason (per run):
+    UniverseCollapse                 1      0     0
+    RebellionSchism                  0      0     0
+    UpkeepDecay                      0      0     0
+  transfers in       0      0     0 | out       0      1     0
+== econ grandmaster bot
+  runs 100 | ended 80 (avg end turn 271) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       896     26    43  (100 runs)
+    t25      1495     38    58  (100 runs)
+    t50      2467     82   103  (100 runs)
+    t100     4724    160   157  (99 runs)
+    t150    11192    466   171  (95 runs)
+    t200    36859   1155   169  (70 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     3050    631   122 |    1729    674    89 |      46     13     0  (100 runs)
+    t 25-49     6593   1309   157 |    5564   1247   112 |      57     19     0  (100 runs)
+    t 50-74     9253   1739   184 |    8158   1683   135 |      36     14     0  (100 runs)
+    t 75-99     9691   1814   175 |    8492   1767   168 |      27     11     0  (100 runs)
+    t100-124   10016   1823   166 |    8222   1699   169 |      15      7     0  (99 runs)
+    t125-149   12467   1865   158 |    8371   1720   138 |      13      6     0  (98 runs)
+    t150-174   17749   1931   157 |    9932   1852   146 |      17      9     0  (95 runs)
+    t175-199   22707   2050   150 |   11098   1825   138 |      20     11     0  (86 runs)
+    t200-224   23199   2154   138 |    9373   1869   173 |      19     10     0  (70 runs)
+    t225-249   25892   2468   134 |    7101   1834   172 |      15      8     0  (60 runs)
+    t250-274   30989   2414   108 |    4787   1522   110 |      15      9     0  (55 runs)
+    t275-299   37952   2661   121 |    4324   1631   120 |      19     11     0  (48 runs)
+    t300-324   43112   2808   118 |    3617   1694   122 |      20     10     0  (44 runs)
+    t325-349   44414   2676   116 |    4048   1708   108 |      18     10     0  (39 runs)
+    t350-374   53831   3122   130 |    6106   1885   128 |      15      9     0  (36 runs)
+    t375-399   57207   3139   138 |    5120   1971   136 |       8      5     0  (34 runs)
+    t400-424   54119   2983   131 |    5028   1862   128 |      16     10     0  (33 runs)
+    t425-449   56993   3000   128 |    5219   1927   127 |      28     16     0  (31 runs)
+    t450-474   70201   3405   130 |    5767   1968   137 |      26     16     0  (31 runs)
+    t475-499   78148   3694   141 |    5916   2137   130 |      26     15     0  (28 runs)
+    t500-524   75469   3478   148 |    6625   2155   158 |      33     20     0  (28 runs)
+    t525-549   76843   3345   138 |    7596   2091   141 |      43     25     0  (25 runs)
+    t550-574   77974   3193   142 |    6355   1963   141 |      33     17     0  (23 runs)
+    t575-599   75664   3031   134 |    5130   2187   133 |      36     19     0  (23 runs)
+  income by source (per run):
+    InitialGrant                   301     96    64
+    MortalDeaths                228892      0     0
+    FaithDevotion               108343  18511   231
+    UniversePassive               2033  10310  1596
+    DivineHarvest                44430   1089    85
+    AnomalyDiscovery               112     23    46
+    DiplomacyTribute                 6      4     1
+  spend by category (per run):
+    DivineAction                 87656  20258   672
+    PowerUnlock                   2960   1151   461
+    GatewayOperation               415    381    17
+    UniverseCreation               105     46    36
+    AscensionRitual               3885   1232   565
+    SignatureMiracle                 0    291   145
+  removed by reason (per run):
+    UniverseCollapse               153     30     0
+    RebellionSchism                160    107     0
+    UpkeepDecay                     43     24     0
+  transfers in    8741   1304   132 | out       0      0     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      409.1       35     44     0
+    ResolveDilemma       46.2        0      0     0
+    ScoutRegion          32.3       11     11     0
+    HarvestSouls         24.7        0     25     0
+    ConsecrateSouls      15.1     4626      0     0
+    DisruptRitual        14.6      220    110    45
+    SignatureMiracle     14.5        0     20    10
+    UnlockPower           7.8      379    148    59
+    AdvanceRitual         6.3      621    197    90
+    ReshapeDomain         2.8       30     14    11
+    OpenGateway           1.8       38     19    10
+    StabilizeReality      0.3       65     27    15
+    SealDeity             0.1      600    280   150
+== econ grandmaster dom
+  runs 100 | ended 98 (avg end turn 248) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       896     26    43  (100 runs)
+    t25      1490     38    59  (100 runs)
+    t50      2605     82   125  (100 runs)
+    t100     7254    374   221  (99 runs)
+    t150    26728   1608   268  (95 runs)
+    t200    77799   4393   490  (61 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     3058    628   122 |    1741    672    88 |      46     14     0  (100 runs)
+    t 25-49     6484   1287   158 |    5314   1224    93 |      55     18     0  (100 runs)
+    t 50-74     8982   1830   204 |    7408   1755   130 |      32     12     0  (100 runs)
+    t 75-99    10371   2291   215 |    7682   2125   206 |      23      9     0  (100 runs)
+    t100-124   12371   2650   244 |    6764   2258   244 |      25     10     0  (99 runs)
+    t125-149   17441   3004   322 |    6181   2476   291 |      30     13     0  (97 runs)
+    t150-174   34765   3545   453 |   11087   3590   296 |      28     15     0  (95 runs)
+    t175-199   48523   3643   452 |   13420   3389   274 |      18     11     0  (83 runs)
+    t200-224   47050   3963   354 |    8252   3153   165 |      17      9     0  (60 runs)
+    t225-249   46209   4415   340 |    6756   3154   311 |      16      8     0  (48 runs)
+    t250-274   66774   5925   462 |    5510   4601   289 |      17      9     0  (38 runs)
+    t275-299   83635   6463   421 |    5594   4928   258 |      18     11     0  (31 runs)
+    t300-324  104528   7039   372 |    5286   3869   250 |      39     22     0  (24 runs)
+    t325-349  107827   7242   430 |    4912   4246   422 |      27     16     0  (21 runs)
+    t350-374  103280   7051   536 |    5724   5622   339 |      18     12     0  (20 runs)
+    t375-399  109630   7222   606 |    5744   5634   375 |      17     14     0  (13 runs)
+    t400-424   81185   5620   603 |    6392   6149   442 |      11      8     0  (11 runs)
+    t425-449  109144   7401   879 |    8448   9223   319 |      19     17     0  (7 runs)
+    t450-474   70975   5242   573 |    5546   5929   233 |       4      3     0  (5 runs)
+    t475-499   68992   4304   345 |    3729   4100   143 |      23     15     0  (4 runs)
+    t500-524   74104   4474   451 |    3400   2821   347 |       7      5     0  (3 runs)
+    t525-549   95327   5608   583 |    6766   7106   338 |      34     22     0  (3 runs)
+    t550-574   89972   5127   322 |    3800   3369   318 |      18     12     0  (2 runs)
+    t575-599  103004   5694   333 |    4055   3278   431 |      62     41     0  (2 runs)
+  income by source (per run):
+    InitialGrant                   276     98    53
+    MortalDeaths                158094      0     0
+    FaithDevotion               127097  20896   171
+    UniversePassive               1781  12115  2784
+    DivineHarvest                59561    856   113
+    AnomalyDiscovery               121     25    49
+    DiplomacyTribute               602    376   150
+  spend by category (per run):
+    DivineAction                 65502  25060   575
+    PowerUnlock                   9009   3567  1651
+    GatewayOperation               366    326    20
+    UniverseCreation                30     12     7
+    SignatureMiracle                 0    245   123
+  removed by reason (per run):
+    UniverseCollapse               169     33     0
+    RebellionSchism                 98     70     0
+    UpkeepDecay                     42     30     0
+  transfers in  319612  24410  1736 | out       0      5     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      333.9       56     69     0
+    ResolveDilemma       34.1        0      0     0
+    ScoutRegion          26.3       11     11     0
+    HarvestSouls         24.7        0     25     0
+    SignatureMiracle     12.3        0     20    10
+    UnlockPower          11.5      784    310   144
+    ConsecrateSouls      11.2     3946      0     0
+    DisruptRitual         9.0      220    110    45
+    OpenGateway           2.2       36     18     9
+    SealDeity             1.1      600    280   150
+    StabilizeReality      0.6       55     22    13
+== econ grandmaster trans
+  runs 100 | ended 81 (avg end turn 277) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       896     26    43  (100 runs)
+    t25      1477     38    59  (100 runs)
+    t50      2558     84   107  (100 runs)
+    t100     4272    166   163  (99 runs)
+    t150    10202    386   195  (94 runs)
+    t200    32545   1183   164  (71 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     3033    630   122 |    1730    674    88 |      46     14     0  (100 runs)
+    t 25-49     6555   1281   156 |    5414   1216   107 |      60     19     0  (100 runs)
+    t 50-74     9245   1690   180 |    8226   1647   133 |      42     16     0  (100 runs)
+    t 75-99     9498   1745   174 |    8752   1681   163 |      30     11     0  (100 runs)
+    t100-124    9114   1685   162 |    7129   1599   151 |      18      8     0  (99 runs)
+    t125-149   11662   1698   151 |    8043   1566   123 |      15      7     0  (98 runs)
+    t150-174   14800   1670   131 |    7212   1479   112 |      14      7     0  (94 runs)
+    t175-199   18846   1838   128 |    6851   1453   118 |      16      8     0  (84 runs)
+    t200-224   27562   2238   145 |    8663   1840   134 |      22     10     0  (71 runs)
+    t225-249   35762   2439   141 |    9274   1856   136 |      24     10     0  (63 runs)
+    t250-274   38214   2524   119 |    7319   1588   116 |      16      9     0  (57 runs)
+    t275-299   41286   2722   115 |    6386   1621   112 |      13      8     0  (51 runs)
+    t300-324   47979   2912   119 |    4724   1692   131 |      13      7     0  (47 runs)
+    t325-349   50827   2911   127 |    3555   1683   115 |      13      8     0  (45 runs)
+    t350-374   69672   3695   149 |    3596   2145   139 |      13      7     0  (38 runs)
+    t375-399   72385   3636   138 |    3339   2076   143 |      11      7     0  (36 runs)
+    t400-424   65830   3109   126 |    2472   1823   128 |       8      6     0  (32 runs)
+    t425-449   66298   3149   137 |    3377   1920   135 |      17      9     0  (31 runs)
+    t450-474   75385   3467   128 |    3818   1923   125 |      13      8     0  (29 runs)
+    t475-499   92551   4006   146 |    3720   2120   146 |      24     14     0  (26 runs)
+    t500-524   84196   3511   137 |    3312   2005   136 |      27     16     0  (26 runs)
+    t525-549   74617   3183   127 |    4346   1885   129 |      30     18     0  (21 runs)
+    t550-574   77533   3047   139 |    2329   1934   137 |      38     22     0  (21 runs)
+    t575-599   75082   2911   140 |    2094   2001   130 |      46     26     0  (21 runs)
+  income by source (per run):
+    InitialGrant                   274     96    53
+    MortalDeaths                252195      0     0
+    FaithDevotion               117013  19197   232
+    UniversePassive               2034   9590  1584
+    DivineHarvest                46952   1078    75
+    AnomalyDiscovery               102     26    44
+  spend by category (per run):
+    DivineAction                 77316  19415   673
+    PowerUnlock                   2516    974   377
+    GatewayOperation               474    432    21
+    UniverseCreation                29     12     7
+    AscensionRitual               3687   1169   536
+    SignatureMiracle                 0    298   149
+  removed by reason (per run):
+    UniverseCollapse               174     35     0
+    RebellionSchism                136     91     0
+    UpkeepDecay                     43     25     0
+  transfers in       0      0     0 | out       0      0     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      406.2       34     42     0
+    ResolveDilemma       46.4        0      0     0
+    ScoutRegion          36.7       11     11     0
+    HarvestSouls         25.4        0     25     0
+    ConsecrateSouls      15.7     3842      0     0
+    DisruptRitual        15.0      220    110    45
+    SignatureMiracle     14.9        0     20    10
+    UnlockPower           7.5      337    130    50
+    AdvanceRitual         6.0      617    196    90
+    OpenGateway           2.3       36     18     9
+    StabilizeReality      0.5       57     23    14
+== econ grandmaster creat
+  runs 100 | ended 33 (avg end turn 283) | columns: souls influence essence, averaged
+  stock at turn (avg over runs still going):
+    t10       815     24    41  (100 runs)
+    t25      1212     43    40  (100 runs)
+    t50      2293    171    38  (100 runs)
+    t100    10755   1033   118  (100 runs)
+    t150    38175   2866   438  (93 runs)
+    t200   103395   6953  1070  (84 runs)
+  flow per 25-turn window, per live run:   income               spend                removed
+    t  0-24     2010    523    98 |     987    565    83 |      31      9     0  (100 runs)
+    t 25-49     3726   1223   111 |    2624   1089   113 |      21      7     0  (100 runs)
+    t 50-74     6883   2076   147 |    4547   1772   125 |       6      3     0  (100 runs)
+    t 75-99    10342   2692   197 |    4204   2128   139 |       6      3     0  (100 runs)
+    t100-124   13931   3137   253 |    3681   2375   131 |       7      4     0  (100 runs)
+    t125-149   19015   3706   314 |    3477   2753   129 |      11      7     0  (97 runs)
+    t150-174   27360   4656   364 |    3914   3175   116 |      15     10     0  (93 runs)
+    t175-199   37919   5694   419 |    3796   3607   114 |      18     12     0  (88 runs)
+    t200-224   52128   6863   457 |    4241   3922    89 |      27     18     0  (84 runs)
+    t225-249   69423   7958   474 |    4627   4102    96 |      29     19     0  (83 runs)
+    t250-274   86402   8793   495 |    4788   4297   114 |      32     21     0  (83 runs)
+    t275-299  101540   9296   526 |    4937   4458   100 |      33     22     0  (83 runs)
+    t300-324  113009   9462   533 |    4139   4530    99 |      41     27     0  (82 runs)
+    t325-349  120821   9502   538 |    4232   4662    93 |      41     27     0  (80 runs)
+    t350-374  126905   9564   573 |    4304   4747    92 |      44     29     0  (78 runs)
+    t375-399  129085   9290   579 |    4362   4828    90 |      42     28     0  (76 runs)
+    t400-424  128406   8839   575 |    4530   4995   101 |      45     30     0  (76 runs)
+    t425-449  127417   8596   603 |    4540   5045    87 |      46     31     0  (74 runs)
+    t450-474  128870   8504   600 |    4686   5225    86 |      45     30     0  (72 runs)
+    t475-499  129179   8391   616 |    4743   5294    86 |      50     33     0  (71 runs)
+    t500-524  129079   8137   623 |    4654   5167    88 |      50     33     0  (71 runs)
+    t525-549  129884   7860   619 |    4681   5202    88 |      50     33     0  (69 runs)
+    t550-574  133611   7946   634 |    4768   5321    85 |      54     36     0  (68 runs)
+    t575-599  132710   7836   645 |    4732   5288    79 |      53     35     0  (68 runs)
+  income by source (per run):
+    InitialGrant                   140     25    20
+    MortalDeaths                888675      0     0
+    FaithDevotion               593444  93010   292
+    UniversePassive              13722  33377  8077
+    DivineHarvest                    0    379     0
+    AnomalyDiscovery               728    151   300
+  spend by category (per run):
+    DivineAction                 62112  57023  1286
+    PowerUnlock                   2294    906   413
+    GatewayOperation             16648  16614    17
+    UniverseCreation               807    355   268
+    SignatureMiracle                 0    133    66
+  removed by reason (per run):
+    UniverseCollapse                50     10     0
+    RebellionSchism                563    375     0
+    UpkeepDecay                     10      7     0
+  transfers in       0      0     0 | out       0     20     0
+  bot actions (per run: count, avg price souls/inf/ess):
+    SpreadProphecy      956.0       45     56     0
+    ScoutRegion         829.0       20     20     0
+    ResolveDilemma       58.4        0      0     0
+    DisruptRitual        28.6      220    110    45
+    ReshapeDomain        14.4       41     19    15
+    SignatureMiracle      6.7        0     20    10
+    ConsecrateSouls       5.3     2370      0     0
+    UnlockPower           4.9      471    186    85
+    StabilizeReality      3.9       55     22    13
+    OpenGateway           1.7       40     20    10
+    BestowMiracle         1.7       60     25     0

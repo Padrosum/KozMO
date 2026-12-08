@@ -13,12 +13,20 @@
 //! cargo run --release -p dominion-sim --example balance -- --seeds 100 --policy all --actions 6 --reserve-after 2
 //! cargo run --release -p dominion-sim --example balance -- --policy bot --difficulty grandmaster
 //! cargo run --release -p dominion-sim --example balance -- --trace 3 --policy trans --difficulty balanced
+//! cargo run --release -p dominion-sim --example balance -- --econ --seeds 100 --policy all --actions 6 --reserve-after 2
 //! ```
+//!
+//! `--econ` reads the player's own ledger entries every turn (the simulation never
+//! reads `recent_entries`, so draining them changes nothing) and prints stocks,
+//! flows per 25-turn window, totals by source/expenditure/removal and the bot's
+//! action mix.
 
 use dominion_sim::{
-    DifficultyLevel, DivineAction, GameMode, GameOutcome, PowerId, PowerTree, Resources,
-    SimulationConfig, SimulationState, VictoryPath, PLAYER_DEITY_ID,
+    DifficultyLevel, DivineAction, GameMode, GameOutcome, LedgerOperation, PowerId, PowerTree,
+    ResourceExpenditure, ResourceRemovalReason, ResourceSource, Resources, SimulationConfig,
+    SimulationState, VictoryPath, PLAYER_DEITY_ID,
 };
+use std::collections::BTreeMap;
 use std::time::Instant;
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -58,6 +66,8 @@ struct Options {
     reserve_after: usize,
     /// Print a per-10-turn trace of one seed instead of the summary table.
     trace: Option<u64>,
+    /// Print the player's economy (stocks, flows, ledger, action mix) instead of the summary table.
+    econ: bool,
 }
 
 fn parse_args() -> Result<Options, String> {
@@ -71,6 +81,7 @@ fn parse_args() -> Result<Options, String> {
             DifficultyLevel::Grandmaster,
         ],
         trace: None,
+        econ: false,
         actions: 3,
         reserve_after: 3,
     };
@@ -110,9 +121,10 @@ fn parse_args() -> Result<Options, String> {
             "--reserve-after" => opts.reserve_after = value()?.parse().map_err(|e| format!("--reserve-after: {e}"))?,
             "--actions" => opts.actions = value()?.parse().map_err(|e| format!("--actions: {e}"))?,
             "--trace" => opts.trace = Some(value()?.parse().map_err(|e| format!("--trace: {e}"))?),
+            "--econ" => opts.econ = true,
             "-h" | "--help" => {
                 return Err(
-                    "usage: balance [--seeds N] [--ticks N] [--policy passive|bot|dom|trans|creat|paths|all] [--actions N] [--reserve-after N] [--trace SEED] \
+                    "usage: balance [--seeds N] [--ticks N] [--policy passive|bot|dom|trans|creat|paths|all] [--actions N] [--reserve-after N] [--trace SEED] [--econ] \
                      [--difficulty story|balanced|grandmaster|all]"
                         .to_string(),
                 )
@@ -132,6 +144,17 @@ fn bot_candidates(state: &SimulationState, policy: Policy) -> Vec<DivineAction> 
 
     if state.active_dilemma.is_some() {
         out.push(DivineAction::ResolveDilemma { choose_first: true });
+    }
+
+    // Convert genuine soul surplus into influence while protecting the next goal's soul reserve.
+    if player.consecrate_cooldown_remaining(state.tick) == 0 {
+        let (souls_cost, _) = state.consecrate_souls_terms(me);
+        let reserve_souls = savings_goal(state, policy).map_or(0, |r| r.souls);
+        if player.resources.souls >= reserve_souls + souls_cost * 3 / 2
+            && player.resources.influence < 450
+        {
+            out.push(DivineAction::ConsecrateSouls);
+        }
     }
 
     // Every competent player answers a rival ritual that is getting close.
@@ -340,6 +363,7 @@ fn is_goal_action(action: &DivineAction) -> bool {
         action,
         DivineAction::UnlockPower { .. }
             | DivineAction::AdvanceAscensionRitual
+            | DivineAction::ConsecrateSouls
             | DivineAction::SealWeakenedDeity { .. }
             | DivineAction::DisruptRivalAscension { .. }
             | DivineAction::ResolveDilemma { .. }
@@ -350,6 +374,17 @@ fn is_goal_action(action: &DivineAction) -> bool {
 /// player it keeps a reserve for its next goal: ordinary actions may not dip
 /// below it, so spending more often does not starve powers and the ritual.
 fn bot_turn(state: &mut SimulationState, policy: Policy, limit: usize, free: usize) -> usize {
+    bot_turn_logged(state, policy, limit, free, None)
+}
+
+/// `bot_turn` that also reports every executed action with the price it paid.
+fn bot_turn_logged(
+    state: &mut SimulationState,
+    policy: Policy,
+    limit: usize,
+    free: usize,
+    mut log: Option<&mut Vec<(&'static str, Resources)>>,
+) -> usize {
     let mut taken = 0;
     while taken < limit {
         let reserve = savings_goal(state, policy).unwrap_or(Resources::ZERO);
@@ -368,7 +403,15 @@ fn bot_turn(state: &mut SimulationState, policy: Policy, limit: usize, free: usi
                     return false;
                 }
             }
-            state.execute_action(PLAYER_DEITY_ID, action).is_ok()
+            let name = action_name(&action);
+            let cost = state.action_cost(PLAYER_DEITY_ID, &action);
+            let ok = state.execute_action(PLAYER_DEITY_ID, action).is_ok();
+            if ok {
+                if let Some(log) = log.as_deref_mut() {
+                    log.push((name, cost));
+                }
+            }
+            ok
         });
         if !acted {
             break;
@@ -529,6 +572,226 @@ fn trace_session(
     }
 }
 
+fn action_name(action: &DivineAction) -> &'static str {
+    match action {
+        DivineAction::SpreadProphecy { .. } => "SpreadProphecy",
+        DivineAction::HarvestSouls { .. } => "HarvestSouls",
+        DivineAction::BestowMiracle { .. } => "BestowMiracle",
+        DivineAction::SeedLifeAndOrder { .. } => "SeedLifeAndOrder",
+        DivineAction::StabilizeReality { .. } => "StabilizeReality",
+        DivineAction::ExtractCosmicEssence { .. } => "ExtractEssence",
+        DivineAction::SmiteRivalInfluence { .. } => "SmiteRival",
+        DivineAction::InciteRebellion { .. } => "InciteRebellion",
+        DivineAction::OpenGateway { .. } => "OpenGateway",
+        DivineAction::CloseGateway { .. } => "CloseGateway",
+        DivineAction::ScoutRegion { .. } => "ScoutRegion",
+        DivineAction::UnlockPower { .. } => "UnlockPower",
+        DivineAction::OfferDiplomaticPact { .. } => "DiplomaticPact",
+        DivineAction::SendDivineGift { .. } => "DivineGift",
+        DivineAction::DemandTribute { .. } => "DemandTribute",
+        DivineAction::DeclareHolyWar { .. } => "HolyWar",
+        DivineAction::SealWeakenedDeity { .. } => "SealDeity",
+        DivineAction::DisruptRivalAscension { .. } => "DisruptRitual",
+        DivineAction::AdvanceAscensionRitual => "AdvanceRitual",
+        DivineAction::FocusUniverse { .. } => "FocusUniverse",
+        DivineAction::ResolveDilemma { .. } => "ResolveDilemma",
+        DivineAction::EnlightenCivilizations { .. } => "Enlighten",
+        DivineAction::ReshapeUniverseDomain { .. } => "ReshapeDomain",
+        DivineAction::ChannelAmbientEnergy { .. } => "ChannelEnergy",
+        DivineAction::ConsecrateSouls => "ConsecrateSouls",
+        DivineAction::InvokeSignatureMiracle { .. } => "SignatureMiracle",
+    }
+}
+
+const ECON_WINDOW: u64 = 25;
+const ECON_SNAPSHOTS: [u64; 6] = [10, 25, 50, 100, 150, 200];
+
+fn abs_res(r: Resources) -> Resources {
+    Resources {
+        souls: r.souls.abs(),
+        influence: r.influence.abs(),
+        cosmic_essence: r.cosmic_essence.abs(),
+    }
+}
+
+/// Player-only economy totals summed over all runs of one difficulty/policy cell.
+#[derive(Default)]
+struct Econ {
+    runs: u64,
+    /// Per 25-turn window: (income, spend, removed, runs alive in window).
+    windows: BTreeMap<u64, (Resources, Resources, Resources, u64)>,
+    sources: BTreeMap<ResourceSource, Resources>,
+    spends: BTreeMap<ResourceExpenditure, Resources>,
+    removals: BTreeMap<ResourceRemovalReason, Resources>,
+    transfer_in: Resources,
+    transfer_out: Resources,
+    /// tick -> (summed stock, runs alive)
+    stocks: BTreeMap<u64, (Resources, u64)>,
+    /// action -> (count, summed price)
+    actions: BTreeMap<&'static str, (u64, Resources)>,
+    ended: u64,
+    end_tick_sum: u64,
+}
+
+fn econ_session(
+    config: SimulationConfig,
+    policy: Policy,
+    max_ticks: u64,
+    limit: usize,
+    free: usize,
+    econ: &mut Econ,
+) {
+    let mut state = SimulationState::new(config);
+    state.ledger.recent_entries.clear();
+    econ.runs += 1;
+    let mut log = Vec::new();
+    for _ in 0..max_ticks {
+        let window = state.tick / ECON_WINDOW;
+        if policy != Policy::Passive {
+            log.clear();
+            bot_turn_logged(&mut state, policy, limit, free, Some(&mut log));
+            for (name, cost) in &log {
+                let e = econ.actions.entry(name).or_insert((0, Resources::ZERO));
+                e.0 += 1;
+                e.1.add_assign(&abs_res(*cost));
+            }
+        }
+        state.step_tick();
+        let w = econ.windows.entry(window).or_insert((
+            Resources::ZERO,
+            Resources::ZERO,
+            Resources::ZERO,
+            0,
+        ));
+        if state.tick % ECON_WINDOW == 1 || ECON_WINDOW == 1 {
+            w.3 += 1;
+        }
+        for entry in state.ledger.recent_entries.drain(..) {
+            let d = abs_res(entry.delta);
+            match entry.operation {
+                LedgerOperation::Source(src) if entry.deity_id == PLAYER_DEITY_ID => {
+                    w.0.add_assign(&d);
+                    econ.sources
+                        .entry(src)
+                        .or_insert(Resources::ZERO)
+                        .add_assign(&d);
+                }
+                LedgerOperation::Expenditure(exp) if entry.deity_id == PLAYER_DEITY_ID => {
+                    w.1.add_assign(&d);
+                    econ.spends
+                        .entry(exp)
+                        .or_insert(Resources::ZERO)
+                        .add_assign(&d);
+                }
+                LedgerOperation::Removal(reason) if entry.deity_id == PLAYER_DEITY_ID => {
+                    w.2.add_assign(&d);
+                    econ.removals
+                        .entry(reason)
+                        .or_insert(Resources::ZERO)
+                        .add_assign(&d);
+                }
+                LedgerOperation::Transfer {
+                    from_deity,
+                    to_deity,
+                } => {
+                    if to_deity == PLAYER_DEITY_ID {
+                        econ.transfer_in.add_assign(&d);
+                    } else if from_deity == PLAYER_DEITY_ID {
+                        econ.transfer_out.add_assign(&d);
+                    }
+                }
+                _ => {}
+            }
+        }
+        if ECON_SNAPSHOTS.contains(&state.tick) {
+            let me = state
+                .deities
+                .iter()
+                .find(|d| d.id == PLAYER_DEITY_ID)
+                .map(|d| d.resources);
+            if let Some(r) = me {
+                let e = econ
+                    .stocks
+                    .entry(state.tick)
+                    .or_insert((Resources::ZERO, 0));
+                e.0.add_assign(&r);
+                e.1 += 1;
+            }
+        }
+        if !matches!(state.outcome, GameOutcome::Ongoing) {
+            econ.ended += 1;
+            econ.end_tick_sum += state.tick;
+            break;
+        }
+    }
+}
+
+fn fmt_res(r: Resources, n: u64) -> String {
+    let n = n.max(1) as f64;
+    format!(
+        "{:>7.0} {:>6.0} {:>5.0}",
+        r.souls as f64 / n,
+        r.influence as f64 / n,
+        r.cosmic_essence as f64 / n
+    )
+}
+
+fn print_econ(econ: &Econ) {
+    let runs = econ.runs.max(1);
+    println!(
+        "  runs {} | ended {} (avg end turn {:.0}) | columns: souls influence essence, averaged",
+        econ.runs,
+        econ.ended,
+        econ.end_tick_sum as f64 / econ.ended.max(1) as f64
+    );
+    println!("  stock at turn (avg over runs still going):");
+    for (tick, (r, n)) in &econ.stocks {
+        println!("    t{:<4} {}  ({} runs)", tick, fmt_res(*r, *n), n);
+    }
+    println!("  flow per 25-turn window, per live run:   income               spend                removed");
+    for (w, (inc, sp, rm, n)) in &econ.windows {
+        println!(
+            "    t{:>3}-{:<3} {} | {} | {}  ({} runs)",
+            w * ECON_WINDOW,
+            (w + 1) * ECON_WINDOW - 1,
+            fmt_res(*inc, *n),
+            fmt_res(*sp, *n),
+            fmt_res(*rm, *n),
+            n
+        );
+    }
+    println!("  income by source (per run):");
+    for (k, r) in &econ.sources {
+        println!("    {:<26} {}", format!("{k:?}"), fmt_res(*r, runs));
+    }
+    println!("  spend by category (per run):");
+    for (k, r) in &econ.spends {
+        println!("    {:<26} {}", format!("{k:?}"), fmt_res(*r, runs));
+    }
+    println!("  removed by reason (per run):");
+    for (k, r) in &econ.removals {
+        println!("    {:<26} {}", format!("{k:?}"), fmt_res(*r, runs));
+    }
+    println!(
+        "  transfers in {} | out {}",
+        fmt_res(econ.transfer_in, runs),
+        fmt_res(econ.transfer_out, runs)
+    );
+    if !econ.actions.is_empty() {
+        println!("  bot actions (per run: count, avg price souls/inf/ess):");
+        let mut acts: Vec<_> = econ.actions.iter().collect();
+        acts.sort_by_key(|a| std::cmp::Reverse(a.1 .0));
+        for (name, (count, cost)) in acts {
+            println!(
+                "    {:<18} {:>6.1}  {}",
+                name,
+                *count as f64 / runs as f64,
+                fmt_res(*cost, *count)
+            );
+        }
+    }
+}
+
 fn main() {
     let opts = match parse_args() {
         Ok(opts) => opts,
@@ -552,6 +815,32 @@ fn main() {
                     ..SimulationConfig::default()
                 };
                 trace_session(config, policy, opts.ticks, opts.actions, opts.reserve_after);
+            }
+        }
+        return;
+    }
+    if opts.econ {
+        for &difficulty in &opts.difficulties {
+            for &policy in &opts.policies {
+                println!("== econ {} {}", difficulty_name(difficulty), policy.name());
+                let mut econ = Econ::default();
+                for seed in 0..opts.seeds {
+                    let config = SimulationConfig {
+                        seed: 1_000 + seed * 7_919,
+                        game_mode: GameMode::ScenarioCosmicAscension,
+                        difficulty,
+                        ..SimulationConfig::default()
+                    };
+                    econ_session(
+                        config,
+                        policy,
+                        opts.ticks,
+                        opts.actions,
+                        opts.reserve_after,
+                        &mut econ,
+                    );
+                }
+                print_econ(&econ);
             }
         }
         return;
