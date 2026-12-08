@@ -11,7 +11,15 @@
 
 **[Fragmanı izle (77 sn, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)** · **[Oynanış turu (4 dk, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-oynanis.mp4)** · **[İndir: v0.3.0](https://github.com/Padrosum/KozMO/releases/tag/v0.3.0)**
 
-KozMO, Rust ve Bevy ile yazılmış Türkçe bir tanrı strateji oyunu. Bir kahraman yönetmiyorsun; evrenlerdeki ölümlü uygarlıkların inancını, ruhunu ve geleceğini yönetiyorsun. Sen beklerken de dünya döner: uygarlıklar doğar, bölünür, başka tanrılara sapar; rakipler ritüellerini ilerletir.
+## Bir tanrı uyanıyor
+
+Gözünü açtığında altmış evren seni bekliyor: kimi yaşamla dolu, kimi yorgun, kimi çökmenin eşiğinde. Her birinde ölümlü uygarlıklar yaşıyor. Onlar adını henüz bilmiyor, ama sekiz eski tanrı seni çoktan fark etti. Her birinin kendi efsanesi, huyu ve yalnız ona ait bir mucizesi var. Hiçbiri havuzu paylaşmaya niyetli değil.
+
+KozMO'da bir kahraman yönetmezsin, kılıç da sallamazsın. Bir tanrının yapabileceği şeyleri yaparsın: kehanet gönderirsin, mucize bahşedersin, ruh hasat edersin, uygarlıklar arasına isyan tohumu ekersin. Tanrılık da bir kez kazanılıp sonsuza dek sürmez. İnancını yitiren bir halk sırtını döner, ihmal ettiğin bir evren başka bir tanrıya kayar, yüz çevirdiğin rakip sessizce yükseliş ritüelini ilerletir. Dünya sen beklerken de döner: uygarlıklar doğar, bölünür, savaşır, unutur.
+
+Zafere üç yol çıkar. Evrenleri birer birer kendine bağlayıp rakiplerini mühürleyebilirsin (**Hâkimiyet**). On aşamalı ritüelle saf bilince yükselebilirsin (**Aşkınlık**). Ya da yirmi yedi evreni kendi düzeninle yeniden biçimlendirip kusursuz bir kozmos kurabilirsin (**Yaratım**). Hangi yolu seçersen seç, her hamlenin bir bedeli var: büyüdükçe tutunmak zorlaşır, güçler pahalılaşır, biriken ruhlar ancak bir sunuyla anlam kazanır.
+
+Oyunun her parçası Türkçe düşünülerek yazıldı. Tanrı mühürlerinden gökyüzüne, ses efektlerinden arka plan müziği **"Kozmik Sükûnet"**e kadar her şey oyun açılırken kodun içinden üretilir; hiçbir hazır görsel, kayıt ya da örnek ses yoktur. KozMO, Rust ve Bevy ile yazılmış açık kaynaklı bir tanrı strateji oyunudur.
 
 ## İndir ve oyna
 
@@ -23,7 +31,7 @@ curl -fsSL https://raw.githubusercontent.com/Padrosum/KozMO/main/kur.sh | bash
 
 Sonra oyunu uygulama menüsünden ya da terminalde `kozmo` yazarak aç. Ubuntu/Debian, Fedora, Arch ve openSUSE paket yöneticilerini tanır; paketler zaten kuruluysa sudo istemez. Oyun `~/.local` altına kurulur, kaynak ve derleme önbelleği `~/.cache/kozmo/src` klasöründe kalır (birkaç GB; silinebilir). Aynı komut oyunu günceller. Masaüstü kısayolu için `| bash -s -- --desktop-shortcut`, belirli bir sürüm için `KOZMO_REF=v0.3.0` ekle. Kaldırmak için `~/.cache/kozmo/src/install.sh --uninstall`.
 
-Derlemeden oynamak istersen hazır paketler:
+Derlemeden oynamak istersen hazır paketler. Bunlar **v0.3.0** paketleridir; arka plan müziği ve son denge ayarları (Faz 11) şimdilik yalnız tek komut kurulumda ve kaynaktan derlemede var, bir sonraki sürümle paketlere de girecek.
 
 | Platform | Paket | Nasıl açılır |
 | :--- | :--- | :--- |
