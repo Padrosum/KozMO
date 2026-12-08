@@ -87,3 +87,21 @@ fn test_invalid_saves_handled_safely_and_v1_schema_migrates() {
     let v2_loaded = deserialize_save(&v2_json).expect("Load v2");
     assert_eq!(v2_loaded.state, sim);
 }
+
+#[test]
+fn v0_3_0_save_loads_and_keeps_playing() {
+    // Recorded with the v0.3.0 release (50 turns, default config). Fields added
+    // since then (Soul Offering, player ledger totals, action counter) must
+    // default cleanly.
+    let raw = include_str!("fixtures/save_v0_3_0.json");
+    let envelope = dominion_sim::deserialize_save(raw).expect("v0.3.0 save must load");
+    let mut state = envelope.state;
+    assert_eq!(state.tick, 50);
+    assert!(state.player_action_counts.is_empty());
+    for _ in 0..30 {
+        state.step_tick();
+    }
+    assert_eq!(state.tick, 80);
+    let again = dominion_sim::serialize_save(&state).unwrap();
+    dominion_sim::deserialize_save(&again).unwrap();
+}

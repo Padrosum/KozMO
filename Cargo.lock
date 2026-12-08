@@ -2454,7 +2454,7 @@ dependencies = [
 
 [[package]]
 name = "dominion-content"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "dominion-sim",
  "serde",
@@ -2463,7 +2463,7 @@ dependencies = [
 
 [[package]]
 name = "dominion-game"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "bevy",
  "dominion-content",
@@ -2474,7 +2474,7 @@ dependencies = [
 
 [[package]]
 name = "dominion-sim"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",

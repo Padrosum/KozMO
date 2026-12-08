@@ -167,7 +167,7 @@ fn trailer() -> Vec<(f32, Act)> {
         (
             57.5,
             Card(
-                "KozMO v0.3.0",
+                "KozMO v0.4.0",
                 "Linux ve Windows · github.com/Padrosum/KozMO",
                 6.0,
             ),
@@ -351,7 +351,7 @@ fn gameplay() -> Vec<(f32, Act)> {
         (
             228.0,
             Card(
-                "KozMO v0.3.0",
+                "KozMO v0.4.0",
                 "Linux ve Windows · github.com/Padrosum/KozMO",
                 7.0,
             ),

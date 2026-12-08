@@ -9,7 +9,7 @@
 
 [![KozMO oynanış önizlemesi: tanrı toprakları haritada büyüyor](docs/media/kozmo-onizleme.gif)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)
 
-**[Fragmanı izle (77 sn, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)** · **[Oynanış turu (4 dk, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-oynanis.mp4)** · **[İndir: v0.3.0](https://github.com/Padrosum/KozMO/releases/tag/v0.3.0)**
+**[Fragmanı izle (77 sn, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)** · **[Oynanış turu (4 dk, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-oynanis.mp4)** · **[İndir: v0.4.0](https://github.com/Padrosum/KozMO/releases/tag/v0.4.0)**
 
 ## Bir tanrı uyanıyor
 
@@ -31,13 +31,13 @@ curl -fsSL https://raw.githubusercontent.com/Padrosum/KozMO/main/kur.sh | bash
 
 Sonra oyunu uygulama menüsünden ya da terminalde `kozmo` yazarak aç. Ubuntu/Debian, Fedora, Arch ve openSUSE paket yöneticilerini tanır; paketler zaten kuruluysa sudo istemez. Oyun `~/.local` altına kurulur, kaynak ve derleme önbelleği `~/.cache/kozmo/src` klasöründe kalır (birkaç GB; silinebilir). Aynı komut oyunu günceller. Masaüstü kısayolu için `| bash -s -- --desktop-shortcut`, belirli bir sürüm için `KOZMO_REF=v0.3.0` ekle. Kaldırmak için `~/.cache/kozmo/src/install.sh --uninstall`.
 
-Derlemeden oynamak istersen hazır paketler. Bunlar **v0.3.0** paketleridir; arka plan müziği ve son denge ayarları (Faz 11) şimdilik yalnız tek komut kurulumda ve kaynaktan derlemede var, bir sonraki sürümle paketlere de girecek.
+Derlemeden oynamak istersen hazır paketler (**v0.4.0**):
 
 | Platform | Paket | Nasıl açılır |
 | :--- | :--- | :--- |
-| Linux x86_64 | [KozMO-linux-x86_64.tar.gz](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-linux-x86_64.tar.gz) | Arşivi aç, `dominion-game` dosyasını çalıştır. |
-| Windows x86_64 | [KozMO-windows-x86_64.zip](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-windows-x86_64.zip) | Klasöre çıkar, `dominion-game.exe` dosyasını çalıştır. İmzasız olduğu için SmartScreen uyarırsa "Ek bilgi", ardından "Yine de çalıştır". |
-| macOS (Apple Silicon) | [KozMO-macos-arm64.tar.gz](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-macos-arm64.tar.gz) | CI tarafından derlenir, henüz denenmedi. |
+| Linux x86_64 | [KozMO-linux-x86_64.tar.gz](https://github.com/Padrosum/KozMO/releases/download/v0.4.0/KozMO-linux-x86_64.tar.gz) | Arşivi aç, `dominion-game` dosyasını çalıştır. |
+| Windows x86_64 | [KozMO-windows-x86_64.zip](https://github.com/Padrosum/KozMO/releases/download/v0.4.0/KozMO-windows-x86_64.zip) | Klasöre çıkar, `dominion-game.exe` dosyasını çalıştır. İmzasız olduğu için SmartScreen uyarırsa "Ek bilgi", ardından "Yine de çalıştır". |
+| macOS (Apple Silicon) | [KozMO-macos-arm64.tar.gz](https://github.com/Padrosum/KozMO/releases/download/v0.4.0/KozMO-macos-arm64.tar.gz) | CI tarafından derlenir, henüz denenmedi. |
 
 Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11` pencereye geçirir. Kayıtlar Linux'ta `~/.local/share/kozmo/saves`, Windows'ta `%APPDATA%\kozmo\saves` klasöründedir.
 
@@ -157,7 +157,7 @@ cargo run --release -p dominion-sim --example balance -- --seeds 100 --policy al
 
 Her push'ta CI biçim, lint ve testleri çalıştırır, ardından Linux, Windows ve macOS paketlerini derler. `v*` etiketi bu paketleri bir GitHub sürümü olarak yayınlar.
 
-Belgeler: [`REHBER.md`](REHBER.md) (oyuncu rehberi) · [`DESIGN.md`](DESIGN.md) (tasarım yönü) · [`TASARIM.md`](TASARIM.md) (oyun tasarımı) · [`Geliştirme_Yol_Haritası.md`](Geliştirme_Yol_Haritası.md) · [sürüm notları](docs/surum-notlari/v0.3.0.md)
+Belgeler: [`REHBER.md`](REHBER.md) (oyuncu rehberi) · [`DESIGN.md`](DESIGN.md) (tasarım yönü) · [`TASARIM.md`](TASARIM.md) (oyun tasarımı) · [`Geliştirme_Yol_Haritası.md`](Geliştirme_Yol_Haritası.md) · [sürüm notları](docs/surum-notlari/v0.4.0.md)
 
 ## Katkı ve lisans
 
