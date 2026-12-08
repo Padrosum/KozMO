@@ -399,3 +399,19 @@ fn prophecy_alone_can_overturn_a_saturated_rival() {
         assert!(casts <= 5, "prophecy never overtook a saturated rival");
     }
 }
+
+#[test]
+fn player_action_counts_track_only_successful_player_actions() {
+    let mut sim = rich_sim();
+    sim.execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .unwrap();
+    // Cooldown: the second attempt fails and must not be counted.
+    assert!(sim
+        .execute_action(PLAYER_DEITY_ID, DivineAction::ConsecrateSouls)
+        .is_err());
+    sim.player_deity_mut().resources.souls = 100_000;
+    sim.deities[1].resources.souls = 100_000;
+    let _ = sim.execute_action(1, DivineAction::ConsecrateSouls);
+    assert_eq!(sim.player_action_counts.get("Ruh Sunusu"), Some(&1));
+    assert_eq!(sim.player_action_counts.len(), 1);
+}

@@ -641,6 +641,22 @@ pub(super) fn refresh_right_inspector_text(
                 POWER_COST_GROWTH_PERCENT * player.unlocked_powers.len() as i64,
             ));
 
+            let mut usage: Vec<_> = runtime.sim.player_action_counts.iter().collect();
+            if !usage.is_empty() {
+                usage.sort_by(|a, b| b.1.cmp(a.1).then(a.0.cmp(b.0)));
+                let total: u32 = usage.iter().map(|(_, n)| **n).sum();
+                threats_and_growth.push_str(&format!(
+                    "=== HAMLE KULLANIMI (bu oyun, {total} hamle) ===\n"
+                ));
+                for (name, n) in usage.iter().take(8) {
+                    threats_and_growth.push_str(&format!(
+                        "• {name}: {n} (%{:.0})\n",
+                        **n as f32 * 100.0 / total as f32
+                    ));
+                }
+                threats_and_growth.push('\n');
+            }
+
             let mut out = format!(
                 "=== zorlu zafer yolları ({}) ===\n\
                 1. HÂKİMİYET ZAFERİ {} %{:.0}:\n\

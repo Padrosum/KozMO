@@ -152,6 +152,10 @@ impl SimulationState {
 
         if let Ok(mut msg) = action_result {
             if deity_id == PLAYER_DEITY_ID {
+                *self
+                    .player_action_counts
+                    .entry(action_for_tutorial.label_tr().to_string())
+                    .or_insert(0) += 1;
                 if let Some(tut_bonus_msg) = self.advance_tutorial_if_matched(&action_for_tutorial)
                 {
                     msg = format!("{msg} | {tut_bonus_msg}");

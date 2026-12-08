@@ -342,6 +342,38 @@ pub enum DivineAction {
 }
 
 impl DivineAction {
+    /// Short Turkish name of the action, as the buttons call it.
+    pub fn label_tr(&self) -> &'static str {
+        match self {
+            Self::SpreadProphecy { .. } => "Kehanet Yay",
+            Self::HarvestSouls { .. } => "Ruh Hasadı",
+            Self::BestowMiracle { .. } => "Mucize Bahşet",
+            Self::SeedLifeAndOrder { .. } => "Tohumla",
+            Self::StabilizeReality { .. } => "Gerçeği Onar",
+            Self::ExtractCosmicEssence { .. } => "Öz Çıkar",
+            Self::SmiteRivalInfluence { .. } => "Rakip Vur",
+            Self::InciteRebellion { .. } => "İsyan",
+            Self::OpenGateway { .. } => "Geçit Aç",
+            Self::CloseGateway { .. } => "Geçit Kapat",
+            Self::ScoutRegion { .. } => "Keşif",
+            Self::UnlockPower { .. } => "Güç Aç",
+            Self::OfferDiplomaticPact { .. } => "Pakt Öner",
+            Self::SendDivineGift { .. } => "Ruh Armağanı",
+            Self::DemandTribute { .. } => "Haraç İste",
+            Self::DeclareHolyWar { .. } => "Kutsal Savaş",
+            Self::SealWeakenedDeity { .. } => "Mühürle",
+            Self::DisruptRivalAscension { .. } => "Ritüeli Boz",
+            Self::AdvanceAscensionRitual => "Ritüeli İlerlet",
+            Self::FocusUniverse { .. } => "Odaklan",
+            Self::ResolveDilemma { .. } => "İkilem Kararı",
+            Self::EnlightenCivilizations { .. } => "Aydınlat",
+            Self::ReshapeUniverseDomain { .. } => "Evreni Biçimlendir",
+            Self::ChannelAmbientEnergy { .. } => "Rezonans",
+            Self::ConsecrateSouls => "Ruh Sunusu",
+            Self::InvokeSignatureMiracle { .. } => "İmza Mucizesi",
+        }
+    }
+
     /// The universe this action reaches into when it is aimed at territory the
     /// actor does not hold yet; these actions pay the expansion surcharge.
     pub fn expansion_target(&self) -> Option<u32> {
@@ -503,6 +535,10 @@ pub struct SimulationState {
     /// Player universes already announced as contested, so each risk is announced once.
     #[serde(default)]
     pub at_risk_universes: BTreeSet<u32>,
+    /// How often the player used each action this game (Turkish label -> count).
+    /// Local only; shown on the Victory tab and kept in the save for balancing.
+    #[serde(default)]
+    pub player_action_counts: BTreeMap<String, u32>,
 }
 
 impl SimulationState {
@@ -543,6 +579,7 @@ impl SimulationState {
             active_dilemma: None,
             next_random_event_tick: 2,
             last_event_universe_id: None,
+            player_action_counts: BTreeMap::new(),
             last_turn_report: TurnReport::default(),
             at_risk_universes: BTreeSet::new(),
         };

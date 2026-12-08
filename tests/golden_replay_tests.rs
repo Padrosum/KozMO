@@ -181,10 +181,12 @@ const GOLDEN_TICKS: u64 = 150;
 /// Re-recorded for Faz 11 (rule change): the Soul Offering offers a share of
 /// the hoard instead of growing with each use. Grandmaster re-recorded again
 /// for its rival income multiplier (1.3 -> 1.15).
+/// Re-recorded for the player action counter in the save (no rule change; the
+/// 50-seed balance table was identical before/after).
 const GOLDEN_FINGERPRINTS: [(&str, u64); 3] = [
-    ("default", 0x0609f3fcdc6d64e3),
-    ("story-sandbox", 0x3928ae4b1a36926c),
-    ("grandmaster", 0x4eaf916086a5f2d6),
+    ("default", 0x0e832a1f7fa390b0),
+    ("story-sandbox", 0x2e8e30c55a11e352),
+    ("grandmaster", 0x6b2356f42d210474),
 ];
 
 #[test]
