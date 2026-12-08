@@ -223,6 +223,16 @@ fn bot_candidates(state: &SimulationState, policy: Policy) -> Vec<DivineAction> 
 
     let mut owned: Vec<_> = live().filter(|u| u.is_dominated_by(me)).collect();
     owned.sort_by_key(|u| std::cmp::Reverse(u.soul_reservoir));
+    // Scout from a universe that still borders the unknown; scouting from a
+    // fully mapped one reveals nothing.
+    let scout_from = owned.iter().find(|u| {
+        u.gateways.iter().any(|g| {
+            state
+                .universes
+                .get(g.target_universe_id as usize)
+                .is_some_and(|n| !n.discovered_by_player)
+        })
+    });
 
     if policy == Policy::Creation {
         for u in owned
@@ -269,7 +279,7 @@ fn bot_candidates(state: &SimulationState, policy: Policy) -> Vec<DivineAction> 
             .then(gap(a).total_cmp(&gap(b)))
     });
     if frontier.len() < 4 {
-        if let Some(u) = owned.first() {
+        if let Some(u) = scout_from {
             out.push(DivineAction::ScoutRegion { universe_id: u.id });
         }
     }
@@ -330,7 +340,7 @@ fn bot_candidates(state: &SimulationState, policy: Policy) -> Vec<DivineAction> 
             break;
         }
     }
-    if let Some(u) = owned.first() {
+    if let Some(u) = scout_from {
         out.push(DivineAction::ScoutRegion { universe_id: u.id });
     }
     out
