@@ -86,7 +86,7 @@ Haritadaki her evren kategorisi, yalnızca renkle değil özgün geometrik şekl
 1. **Hâkimiyet Zaferi**: En az **38 evrende** baskın ilah olun, en az **18 evrende ★ Tam Aidiyet (`%65+` nüfuz)** kurun ve en az **5 rakip tanrıyı** mühürleyin.
 2. **Aşkınlık Zaferi**: En az **10 ilahi güç** açın, **10 ★ Tam Aidiyet** evrenine ulaşın ve `Zafer & Oyun` sekmesinden **10 aşamalı Aşkınlık Ritüelini `%100`'e** (`+%10` adım, artan maliyetle) ulaştırın.
    * **Rakip Ritüel Sabotajı (`⚡ Rakip Ritüelini Sabote Et`)**: Rakip bir tanrı Aşkınlık Ritüelinde ilerlerse `Tanrılar` sekmesinden onun ritüelini **`-%20` sabote** edebilirsiniz!
-3. **Yaratım Zaferi**: **Yaratım Ağacının 3 kademesini tamamlayın (`3/3`)** ve en az **17 evrende** `Yaşam Tohumla` veya `Gerçekliği Onar` ile **★ Tam Aidiyet (`%65+`)**, **`%75+` İstikrar** ve aktif uygarlıktan oluşan kusursuz düzen kurun.
+3. **Yaratım Zaferi**: **Yaratım Ağacının 3 kademesini tamamlayın (`3/3`)** ve en az **27 evrende** `Yaşam Tohumla` veya `Gerçekliği Onar` ile **★ Tam Aidiyet (`%65+`)**, **`%75+` İstikrar** ve aktif uygarlıktan oluşan kusursuz düzen kurun.
 4. **Son-Oyun ve Sonsuz Modda Devam**: Zafer veya yenilgiye ulaşıldığında açılan **Kozmik Sonuç Penceresinden** **`★ Sonsuz Havuz Modunda Devam Et (Sandbox)`** butonuna tıklayarak mevcut imparatorluğunuzu sınırsız sürdürebilirsiniz.
 
 ### Klavye ve Fare Kontrolleri

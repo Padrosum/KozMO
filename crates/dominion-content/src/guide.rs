@@ -129,7 +129,7 @@ DİPLOMASİ VE SAVAŞ EMİRLERİ ('Tanrılar' Sekmesi):\n\
 Senaryolu oyunda KozMO'yu üç büyük zafer yolundan biriyle kazanabilirsin:\n\n\
 1) HÂKİMİYET ZAFERİ: En az 38 Baskın Evren + 18 ★ Tam Aidiyet Evreni + 5 Mühürlenmiş Rakip Tanrı.\n\
 2) AŞKINLIK ZAFERİ: En az 10 İlahi Güç + 10 ★ Tam Aidiyet Evreni + 10 aşamalı Aşkınlık Ritüelini %100'e ulaştırmak.\n\
-3) YARATIM ZAFERİ: Yaratım Ağacını (3/3) tamamlamak + 17 evrende ★ Tam Aidiyet, %75+ İstikrar ve şekillendirilmiş düzen kurmak.\n\n\
+3) YARATIM ZAFERİ: Yaratım Ağacını (3/3) tamamlamak + 27 evrende ★ Tam Aidiyet, %75+ İstikrar ve şekillendirilmiş düzen kurmak.\n\n\
 KLAVYE VE FARE KISAYOLLARI:\n\
 • Harita Gezinme: [W][A][S][D] / Ok Tuşları / Sağ veya Orta Fare Tuşuyla Sürükleme\n\
 • Yakınlaştırma: Fare Tekerleği veya [-]/[+], Kamerayı Merkeze Sıfırla: [R] veya [Home]\n\

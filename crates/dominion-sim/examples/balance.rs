@@ -573,6 +573,20 @@ fn trace_session(
                     inc.cosmic_essence, dom[i], full[i], d.unlocked_powers.len(), d.ascension_progress,
                     if d.is_sealed { " SEALED" } else { "" }
                 );
+                if d.id == PLAYER_DEITY_ID {
+                    let shaped = state
+                        .universes
+                        .iter()
+                        .filter(|u| !u.is_destroyed && u.shaped_by_deity == Some(d.id))
+                        .count();
+                    println!(
+                        "  {:<12} creation: shaped {} | harmonious {} | creation tree {}",
+                        "",
+                        shaped,
+                        state.harmonious_shaped_universe_count(d.id),
+                        state.has_full_creation_tree(d.id)
+                    );
+                }
             }
         }
         if done {

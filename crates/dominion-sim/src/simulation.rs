@@ -54,7 +54,7 @@ pub const CONSECRATE_SOULS_COOLDOWN: u64 = 5;
 /// diminishing rate and every rite melts a fixed share of the surplus.
 pub const CONSECRATE_SOULS_STOCK_PERCENT: i64 = 40;
 
-pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 17;
+pub const CREATION_REQUIRED_SHAPED_UNIVERSES: usize = 27;
 
 /// Dominated universes a deity can hold at full yield; every universe beyond
 /// this dilutes the yield of all of them (see [`overextension_yield_mult`]).

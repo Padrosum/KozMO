@@ -49,7 +49,7 @@ Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11
 | :--- | :--- |
 | Hâkimiyet | 38 evrende baskın ol, 18 evrende tam aidiyet kur, 5 rakip tanrıyı mühürle. |
 | Aşkınlık | Aşkınlık ritüelini %100'e çıkar, 10 güç aç, 10 evrende tam aidiyet kur. |
-| Yaratım | Yaratım ağacını bitir; 17 evrende tam aidiyet, %75 üstü istikrar ve yaşayan uygarlıklar. |
+| Yaratım | Yaratım ağacını bitir; 27 evrende tam aidiyet, %75 üstü istikrar ve yaşayan uygarlıklar. |
 
 İki mod var: senaryolu **Kozmik Yükseliş** (Gözlemci, Kozmik Denge ve Ebedî Kaos zorlukları) ve bitiş koşulu olmayan **Sonsuz Havuz**.
 

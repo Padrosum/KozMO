@@ -371,3 +371,31 @@ fn rivals_never_seal_the_player_even_when_weakened() {
         );
     }
 }
+
+#[test]
+fn prophecy_alone_can_overturn_a_saturated_rival() {
+    // Influence is normalised once a universe holds more than 160 in total, so a
+    // rival at 100 is not a lock: each prophecy shrinks its share.
+    let mut sim = rich_sim();
+    let me = PLAYER_DEITY_ID;
+    let u_id = sim
+        .universes
+        .iter()
+        .find(|u| !u.is_destroyed && !u.is_dominated_by(me))
+        .map(|u| u.id)
+        .unwrap();
+    {
+        let u = &mut sim.universes[u_id as usize];
+        u.discovered_by_player = true;
+        u.deity_influence.clear();
+        u.add_influence(1, 100.0);
+        u.add_influence(me, 60.0);
+    }
+    let mut casts = 0;
+    while !sim.universes[u_id as usize].is_dominated_by(me) {
+        sim.execute_action(me, DivineAction::SpreadProphecy { universe_id: u_id })
+            .unwrap();
+        casts += 1;
+        assert!(casts <= 5, "prophecy never overtook a saturated rival");
+    }
+}
