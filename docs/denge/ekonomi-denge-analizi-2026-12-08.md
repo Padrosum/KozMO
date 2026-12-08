@@ -170,3 +170,15 @@ Lütfen şunları yap ve her madde için "katılıyorum / katılmıyorum / emin 
 6. **Öneri sırası.** Bölüm 5'teki sırayı değiştirir miydin? Neden?
 
 Cevabını aynı başlıklarla, Türkçe ve kısa yaz. Bilmediğin şeyi tahminle doldurma; "kodda göremedim" demek kabul edilir.
+
+## 8. Sonuç: denetim ve uygulama (8 Aralık 2026, Faz 11)
+
+Denetçi yapay zekâ bulgulara ve öneri sırasına katıldı. Uygulananlar ve ölçümler:
+
+1. **Etiket hatası düzeltildi.** Ruh Sunusu nüfuzu artık `SoulConsecration`, keşif harcaması `Exploration`. Düzeltme sırasında ikinci bir hata bulundu: arayüzdeki Kaynak Defteri bütün tanrıların toplamını gösteriyordu. Defter artık oyuncuya ait toplamları ayrıca tutuyor. Kural değişmediği için denge tablosu önce ve sonra birebir aynı.
+2. **B5 yanlış çıktı: Yaratım yolu zayıf değil.** Bot keşfi hep ruh rezervi en yüksek evrenden yapıyordu. O evrenin komşuları keşfedilince sonraki keşifler hiçbir şey bulmuyor, harita büyümüyordu. Düzeltilmiş botla Yaratım Dengeli'de %100 (medyan 95 tur), Zor'da %79 kazanıyor; şimdi en hızlı yol. Yan bulgu: rakibin 99–100 nüfuzla tuttuğu evren yalnız kehanetle geri alınamıyor.
+3. **B1/B2: Ruh Sunusu birikime bağlandı.** Sabit kur denendi; Sunu ruh yakmayı bırakınca ruh stoğu 150. turda 23 binden 57 bine çıktı. Bu yüzden reddedildi. Uygulanan kural: bedel `max(taban, ruhun %40'ı)`, kazanç `taban kazanç × √(bedel / taban bedel)`. Kur ~70 → ~31 ruh/nüfuz.
+4. **B6: Zor düzeyi.** Kaldıraçlar tek tek ölçüldü (yol haritası, Faz 11). Rakip gelir çarpanı 1,3 → 1,15 seçildi. Genel bot %32 → %44 zafer.
+5. **Hamle çeşitliliği** ertelendi; gerçek oyundan veri gerekiyor.
+
+Güncel ölçümler: [`olcum-2026-12-08-faz11/`](olcum-2026-12-08-faz11/). Yukarıdaki bölümler, analizin ilk hâlini korumak için değiştirilmedi.

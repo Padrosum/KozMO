@@ -315,3 +315,31 @@ Eski kurallarda Zor seviyede rakip hâkimiyeti yenilgileri `0/100` iken artık t
 - **Arayüz ve rehber:** Zafer sekmesine "Ruh Sunusu (Ruh -> Nüfuz)" düğmesi ve "Büyümenin bedeli" satırı eklendi; mühürleme düğme/ipucu/Wiki etiketlerindeki eski `320R 150N 80Ö` metni güncel `600R 280N 150Ö` ile eşitlendi; `Threat::RivalDominion` "Bu tur" ve "Zafer → Tehditler" alanlarına bağlandı.
 - **Modül bölünmesi:** `map/mod.rs` (1723 → 88 satır; `camera`, `gizmos`, `labels`, `territories`, `vfx`) ve `ui/layout.rs` (1349 satır → `ui/layout/{mod,inspector_tabs,main_menu,widgets}.rs`) davranış korunarak bölündü.
 - **Doğrulama:** 3 yeni denge testi (`consecrate_souls`, `rival_dominion_threat`, `rivals_never_seal_the_player`), güncellenmiş golden parmak izleri (52 test), `cargo fmt` ve `cargo clippy --workspace --all-targets -- -D warnings` temiz.
+
+## Faz 11: Ekonomi analizi, defter düzeltmeleri ve denge ayarı (8 Aralık 2026)
+
+Kaynak: [`docs/denge/ekonomi-denge-analizi-2026-12-08.md`](docs/denge/ekonomi-denge-analizi-2026-12-08.md). Analiz ikinci bir yapay zekâ tarafından denetlendi ve öneri sırası onaylandı. Ölçümler: `docs/denge/olcum-2026-12-08-faz11/`.
+
+| Değişiklik | Tür | Etki |
+|---|---|---|
+| Ruh Sunusu nüfuzu kendi defter kaynağında (`SoulConsecration`); keşif harcaması `Exploration` kaleminde | Defter | Önceden "Tanrısal Hasat" ve "Geçit İşlemleri" şişiyordu |
+| Defter oyuncuya ait toplamları ayrıca tutar (`player_by_*`) | Arayüz hatası | Kaynak Defteri paneli bütün tanrıların toplamını oyuncununmuş gibi gösteriyordu |
+| Denge botu keşfi, keşfedilmemiş komşusu olan evrenden yapar | Ölçüm aracı | Yaratım "tıkanması" bottan kaynaklanıyordu: Dengeli %40 → %100 |
+| Ruh Sunusu: bedel `max(500 + 150 × evren, ruhun %40'ı)`, kazanç `taban × √(bedel / taban bedel)`; kullanım sayısı artık bedeli etkilemiyor | Kural | Kur ~70 → ~31 ruh/nüfuz; Sunu nüfuzu 1,5 bin → 2,8 bin |
+| Zor: rakip gelir çarpanı 1,3 → 1,15 | Kural | Zor genel bot %32 → %44 zafer, yenilgi %40 → %28 |
+
+### Denge sonucu (100 tohum, `--actions 6 --reserve-after 2`)
+
+| Zorluk | Genel bot | Hâkimiyet | Aşkınlık | Yaratım | Pasif yenilgi |
+|---|---|---|---|---|---|
+| Hikâye | %100 (102. tur) | %100 (85) | %100 (130) | %100 (88) | %90 |
+| Dengeli | %95 (136) | %100 (121) | %96 (141) | %100 (95) | %98 |
+| Zor | %44 (234) | %76 (199) | %43 (240) | %79 (169) | %100 |
+
+### Açık kalanlar
+
+- **Hikâye fazla kolay:** Bütün botlar %100 kazanıyor.
+- **Yaratım en hızlı yol:** Dengeli'de 95 tura karşılık Hâkimiyet 121, Aşkınlık 141. Gereken evren sayısını 17'den 20'ye ya da 22'ye çıkarmak sonucu değiştirmedi; hızı başka koşullar belirliyor.
+- **Nüfuz 100'de doyuyor:** Rakibin 99–100 nüfuzla tuttuğu evren yalnız kehanetle geri alınamıyor; rakibi zayıflatmak (`SmiteRivalInfluence`) gerekiyor. Oyuncuya bunun açıkça söylenip söylenmediğine bakılmalı.
+- **Hamle çeşitliliği:** Kutsal savaş, pakt, hediye, haraç, isyan, enerji, geçit kapama, odak ve öz çıkarma denge botunun aday listesinde yok. Gerçek oyundan kullanım verisi gerekiyor.
+- **Ruh yine birikiyor:** Sunu birikimi her seferinde eritse de stok gelirle orantılı bir dengede kalıyor (Dengeli'de 150. turda ~27 bin).
