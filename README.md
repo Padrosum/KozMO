@@ -9,7 +9,7 @@
 
 [![KozMO oynanış önizlemesi: tanrı toprakları haritada büyüyor](docs/media/kozmo-onizleme.gif)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)
 
-**[Fragmanı izle (70 sn, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)** · **[Oynanış turu (4 dk, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-oynanis.mp4)** · **[İndir: v0.3.0](https://github.com/Padrosum/KozMO/releases/tag/v0.3.0)**
+**[Fragmanı izle (77 sn, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-fragman.mp4)** · **[Oynanış turu (4 dk, sesli)](https://github.com/Padrosum/KozMO/releases/download/v0.3.0/KozMO-oynanis.mp4)** · **[İndir: v0.3.0](https://github.com/Padrosum/KozMO/releases/tag/v0.3.0)**
 
 KozMO, Rust ve Bevy ile yazılmış Türkçe bir tanrı strateji oyunu. Bir kahraman yönetmiyorsun; evrenlerdeki ölümlü uygarlıkların inancını, ruhunu ve geleceğini yönetiyorsun. Sen beklerken de dünya döner: uygarlıklar doğar, bölünür, başka tanrılara sapar; rakipler ritüellerini ilerletir.
 
@@ -65,7 +65,7 @@ Oyun monitörün kendi çözünürlüğünde kenarsız tam ekran açılır; `F11
 
 *Oynanış turunu izlemek için görsele tıkla (4 dk, sesli).*
 
-**Videolar hakkında:** İki video da gerçek oyunun ekran kaydıdır. Oyunu, oyunun içindeki kayıt modu (`KOZMO_DEMO`) oynadı: görünen halka imleç gerçek düğmelere basar, alttaki açıklamalar o an olanı anlatır. Ses yalnız oyunun kendi sentezlediği seslerden alındı. Fragman, oynanış kaydından kesilmiş sahnelerden oluşur.
+**Videolar hakkında:** Fragman Türkçe seslendirmeli tanıtım kurgusudur ve gerçek oyun içi kayıtlar içerir. Dört dakikalık oynanış videosu oyunun içindeki kayıt modu (`KOZMO_DEMO`) ile çekilmiştir: görünen halka imleç gerçek düğmelere basar, alttaki açıklamalar o an olanı anlatır ve ses yalnız oyunun kendi sentezlediği seslerden alınmıştır.
 
 ## Öne çıkanlar
 
